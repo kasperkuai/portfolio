@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kasper Kuai — Product &amp; AI Designer</title>
+    <meta name="description" content="Kasper Kuai — 产品、AI 与人类体验设计师作品集。" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+    <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+    <script type="module" crossorigin src="./assets/main-o_LLSKW8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-CoCoMN4B.css">
+  </head>
+  <body class="is-home">
+    <!-- Preloader (#CFC4FE 薰衣草紫) -->
+    <div class="jg-preloader" aria-hidden="true">
+      <div class="jg-preloader__mark">K™</div>
+    </div>
+
+    <!-- 页面切换幕布 -->
+    <div class="page-curtain" aria-hidden="true"></div>
+
+    <!-- 固定 3D K™ 旋转背景 Canvas -->
+    <canvas class="jg-canvas-bg" id="jg-canvas-bg" aria-hidden="true"></canvas>
+
+    <!-- 3 栏固定 Header -->
+    <header class="site-header jg-header">
+      <nav class="jg-nav" aria-label="Primary">
+        <a class="jg-nav__link" href="#info" data-nav-target="info" data-hover-stagger>
+          <span class="jg-nav__bg" aria-hidden="true"></span>
+          <span>01 INFO</span>
+        </a>
+        <a class="jg-nav__link" href="#work" data-nav-target="work" data-hover-stagger>
+          <span class="jg-nav__bg" aria-hidden="true"></span>
+          <span>02 WORK</span>
+        </a>
+        <a class="jg-nav__link" href="#archive" data-nav-target="archive" data-hover-stagger>
+          <span class="jg-nav__bg" aria-hidden="true"></span>
+          <span>03 ARCHIVE</span>
+        </a>
+        <a class="jg-nav__link" href="#contact" data-nav-target="contact" data-hover-stagger>
+          <span class="jg-nav__bg" aria-hidden="true"></span>
+          <span>04 CONTACT</span>
+        </a>
+      </nav>
+      <button class="jg-menu-btn" type="button" aria-label="Toggle Menu">[=]</button>
+
+      <div class="jg-header__center">
+        <a class="jg-header__brand" href="./index.html" data-hover-stagger>KASPER KUAI</a>
+        <span class="jg-header__role">PRODUCT &amp; AI DESIGNER</span>
+      </div>
+
+      <div class="jg-header__right">
+        <span id="clock">--:--:-- [WH]</span>
+        <span class="jg-header__date" id="date-label">----.--.--</span>
+      </div>
+    </header>
+
+    <!-- Hero 悬浮全屏接管层 -->
+    <div class="jg-hero__bg-takeover" id="hero-takeover" aria-hidden="true">
+      <img id="hero-takeover-img" alt="" />
+      <div class="jg-hero__takeover-title">
+        <span id="hero-takeover-text"></span>
+        <span class="jg-hero__takeover-arrow">[↗]</span>
+      </div>
+    </div>
+
+    <main>
+      <!-- 1. HERO -->
+      <section class="jg-hero" id="top">
+        <div class="jg-hero__bottom">
+          <div>
+            <h1 class="jg-hero__statement">
+              Crafting <em>order</em><br />within complexity.
+            </h1>
+            <div class="jg-hero__scroll">[SCROLL TO EXPLORE]</div>
+          </div>
+
+          <div class="jg-hero__thumbs" aria-label="Featured Projects">
+            <a class="jg-thumb" href="./work/virtuwear.html" data-transition data-takeover-title="VIRTUWEAR" data-takeover-img="assets/previews/virtuwear.webp">
+              <span class="jg-thumb__idx">[01]</span>
+              <div class="jg-thumb__media"><img data-src="assets/previews/virtuwear.webp" alt="VIRTUWEAR" /></div>
+            </a>
+            <a class="jg-thumb" href="./work/ai-research-assistant.html" data-transition data-takeover-title="AI Research Assistant" data-takeover-img="assets/previews/research.webp">
+              <span class="jg-thumb__idx">[02]</span>
+              <div class="jg-thumb__media"><img data-src="assets/previews/research.webp" alt="AI Research Assistant" /></div>
+            </a>
+            <a class="jg-thumb" href="./work/smart-beauty-pillow.html" data-transition data-takeover-title="Smart Beauty Pillow" data-takeover-img="assets/previews/pillow.webp">
+              <span class="jg-thumb__idx">[03]</span>
+              <div class="jg-thumb__media"><img data-src="assets/previews/pillow.webp" alt="Smart Beauty Pillow" /></div>
+            </a>
+            <a class="jg-thumb" href="./work/ecorea.html" data-transition data-takeover-title="ECOREA" data-takeover-img="assets/previews/ecorea.webp">
+              <span class="jg-thumb__idx">[04]</span>
+              <div class="jg-thumb__media"><img data-src="assets/previews/ecorea.webp" alt="ECOREA" /></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INFO (#info, 深色 #191B20) -->
+      <section class="jg-info" id="info" data-dark-section>
+        <div class="jg-info__about-stage">
+          <div class="jg-info__photo is-1" data-parallax="-18">
+            <img data-src="assets/personal/about-01.webp" alt="Kasper 在澳门大三巴前的抓拍" />
+          </div>
+          <div class="jg-info__gothic">About</div>
+          <div class="jg-info__photo is-2" data-parallax="20">
+            <img data-src="assets/personal/about-02.webp" alt="Kasper 在展览现场手写调研记录" />
+          </div>
+          <div class="jg-info__photo is-3" data-parallax="-12">
+            <img data-src="assets/personal/about-03.webp" alt="Kasper 和他的猫" />
+          </div>
+        </div>
+
+        <div class="jg-services">
+          <div class="jg-services__watermark" aria-hidden="true">About</div>
+          <div class="jg-service-row">
+            <span class="jg-service-row__idx">[01]</span>
+            <h2 class="jg-service-row__title">AI Product Design</h2>
+            <p class="jg-service-row__desc">Designing LLM workflows, computer vision try-on pipelines, and agentic interfaces that turn probabilistic models into calm, predictable tools.</p>
+          </div>
+          <div class="jg-service-row">
+            <span class="jg-service-row__idx">[02]</span>
+            <h2 class="jg-service-row__title">Design Systems</h2>
+            <p class="jg-service-row__desc">Building tokenized component libraries, micro-interaction specs, and production-ready UI kits that scale across web and hardware surfaces.</p>
+          </div>
+          <div class="jg-service-row">
+            <span class="jg-service-row__idx">[03]</span>
+            <h2 class="jg-service-row__title">Interactive &amp; 3D UI</h2>
+            <p class="jg-service-row__desc">Crafting spatial interfaces, Unreal Engine HUDs, and GSAP/WebGL motion systems with tactile physicality.</p>
+          </div>
+          <div class="jg-service-row">
+            <span class="jg-service-row__idx">[04]</span>
+            <h2 class="jg-service-row__title">Creative Direction</h2>
+            <p class="jg-service-row__desc">Bridging cultural storytelling, hardware ergonomics, and editorial typography from zero-to-one concept to shipped product.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WORK (#work, 全屏 Sticky 粘性展示) -->
+      <section class="jg-work" id="work" data-dark-section>
+        <article class="jg-work-slide">
+          <div class="jg-work-slide__ambient"><img data-src="assets/previews/virtuwear.webp" alt="" /></div>
+          <div class="jg-work-slide__inner">
+            <a class="jg-work-slide__card" href="./work/virtuwear.html" data-transition>
+              <img data-src="assets/previews/virtuwear.webp" alt="VIRTUWEAR" />
+            </a>
+            <div class="jg-work-slide__meta">
+              <span class="jg-work-slide__idx">[01 / 06]</span>
+              <h2 class="jg-work-slide__title">VIRTUWEAR</h2>
+              <div class="jg-work-slide__tags">
+                <span class="jg-tag">AI / CV</span>
+                <span class="jg-tag">UNREAL ENGINE</span>
+                <span class="jg-tag">2026</span>
+              </div>
+              <a class="jg-work-slide__cta" href="./work/virtuwear.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="jg-work-slide">
+          <div class="jg-work-slide__ambient"><img data-src="assets/previews/research.webp" alt="" /></div>
+          <div class="jg-work-slide__inner">
+            <a class="jg-work-slide__card" href="./work/ai-research-assistant.html" data-transition>
+              <img data-src="assets/previews/research.webp" alt="AI Research Assistant" />
+            </a>
+            <div class="jg-work-slide__meta">
+              <span class="jg-work-slide__idx">[02 / 06]</span>
+              <h2 class="jg-work-slide__title">AI Research Assistant</h2>
+              <div class="jg-work-slide__tags">
+                <span class="jg-tag">LLM</span>
+                <span class="jg-tag">PRODUCT UX</span>
+                <span class="jg-tag">2026</span>
+              </div>
+              <a class="jg-work-slide__cta" href="./work/ai-research-assistant.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="jg-work-slide">
+          <div class="jg-work-slide__ambient"><img data-src="assets/previews/pillow.webp" alt="" /></div>
+          <div class="jg-work-slide__inner">
+            <a class="jg-work-slide__card" href="./work/smart-beauty-pillow.html" data-transition>
+              <img data-src="assets/previews/pillow.webp" alt="Smart Beauty Pillow" />
+            </a>
+            <div class="jg-work-slide__meta">
+              <span class="jg-work-slide__idx">[03 / 06]</span>
+              <h2 class="jg-work-slide__title">Smart Beauty Pillow</h2>
+              <div class="jg-work-slide__tags">
+                <span class="jg-tag">HARDWARE</span>
+                <span class="jg-tag">IOT APP</span>
+                <span class="jg-tag">2026</span>
+              </div>
+              <a class="jg-work-slide__cta" href="./work/smart-beauty-pillow.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="jg-work-slide">
+          <div class="jg-work-slide__ambient"><img data-src="assets/previews/ecorea.webp" alt="" /></div>
+          <div class="jg-work-slide__inner">
+            <a class="jg-work-slide__card" href="./work/ecorea.html" data-transition>
+              <img data-src="assets/previews/ecorea.webp" alt="ECOREA" />
+            </a>
+            <div class="jg-work-slide__meta">
+              <span class="jg-work-slide__idx">[04 / 06]</span>
+              <h2 class="jg-work-slide__title">ECOREA</h2>
+              <div class="jg-work-slide__tags">
+                <span class="jg-tag">3D ADVENTURE</span>
+                <span class="jg-tag">GAME UI</span>
+                <span class="jg-tag">2026</span>
+              </div>
+              <a class="jg-work-slide__cta" href="./work/ecorea.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="jg-work-slide">
+          <div class="jg-work-slide__ambient"><img data-src="assets/previews/cha-chaan-teng.webp" alt="" /></div>
+          <div class="jg-work-slide__inner">
+            <a class="jg-work-slide__card" href="./work/cha-chaan-teng.html" data-transition>
+              <img data-src="assets/previews/cha-chaan-teng.webp" alt="CHA CHAAN TENG" />
+            </a>
+            <div class="jg-work-slide__meta">
+              <span class="jg-work-slide__idx">[05 / 06]</span>
+              <h2 class="jg-work-slide__title">CHA CHAAN TENG 茶</h2>
+              <div class="jg-work-slide__tags">
+                <span class="jg-tag">PRODUCT</span>
+                <span class="jg-tag">CULTURE</span>
+                <span class="jg-tag">2025–26</span>
+              </div>
+              <a class="jg-work-slide__cta" href="./work/cha-chaan-teng.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="jg-work-slide">
+          <div class="jg-work-slide__ambient"><img data-src="assets/previews/uimoment-studio.webp" alt="" /></div>
+          <div class="jg-work-slide__inner">
+            <a class="jg-work-slide__card" href="./work/uimoment-studio.html" data-transition>
+              <img data-src="assets/previews/uimoment-studio.webp" alt="UiMoments Studio" />
+            </a>
+            <div class="jg-work-slide__meta">
+              <span class="jg-work-slide__idx">[06 / 06]</span>
+              <h2 class="jg-work-slide__title">UiMoments Studio</h2>
+              <div class="jg-work-slide__tags">
+                <span class="jg-tag">DESIGN SYSTEM</span>
+                <span class="jg-tag">MOTION KIT</span>
+                <span class="jg-tag">2026</span>
+              </div>
+              <a class="jg-work-slide__cta" href="./work/uimoment-studio.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. ARCHIVE (#archive) -->
+      <section class="jg-archive" id="archive">
+        <div class="jg-archive__head">
+          <h2 class="jg-archive__title">Archive</h2>
+          <span class="jg-archive__count">[2023 — 2026]</span>
+        </div>
+        <div class="jg-archive__list">
+          <div class="jg-archive-row">
+            <div class="jg-archive-row__thumbs">
+              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/virtuwear/02.webp"><img data-src="assets/work/virtuwear/02.webp" alt="" /></button>
+              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/virtuwear/03.webp"><img data-src="assets/work/virtuwear/03.webp" alt="" /></button>
+            </div>
+            <div class="jg-archive-row__name">VIRTUWEAR Try-On Pipeline</div>
+            <div class="jg-archive-row__year">2026</div>
+          </div>
+          <div class="jg-archive-row">
+            <div class="jg-archive-row__thumbs">
+              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/research/02.webp"><img data-src="assets/work/research/02.webp" alt="" /></button>
+            </div>
+            <div class="jg-archive-row__name">LLM Citation Graph</div>
+            <div class="jg-archive-row__year">2026</div>
+          </div>
+          <div class="jg-archive-row">
+            <div class="jg-archive-row__thumbs">
+              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/pillow/02.webp"><img data-src="assets/work/pillow/02.webp" alt="" /></button>
+              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/pillow/03.webp"><img data-src="assets/work/pillow/03.webp" alt="" /></button>
+            </div>
+            <div class="jg-archive-row__name">Sleep Posture Telemetry</div>
+            <div class="jg-archive-row__year">2026</div>
+          </div>
+          <div class="jg-archive-row">
+            <div class="jg-archive-row__thumbs">
+              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/ecorea/02.webp"><img data-src="assets/work/ecorea/02.webp" alt="" /></button>
+            </div>
+            <div class="jg-archive-row__name">ECOREA Spatial HUD</div>
+            <div class="jg-archive-row__year">2026</div>
+          </div>
+          <div class="jg-archive-row">
+            <div class="jg-archive-row__thumbs">
+              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/cha-chaan-teng/02.webp"><img data-src="assets/work/cha-chaan-teng/02.webp" alt="" /></button>
+            </div>
+            <div class="jg-archive-row__name">Cantonese Tea Culture Index</div>
+            <div class="jg-archive-row__year">2025</div>
+          </div>
+          <div class="jg-archive-row">
+            <div class="jg-archive-row__thumbs">
+              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/uimoment-studio/02.webp"><img data-src="assets/work/uimoment-studio/02.webp" alt="" /></button>
+              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/uimoment-studio/03.webp"><img data-src="assets/work/uimoment-studio/03.webp" alt="" /></button>
+            </div>
+            <div class="jg-archive-row__name">UiMoments 30+ SVG Micro-Interactions</div>
+            <div class="jg-archive-row__year">2026</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. CONTACT / FOOTER -->
+    <footer class="jg-footer" id="contact">
+      <div>
+        <div class="jg-footer__kicker">Let’s collaborate</div>
+        <a class="jg-footer__email" href="mailto:kasper5201314@gmail.com" data-hover-stagger>↳ kasper5201314@gmail.com</a>
+      </div>
+      <div class="jg-footer__socials">
+        <a class="jg-footer__social-row" href="https://github.com/" target="_blank" rel="noreferrer" data-hover-stagger>
+          <span>[01] GITHUB</span><span>[↗]</span>
+        </a>
+        <a class="jg-footer__social-row" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" data-hover-stagger>
+          <span>[02] LINKEDIN</span><span>[↗]</span>
+        </a>
+        <a class="jg-footer__social-row" href="https://x.com/" target="_blank" rel="noreferrer" data-hover-stagger>
+          <span>[03] TWITTER [X]</span><span>[↗]</span>
+        </a>
+        <a class="jg-footer__social-row" href="https://dribbble.com/" target="_blank" rel="noreferrer" data-hover-stagger>
+          <span>[04] DRIBBBLE</span><span>[↗]</span>
+        </a>
+      </div>
+      <div class="jg-footer__copy">© 2026 KASPER KUAI — WUHAN / REMOTE</div>
+    </footer>
+
+    <!-- Lightbox 弹窗 -->
+    <div class="jg-lightbox" id="jg-lightbox" aria-hidden="true">
+      <div class="jg-lightbox__media">
+        <img id="jg-lightbox-img" src="" alt="Preview" />
+      </div>
+    </div>
+
+  </body>
+</html>
