@@ -11,8 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
     <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
     <noscript><style>.k-intro{display:none}.jg-hero__statement,.jg-hero__portrait{opacity:1}</style></noscript>
-    <script type="module" crossorigin src="./assets/main-B_hNnn6V.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-D_szRRgC.css">
+    <script type="module" crossorigin src="./assets/main-D-h0oaXU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-CpxZbqh3.css">
   </head>
   <body class="is-home">
     <!-- 进入层：大 K → 停留 → 整层上移，释放滚动 -->
@@ -75,55 +75,61 @@
     </div>
 
     <main>
-      <!-- 1. HERO：品牌层（K） + 左文 / 右像，滚动时从中间裂开 -->
+      <!-- 1. HERO：封面层（整层裂开）+ 揭示层（裂开后露出） -->
       <section class="jg-hero" id="top">
-        <!-- 3D K™ 随 Hero 一起被 pin，不再是全站固定层 -->
-        <canvas class="jg-canvas-bg" id="jg-canvas-bg" aria-hidden="true"></canvas>
-
-        <div class="jg-hero__split-left">
-          <h1 class="jg-hero__statement">
-            Crafting <em>order</em><br />within complexity.
-          </h1>
-          <div class="jg-hero__scroll">[SCROLL TO EXPLORE]</div>
-        </div>
-
-        <div class="jg-hero__split-right">
-          <figure class="jg-hero__portrait">
-            <!-- 底层：裂开后露出的品牌层（竖排铭牌，窄缝里也能读） -->
-            <div class="jg-hero__portrait-under" aria-hidden="true">
-              <span class="jg-hero__under-k">K</span>
-              <span class="jg-hero__under-meta">KASPER KUAI — PORTFOLIO 2026</span>
-            </div>
-            <div class="jg-hero__portrait-half is-l">
-              <img data-src="assets/personal/about-01.webp" alt="Kasper Kuai — 澳门大三巴前的抓拍" />
-            </div>
-            <div class="jg-hero__portrait-half is-r" aria-hidden="true">
-              <img data-src="assets/personal/about-01.webp" alt="" />
-            </div>
-          </figure>
-          <div class="jg-hero__portrait-cap">
-            <span class="jg-hero__portrait-k">K</span>
-            <span>MACAU / 2025 — 本人与猫</span>
+        <!-- 揭示层：z 1，整层被封面盖住，只从中间的缝里透出来 -->
+        <div class="jg-hero__reveal" aria-hidden="true">
+          <span class="jg-hero__reveal-k">K</span>
+          <div class="jg-hero__reveal-meta">
+            <span class="jg-hero__reveal-name">KASPER KUAI</span>
+            <span class="jg-hero__reveal-role">PRODUCT &amp; AI DESIGNER</span>
+          </div>
+          <div class="jg-hero__reveal-foot">
+            <span>SIX SELECTED WORKS</span>
+            <span>MACAU / WH — 2026</span>
           </div>
         </div>
 
-        <div class="jg-hero__thumbs" aria-label="Featured Projects">
-          <a class="jg-thumb" href="./work/virtuwear.html" data-transition data-takeover-title="VIRTUWEAR" data-takeover-img="assets/previews/virtuwear.webp">
-            <span class="jg-thumb__idx">[01]</span>
-            <div class="jg-thumb__media"><img data-src="assets/previews/virtuwear.webp" alt="VIRTUWEAR" /></div>
-          </a>
-          <a class="jg-thumb" href="./work/ai-research-assistant.html" data-transition data-takeover-title="AI Research Assistant" data-takeover-img="assets/previews/research.webp">
-            <span class="jg-thumb__idx">[02]</span>
-            <div class="jg-thumb__media"><img data-src="assets/previews/research.webp" alt="AI Research Assistant" /></div>
-          </a>
-          <a class="jg-thumb" href="./work/smart-beauty-pillow.html" data-transition data-takeover-title="Smart Beauty Pillow" data-takeover-img="assets/previews/pillow.webp">
-            <span class="jg-thumb__idx">[03]</span>
-            <div class="jg-thumb__media"><img data-src="assets/previews/pillow.webp" alt="Smart Beauty Pillow" /></div>
-          </a>
-          <a class="jg-thumb" href="./work/ecorea.html" data-transition data-takeover-title="ECOREA" data-takeover-img="assets/previews/ecorea.webp">
-            <span class="jg-thumb__idx">[04]</span>
-            <div class="jg-thumb__media"><img data-src="assets/previews/ecorea.webp" alt="ECOREA" /></div>
-          </a>
+        <!-- 封面层：z 2，标题 / 人像 / 缩略图全在这一层，随整层一起裂开 -->
+        <div class="jg-hero__cover">
+          <!-- 3D K™ 随 Hero 一起被 pin，不再是全站固定层 -->
+          <canvas class="jg-canvas-bg" id="jg-canvas-bg" aria-hidden="true"></canvas>
+
+          <div class="jg-hero__split-left">
+            <h1 class="jg-hero__statement">
+              Crafting <em>order</em><br />within complexity.
+            </h1>
+            <div class="jg-hero__scroll">[SCROLL TO EXPLORE]</div>
+          </div>
+
+          <div class="jg-hero__split-right">
+            <figure class="jg-hero__portrait">
+              <img data-src="assets/personal/about-01.webp" alt="Kasper Kuai — 澳门大三巴前的抓拍" />
+            </figure>
+            <div class="jg-hero__portrait-cap">
+              <span class="jg-hero__portrait-k">K</span>
+              <span>MACAU / 2025 — 本人与猫</span>
+            </div>
+          </div>
+
+          <div class="jg-hero__thumbs" aria-label="Featured Projects">
+            <a class="jg-thumb" href="./work/virtuwear.html" data-transition data-takeover-title="VIRTUWEAR" data-takeover-img="assets/previews/virtuwear.webp">
+              <span class="jg-thumb__idx">[01]</span>
+              <div class="jg-thumb__media"><img data-src="assets/previews/virtuwear.webp" alt="VIRTUWEAR" /></div>
+            </a>
+            <a class="jg-thumb" href="./work/ai-research-assistant.html" data-transition data-takeover-title="AI Research Assistant" data-takeover-img="assets/previews/research.webp">
+              <span class="jg-thumb__idx">[02]</span>
+              <div class="jg-thumb__media"><img data-src="assets/previews/research.webp" alt="AI Research Assistant" /></div>
+            </a>
+            <a class="jg-thumb" href="./work/smart-beauty-pillow.html" data-transition data-takeover-title="Smart Beauty Pillow" data-takeover-img="assets/previews/pillow.webp">
+              <span class="jg-thumb__idx">[03]</span>
+              <div class="jg-thumb__media"><img data-src="assets/previews/pillow.webp" alt="Smart Beauty Pillow" /></div>
+            </a>
+            <a class="jg-thumb" href="./work/ecorea.html" data-transition data-takeover-title="ECOREA" data-takeover-img="assets/previews/ecorea.webp">
+              <span class="jg-thumb__idx">[04]</span>
+              <div class="jg-thumb__media"><img data-src="assets/previews/ecorea.webp" alt="ECOREA" /></div>
+            </a>
+          </div>
         </div>
       </section>
 
