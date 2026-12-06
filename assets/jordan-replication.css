@@ -1,0 +1,1086 @@
+/* ============================================================
+   Jordan Gilroy replication overlay — kasper /portfolio/
+   ------------------------------------------------------------
+   Rules:
+   • This file only OVERRIDES the built bundle (main-*.css).
+     It never edits the bundle or its selectors' meaning.
+   • All rules are scoped to the new `jr-` classes or to the
+     existing jg- classes it restyles. Nothing changes copy,
+     links or images.
+   • Everything degrades: if jordan-replication.js fails, the
+     site keeps working (the bundle's own behaviour remains).
+   ============================================================ */
+
+/* ---------- 1. Entry curtain (item 2) ---------- */
+.jr-entry-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  /* Lavender, Jordan's curtain colour. The div itself starts
+     solid so first paint already shows a curtain; JS swaps it
+     to transparent and fills it with the block grid (same colour)
+     so the wipe can play without a flash. */
+  background: #d3c6ff;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  pointer-events: none; /* never blocks clicks once erased */
+  /* Safety net: if jordan-replication.js never runs, the curtain
+     still hides itself after 4.5s instead of trapping the page. */
+  animation: jr-curtain-fallback 0.6s ease 4.5s forwards;
+}
+@keyframes jr-curtain-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.jr-entry-curtain.jr-blocks {
+  background: transparent;
+}
+.jr-entry-curtain .jr-curtain-block {
+  background: #d3c6ff;
+  opacity: 1;
+  transform: scale(1);
+  /* transition-delay is set inline per block (diagonal order) */
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+.jr-entry-curtain.jr-erasing .jr-curtain-block {
+  opacity: 0;
+  transform: scale(0.55);
+}
+.jr-entry-curtain.jr-gone {
+  display: none;
+}
+
+/* The bundle's own transition curtain also turns lavender. */
+.page-curtain {
+  background: #d3c6ff !important;
+}
+
+/* ---------- 2. Midline split (item 4) ----------
+   The bundle drives the hero tear through --tear-a / --tear-b
+   with a VERTICAL slit (90deg gradient). Turning the gradient
+   horizontal makes the same animation a Jordan midline split:
+   a horizontal band widens from the centre, the dark reveal
+   layer showing through as the black band. */
+.jg-hero__cover {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0 var(--tear-a),
+    transparent var(--tear-a) var(--tear-b),
+    #000 var(--tear-b) 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0 var(--tear-a),
+    transparent var(--tear-a) var(--tear-b),
+    #000 var(--tear-b) 100%
+  );
+}
+
+/* ---------- 3. 3D "KK" canvas (item 3) ----------
+   The Three.js canvas is inserted as the first child of
+   .jg-hero__cover (same slot as the bundle's 2D canvas), so it
+   sits above the cover's paper background and below the
+   split content / thumbs. While the hero is off-screen the JS
+   moves it to <body> as a fixed layer (z-index 1) so it can
+   show through the transparent Archive / Footer backgrounds
+   — the continuous-letter effect. */
+#jr-kk-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+#jr-kk-canvas.jr-in-body {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+/* When the 3D letters are live, hide the bundle's 2D "K"
+   canvas (it is the graceful fallback when WebGL fails). */
+html.jr-kk-on #jg-canvas-bg {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+/* Sections the letters must show through get transparent
+   backgrounds; the body's cream (#f3f4ef) stays behind them.
+   Dark sections keep their opaque backgrounds, so the letters
+   disappear there exactly like Jordan's JG. */
+.jg-research,
+.jg-footer {
+  background: transparent;
+}
+
+/* ---------- 4. About gothic giant (item 5 + 12) ----------
+   Bigger, so it crops at the viewport edges like Jordan's
+   "About"; letter-spacing is widened by JS during the pin
+   (letters pulling apart as the portrait passes). */
+.jg-info__gothic {
+  font-size: clamp(12rem, 48vw, 44rem);
+  line-height: 0.78;
+  white-space: nowrap;
+}
+
+/* ---------- 5. Work wipe (item 6) ----------
+   Desktop only, and only once JS has set up the pin
+   (.jr-wipe-on): the 6 slides are absolutely stacked at the
+   same final position; JS drives each switch as a clip-path /
+   inset wipe — a sharp boundary sweeping across in a random
+   direction per switch (v2.6: left-to-right, right-to-left
+   or top-down; no bottom-up) — never a translateY slide-in.
+   Without JS the section stays a normal vertical list
+   (the fallback). The solid dark slide background guarantees
+   full coverage; the ambient blurred image sits on top of it.
+   The bundle's 0.75s CSS transition on the card image would
+   lag every scrubbed GSAP update, so the wipe turns it off
+   (the dwell pan is driven by GSAP instead). */
+@media (min-width: 901px) {
+  .jg-work.jr-wipe-on {
+    position: relative;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .jg-work.jr-wipe-on .jg-work-slide {
+    position: absolute;
+    inset: 0;
+    height: 100svh;
+    min-height: 100svh;
+    margin: 0;
+    border-top: 0;
+    overflow: hidden;
+    background: var(--swatch--dark);
+  }
+  .jg-work.jr-wipe-on .jg-work-slide__card img {
+    transition: none;
+  }
+}
+
+/* ---------- 6. Archive letter reveal (item 7) ----------
+   Row names are split into char spans by JS. Chars start
+   hidden (translated down, clipped by the name's own
+   overflow) and rise in when the row enters the viewport. */
+.jg-archive-row__name-inner .jr-char {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+  /* stagger delay is set inline per char */
+}
+.jg-archive-row__name-inner.jr-in .jr-char {
+  transform: translateY(0);
+  opacity: 1;
+}
+/* Keep the name's overflow so rising chars are clipped. */
+.jg-archive-row__name-inner {
+  overflow: hidden;
+}
+
+/* ---------- 7. Nav highlight (item 9) ----------
+   The bundle's per-link .jg-nav__bg is hidden; the JS moves
+   a single shared lavender rounded square (the Jordan
+   indicator) over the active / hovered link. */
+.jg-nav__bg {
+  display: none;
+}
+.jg-nav {
+  position: relative;
+}
+.jr-nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  background: var(--swatch--brand);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+.jr-nav-indicator.jr-on {
+  opacity: 1;
+}
+.jg-nav__link .stagger-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 8. Remove custom cursor (item 10) ----------
+   Hide the bundle's cursor elements and restore the native
+   arrow everywhere (the bundle sets cursor:none on archive
+   rows once its cursor is ready). */
+.k-cursor,
+.k-cursor__follower,
+.k-cursor__tag,
+.k-project-preview {
+  display: none !important;
+}
+body.is-cursor-ready .jg-archive-row {
+  cursor: pointer;
+}
+body {
+  cursor: auto;
+}
+
+/* ---------- 9. Project pages (item 11) ----------
+   Case figures go full-bleed with a thin paper seam between
+   them — Jordan's stacked full-width case images. */
+.case-figure {
+  max-width: none !important;
+  margin: 2px 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.case-figure--portrait {
+  max-width: none !important;
+}
+.case-figure img {
+  border-radius: 0 !important;
+}
+.case-figure--full {
+  margin: 2px 0 !important;
+}
+
+/* ---------- 10. Contact "Connect" gothic giant (item 12) ---------- */
+.jg-footer {
+  overflow: clip;
+}
+.jr-footer-gothic {
+  grid-column: 1 / -1;
+  font-family: var(--font-gothic);
+  font-size: clamp(9rem, 30vw, 26rem);
+  line-height: 0.72;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--swatch--dark);
+  user-select: none;
+  /* Crop the bottom of the letters at the footer edge,
+     like Jordan's "Connect". */
+  margin: 1.5rem calc(var(--pad) * -1) -0.32em;
+}
+
+/* ---------- 11. Reduced motion ----------
+   The JS removes the curtain immediately; the CSS makes sure
+   it never traps the page, and the char reveal starts visible
+   (no JS split happens at all in this mode). */
+@media (prefers-reduced-motion: reduce) {
+  .jr-entry-curtain {
+    display: none;
+  }
+}
+
+/* ============================================================
+   v2 — Jordan replication, second round (2026-12-06)
+   §1 wipe directions: JS-driven clip-path values, no CSS.
+   §2 About fade / §3 scroll reveals / §4 hero index /
+   §5 case reveals / §6 Research / §7 bilingual.
+   ============================================================ */
+
+/* ---------- v2.2 §2. About is the Info background ----------
+   kasper 2026-12-06 (screenshot of jordangilroy.com Services):
+   the giant gothic "About" is the BACKDROP of the whole Info
+   section — it recedes to a dim watermark (opacity ~0.2) and
+   stays behind the service rows; the section stays dark.
+   The v2 fade-to-paper (dark -> paper, gothic -> 0) was
+   wrong and is deleted here — no paper colour anywhere in
+   this section.
+   The gothic is the first child of .jg-info (moved out of the
+   about-stage in index.html): position sticky top 0, 100svh
+   tall, pulled out of flow with margin-bottom -100svh, so the
+   stage + services scroll over it. .jg-info's overflow is
+   clip (not hidden), so sticky still works. The stage is
+   transparent so the gothic shows through; photos fade out
+   during the pin (JS). Layering: gothic z 0, stage/services
+   z 1 (rows z 2 in the bundle). */
+.jg-info {
+  overflow: clip;
+}
+.jg-info > .jg-info__gothic {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100svh;
+  margin-bottom: -100svh;
+  pointer-events: none;
+  /* No-JS / no-GSAP fallback: a dim backdrop rather than a
+     full-strength word behind the services. JS drives the
+     inline opacity (1 -> 0.2) whenever it is active. */
+  opacity: 0.2;
+}
+.jg-info__about-stage {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.jg-services {
+  position: relative;
+  z-index: 1;
+}
+.jg-info__photo,
+.jg-info__gothic {
+  will-change: opacity, transform, filter;
+}
+/* v2.6 §2. Photos must stay above the About word at every
+   scroll position. Two things used to bury them: the bundle's
+   black .jg-info__dim veil (z 4, fades to 0.6 as the stage
+   exits — it sits INSIDE the stage, above the photos, and
+   darkens them while the word behind stays bright) and the
+   photo fade floor (now 0.7 in JS). The dim is forced off
+   (!important beats the bundle's GSAP inline opacity); the
+   photos get an explicit z-index above the gothic (z 0) and
+   the dim (z 4). Gothic watermark level (0.2 / 0.12) and the
+   dark section are unchanged. */
+.jg-info__dim {
+  opacity: 0 !important;
+}
+.jg-info__about-stage .jg-info__photo {
+  z-index: 5;
+}
+/* v2.6 §1. Info intro (resume summary) + group subheads. */
+.jg-info__intro {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+  line-height: 1.6;
+  max-width: 62ch;
+  margin: 0 0 clamp(2rem, 4vh, 3rem);
+  color: var(--swatch--light);
+}
+.jg-info__subhead {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--swatch--muted-light);
+  padding-top: clamp(2rem, 4vh, 3rem);
+}
+/* After the pin the backdrop opacity is locked at the watermark
+   level with !important, so the bundle's own About exit timeline
+   (a different GSAP instance — it cannot be killed from the
+   overlay) cannot brighten it back to 0.35 as the stage scrolls
+   away. The class is added/removed by applyAboutFade. */
+.jg-info > .jg-info__gothic.jr-about-locked {
+  opacity: 0.2 !important;
+}
+@media (max-width: 900px) {
+  /* Mobile: dimmer, smaller backdrop; rows stack normally. */
+  .jg-info > .jg-info__gothic {
+    font-size: clamp(6rem, 34vw, 12rem);
+  }
+  .jg-info > .jg-info__gothic.jr-about-locked {
+    opacity: 0.12 !important;
+  }
+}
+
+/* ---------- v2 §3/§5. Generic scroll reveals ----------
+   .jr-reveal: block rises + fades in once when it enters
+   the viewport (JS adds .jr-in via IntersectionObserver;
+   no reverse animation on exit). .jr-char reuses the
+   archive char-rise language for split titles. */
+.jr-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jr-reveal.jr-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.jr-char {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+.jr-in .jr-char {
+  transform: translateY(0);
+  opacity: 1;
+}
+/* Split titles clip their rising chars (same as the old
+   archive name reveal). */
+.jg-research__title,
+.jg-research-row__title,
+.jg-service-row__title,
+.jg-footer__kicker {
+  overflow: hidden;
+}
+/* Resplit lines reuse the bundle's .line / .line-mask
+   classes (defined in the bundle CSS), so a language
+   switch rebuilds exactly the structure SplitType made. */
+.jr-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.jr-line {
+  display: block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* ---------- v2.1 §2. Hero bottom-right thumbnail index ----------
+   Six small project thumbnails in a row at the bottom-right
+   of the cover — this restores the small-image showcase
+   that the v2 text-only index replaced. The cover has
+   pointer-events:none, so the index re-enables them.
+   Hover/tap swaps the hero portrait with a 0.6s wipe and
+   stays on the last hovered work; the active thumb gets a
+   solid outline and its name is underlined. */
+.jr-hero-index {
+  position: absolute;
+  right: var(--pad);
+  bottom: 1.75rem;
+  z-index: 3;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: row;
+  gap: 0.55rem;
+  align-items: flex-end;
+}
+.jr-hero-index__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  align-items: flex-start;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  color: var(--ink);
+  opacity: 0.55;
+  transition: opacity 0.25s ease;
+  text-align: left;
+}
+.jr-hero-index__thumb {
+  display: block;
+  width: 76px;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--paper-deep);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.25s ease;
+}
+.jr-hero-index__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jr-hero-index__label {
+  display: flex;
+  gap: 0.35rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  max-width: 76px;
+}
+.jr-hero-index__item:hover,
+.jr-hero-index__item.is-active {
+  opacity: 1;
+}
+.jr-hero-index__item:hover .jr-hero-index__thumb,
+.jr-hero-index__item.is-active .jr-hero-index__thumb {
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.jr-hero-index__item.is-active .jr-hero-index__name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* The swap image sits on top of the portrait (the figure
+   is already position:relative + overflow:hidden); JS
+   wipes its clip-path left -> right over 0.6s. */
+.jr-hero-swap-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+  z-index: 1;
+}
+.jg-hero__portrait-cap span:last-child {
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+@media (max-width: 900px) {
+  /* Touch: smaller thumbs; the row scrolls horizontally
+     if it overflows a narrow screen. */
+  .jr-hero-index {
+    bottom: 1.25rem;
+    gap: 0.4rem;
+    max-width: calc(100% - 2 * var(--pad));
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .jr-hero-index::-webkit-scrollbar {
+    display: none;
+  }
+  .jr-hero-index__thumb {
+    width: 52px;
+  }
+  .jr-hero-index__label {
+    font-size: 0.58rem;
+    max-width: 52px;
+  }
+}
+
+/* ---------- v2 §6. Research (replaces Archive) ----------
+   Editorial full-width rows: number / title+desc / tag+year.
+   Transparent background so the KK letters show through,
+   like the old Archive. Rows enter with a clip-path erase
+   (JS, alternating direction); titles reveal char by char. */
+.jg-research {
+  background: transparent;
+}
+.jg-research__head {
+  padding: clamp(5rem, 12vh, 9rem) var(--pad) clamp(2.5rem, 6vh, 4rem);
+}
+.jg-research__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+.jg-research__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 8.5vw, 7.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.75rem;
+}
+.jg-research__lead {
+  max-width: 56ch;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  margin: 0 0 1rem;
+}
+.jg-research__count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0;
+}
+.jg-research__list {
+  padding: 0 var(--pad) clamp(5rem, 12vh, 9rem);
+}
+.jg-research-row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) 13rem;
+  gap: 1.5rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--rule);
+  align-items: start;
+}
+.jg-research-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.jg-research-row__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding-top: 0.4rem;
+}
+.jg-research-row__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.9rem;
+}
+.jg-research-row__desc {
+  max-width: 62ch;
+  line-height: 1.6;
+  margin: 0 0 0.9rem;
+}
+.jg-research-row__cite {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  opacity: 0.68;
+  margin: 0 0 0.9rem;
+}
+.jg-research-row__links {
+  display: flex;
+  gap: 1.5rem;
+}
+.jg-research-row__links a {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: inherit;
+}
+.jg-research-row__side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+  text-align: right;
+  padding-top: 0.4rem;
+}
+.jg-research-row__tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+.jg-research-row__year {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+@media (max-width: 900px) {
+  .jg-research-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .jg-research-row__side {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* ---------- v2 §7. Language toggle + fonts ----------
+   The toggle sits next to the clock in the header; on
+   project pages the JS injects a fixed copy (same style).
+   Fonts switch with the text (the class flips at the swap
+   midpoint, never before the slide), so the font travels
+   with the words. */
+.jr-lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: 0;
+  padding: 0.2rem 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.jr-lang-toggle__opt {
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+}
+.jr-lang-toggle__opt.is-on {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.jr-lang-toggle__sep {
+  opacity: 0.4;
+}
+.jr-lang-toggle--fixed {
+  position: fixed;
+  top: 1rem;
+  right: var(--pad);
+  z-index: 120;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+}
+/* Chinese mode: Noto Serif SC for display, Noto Sans SC
+   for body. English keeps Instrument Serif / Inter. */
+html.jr-lang-zh {
+  --font-display: "Noto Serif SC", "Instrument Serif", "Times New Roman", serif;
+  --font-body: "Noto Sans SC", "Inter", -apple-system, "Segoe UI", sans-serif;
+}
+/* During a language switch the swapping elements are
+   animated with the Web Animations API (see JS); keep
+   them out of the bundle's transitions so the slide is
+   not fought by a CSS transition. */
+.jr-swapping {
+  will-change: transform, opacity;
+}
+
+
+/* ============================================================
+   v2.3 + v2.4 + v2.5 correction round (2026-12-06)
+   ------------------------------------------------------------
+   v2.3 §1 Chinese typography (editorial magazine):
+     Diagnosis (verified against the clone, not assumed):
+     Google Fonts loaded Noto Serif SC 600;900 only, while
+     display CSS asks for weight 400 everywhere — so Chinese
+     display text rendered at 600 (nearest loaded weight),
+     heavy and muddy. The slogan's <em> ("order" / "秩序")
+     is italicised by the bundle, but Noto Serif SC has no
+     italic face, so the browser synthesised an oblique by
+     shearing the CJK glyphs. Fallback was Instrument Serif
+     -> Times New Roman -> system serif. Fix: load the real
+     weights 300/400/600/900 (see the <link> in index.html
+     and work/*.html), use only those weights in CSS, and
+     forbid synthesis entirely (font-synthesis: none).
+   v2.3 §2 Moving "KK": the overlay's Three.js scene is
+     CDN-only (jsdelivr three@0.160.0 module + font JSON);
+     when the CDN is blocked the page fell back to the
+     bundle's 2D "K" canvas — which sways gently at idle
+     but has NO scroll-driven rotation/scale, and the hero
+     tear timeline fades it out. The clone has NO 6s
+     fallback timer (that was preview-Space-only code).
+     Fix: a CSS-3D "KK" fallback below, driven by the same
+     scroll math as the Three.js scene + an idle sway
+     animation, so the mark moves in every failure mode
+     and on mobile (where initKK() does not run at all).
+     It is never a static flat letter.
+   v2.4: no white pill exists in the clone (preview-only);
+     none is added. Work backdrop: assets/work-backdrop.jpg
+     (top 20% flat/uniform) becomes the slide + section
+     background; the per-project ambient blur is masked
+     away across the top strip so the clean backdrop shows
+     there. NO scrim / overlay layer is added anywhere.
+   v2.5: header colour is forced by SECTION POSITION
+     (overlay classes html.jr-hdr-dark / jr-hdr-light,
+     !important), never by scroll direction. This overrides
+     both bundle mechanisms: Dc() toggling .is-light-text
+     from [data-dark-section] rects, and th() toggling
+     body.is-hero-dark from the tear-timeline progress
+     (scrub lag => direction-dependent hysteresis).
+   ============================================================ */
+
+/* ---------- v2.3 §1. Chinese typography: editorial magazine ---------- */
+/* Never synthesise fake bold / fake oblique anywhere: if a
+   weight or italic face is not really loaded, fall back to
+   the nearest real weight instead of smearing the glyphs.
+   (font-synthesis is inherited, so one rule covers the page.
+   EN <em> still renders a TRUE italic: Instrument Serif
+   italic 400 is a real loaded face.) */
+html {
+  font-synthesis: none;
+}
+
+/* Display, Chinese mode: only really-loaded weights
+   (300/400/600/900). Giant titles go light (300) with tight
+   leading/tracking — the magazine contrast against the small
+   wide-tracked labels below. */
+html.jr-lang-zh .jg-hero__statement {
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+/* The slogan's <em> must not shear CJK glyphs: no synthetic
+   oblique — emphasis becomes weight 900 instead. (Only ZH
+   slogan uses <em> in Chinese; EN keeps its true italic.) */
+html.jr-lang-zh .jg-hero__statement em {
+  font-style: normal;
+  font-weight: 900;
+}
+html.jr-lang-zh .jg-research__title {
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+html.jr-lang-zh .jg-research-row__title,
+html.jr-lang-zh .jg-footer__kicker,
+html.jr-lang-zh .jg-footer__email {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Labels / numbers, Chinese mode: small, wide-tracked with
+   real letter-spacing (never full-width spaces), thin rules
+   already in place. */
+html.jr-lang-zh .jg-research__kicker,
+html.jr-lang-zh .jg-research__count,
+html.jr-lang-zh .jg-research-row__num,
+html.jr-lang-zh .jg-research-row__tag,
+html.jr-lang-zh .jg-research-row__year,
+html.jr-lang-zh .jg-hero__scroll {
+  letter-spacing: 0.2em;
+}
+html.jr-lang-zh .jg-nav__link {
+  letter-spacing: 0.18em;
+}
+
+/* Body, Chinese mode: left-aligned (never justified — CJK
+   justification pulls glyph spacing apart), generous
+   1.8-1.9 line-height, paragraph gaps larger than the
+   leading. Case long-form goes serif, like magazine prose. */
+html.jr-lang-zh .jg-research__lead,
+html.jr-lang-zh .jg-research-row__desc,
+html.jr-lang-zh .jg-service-row__desc {
+  text-align: left;
+  line-height: 1.85;
+}
+html.jr-lang-zh .case-block p,
+html.jr-lang-zh .case-block li {
+  font-family: "Noto Serif SC", "Instrument Serif", serif;
+  text-align: left;
+  line-height: 1.85;
+}
+
+/* ---------- v2.3 §2. Moving CSS-3D "KK" fallback ---------- */
+/* Same slot as the canvases (first child of .jg-hero__cover,
+   z-index 1, below the split content). Hidden until JS shows
+   it (html.jr-kk-css3d); hidden again for good once the
+   Three.js scene is live (html.jr-kk-on). The outer element
+   takes the scroll-driven transform (JS sets --jr-kk-* vars);
+   the inner span carries the idle sway, so the mark moves
+   even when the page is not scrolling. */
+.jr-kk-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1200px;
+}
+html.jr-kk-css3d .jr-kk-3d {
+  display: flex;
+}
+html.jr-kk-on .jr-kk-3d {
+  display: none !important;
+}
+/* While the hero is off-screen the fallback moves to <body>
+   as a fixed layer, exactly like the Three.js canvas, so it
+   shows through the transparent Research / Footer
+   backgrounds and disappears behind dark sections. */
+.jr-kk-3d.jr-in-body {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+.jr-kk-3d__scroll {
+  transform:
+    translateX(var(--jr-kk-x, 0%))
+    rotateX(var(--jr-kk-rx, 0deg))
+    rotateY(var(--jr-kk-ry, 0deg))
+    scale(var(--jr-kk-sc, 1));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.jr-kk-3d__sway {
+  display: block;
+  transform-style: preserve-3d;
+  animation: jr-kk-sway 7s ease-in-out infinite;
+}
+@keyframes jr-kk-sway {
+  0%, 100% { transform: rotate(-1.6deg) translateY(0); }
+  50% { transform: rotate(1.6deg) translateY(-8px); }
+}
+.jr-kk-3d__text {
+  font-family: "Instrument Serif", "Times New Roman", serif;
+  font-size: clamp(15rem, 46vmin, 36rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  user-select: none;
+  color: #fafaf6;
+  -webkit-text-stroke: 1px rgba(25, 27, 32, 0.14);
+  text-shadow:
+    0.02em 0.03em 0 rgba(25, 27, 32, 0.1),
+    -0.015em 0.02em 0 rgba(163, 190, 140, 0.35),
+    0 18px 40px rgba(25, 27, 32, 0.12);
+}
+@media (max-width: 900px) {
+  .jr-kk-3d__text {
+    font-size: min(58vw, 26rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jr-kk-3d__sway {
+    animation: none;
+  }
+}
+/* While the CSS-3D fallback is showing, hide the bundle's
+   2D "K" canvas — two Ks on top of each other would double. */
+html.jr-kk-css3d #jg-canvas-bg {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* ---------- v2.4 §2. Work backdrop + brighter header text ---------- */
+/* The generated backdrop (top ~20% flat and uniform, faint
+   warm-grey glow + grain below, no text/logo) replaces the
+   murky blurred ambient as the section/slide background.
+   The per-project ambient blur stays on the cards' own
+   layer — it is only masked away across the top strip, so
+   the clean backdrop shows where the header text sits.
+   NO scrim / overlay layer is added anywhere. */
+.jg-work {
+  background: #191b20 url("work-backdrop.jpg") center top / cover no-repeat;
+}
+.jg-work-slide {
+  background: #191b20 url("work-backdrop.jpg") center top / cover no-repeat;
+}
+@media (min-width: 901px) {
+  .jg-work.jr-wipe-on .jg-work-slide {
+    background: #191b20 url("work-backdrop.jpg") center top / cover no-repeat;
+  }
+}
+.jg-work-slide__ambient img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 17vh, #000 25vh);
+  mask-image: linear-gradient(to bottom, transparent 0, transparent 17vh, #000 25vh);
+}
+/* Header text itself, brighter: role + date + inactive
+   language option were at 0.45-0.55 opacity. (Theme colours
+   themselves are set by the v2.5 rules below.) */
+.jg-header__date {
+  opacity: 0.85;
+}
+.jr-lang-toggle__opt {
+  opacity: 0.65;
+}
+.jg-nav__link {
+  opacity: 0.9;
+}
+.jg-nav__link.is-active {
+  opacity: 1;
+}
+
+/* ---------- v2.4 §3. Nav scroll-fill ---------- */
+/* Each nav link gets a second text layer (.jr-nav-fill,
+   added by JS) in lavender, clipped left-to-right by the
+   section's scroll progress (JS sets clip-path inline,
+   strictly 1:1 with scroll). Base text stays underneath, so
+   the title is legible at every fill level. The fill sits
+   above the lavender indicator square (z-index 2 vs the
+   square's 0); its tone is deeper than the square so the
+   progress reads even while the square is behind it. */
+.jr-nav-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0.12rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  color: #b3a1ff;
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+html.jr-hdr-light .jr-nav-fill {
+  color: #6a58d8;
+}
+html.jr-lang-zh .jr-nav-fill {
+  letter-spacing: 0.18em;
+}
+
+/* ---------- v2.5. Header colour follows the SECTION, never scroll direction ---------- */
+/* The overlay sets html.jr-hdr-dark / html.jr-hdr-light from
+   scroll POSITION (which section the y=40 probe line is in).
+   These !important rules override BOTH bundle mechanisms:
+   .is-light-text (Dc: [data-dark-section] rect probe) and
+   body.is-hero-dark (th: tear-timeline progress with scrub
+   lag — the direction-dependent hysteresis). The bundle's
+   own 0.35s colour/background transition stays, so the flip
+   at a section boundary is short and smooth, never a flash.
+   Work / Info (dark) => white header in BOTH directions;
+   Hero / Research / Footer (light) => black header in BOTH
+   directions. Mobile uses the same classes. */
+html.jr-hdr-dark .site-header.jg-header {
+  color: #f3f4ef !important;
+  background: linear-gradient(to bottom, #191b20f5, #191b20e0 62%, #191b2000) !important;
+}
+html.jr-hdr-dark .site-header.jg-header .jg-header__role {
+  color: rgba(243, 244, 239, 0.85) !important;
+}
+html.jr-hdr-dark .jr-lang-toggle {
+  color: #f3f4ef !important;
+}
+html.jr-hdr-light .site-header.jg-header {
+  color: #191b20 !important;
+  background: linear-gradient(to bottom, #f3f4effa, #f3f4efeb 62%, #f3f4ef00) !important;
+}
+html.jr-hdr-light .site-header.jg-header:not(.is-scrolled) {
+  background: none !important;
+}
+html.jr-hdr-light .site-header.jg-header .jg-header__role {
+  color: rgba(25, 27, 32, 0.8) !important;
+}
+html.jr-hdr-light .jr-lang-toggle {
+  color: #191b20 !important;
+}
+
+/* ---------- v2.6 §3. Per-link header theme ---------- */
+/* During a section-boundary crossing the four nav links
+   straddle two sections; the single html-level theme cannot
+   keep them all readable (kasper's screenshot: lower links
+   black on black). JS sets jr-link-dark / jr-link-light per
+   link from the section behind THAT link. The selectors carry
+   the html theme class so they outrank the html-level header
+   colour rules above; the link colour itself is set directly
+   on the link, so it also beats the inherited header colour.
+   Fill colours follow the link's own theme. */
+html.jr-hdr-dark .jg-nav__link.jr-link-dark,
+html.jr-hdr-light .jg-nav__link.jr-link-dark {
+  color: #f3f4ef !important;
+}
+html.jr-hdr-dark .jg-nav__link.jr-link-light,
+html.jr-hdr-light .jg-nav__link.jr-link-light {
+  color: #191b20 !important;
+}
+html.jr-hdr-dark .jg-nav__link.jr-link-dark .jr-nav-fill,
+html.jr-hdr-light .jg-nav__link.jr-link-dark .jr-nav-fill {
+  color: #b3a1ff;
+}
+html.jr-hdr-dark .jg-nav__link.jr-link-light .jr-nav-fill,
+html.jr-hdr-light .jg-nav__link.jr-link-light .jr-nav-fill {
+  color: #6a58d8;
+}
+
+/* ---------- UiMoments card: full icon sheet, no crop ----------
+   The UiMoments cover is a complete 9x4 = 36 icon sheet
+   (2048x1152); the card window is 4:3, so object-fit: cover
+   slices the left/right icon columns. Only this card — marked
+   .jr-ui-contained by JS (markUiMomentsContain) — uses
+   contain; the letterbox is filled with #0E0F11, sampled from
+   the image edges (corners #0a0a0c-#141316), so it blends into
+   the image background and is nearly invisible. Hover zoom is
+   off for this card (scaling would re-crop the edge icons);
+   the wipe timeline also holds its image at scale 1. The
+   frosted ambient behind the card stays cover blur. */
+.jg-work-slide.jr-ui-contained .jg-work-slide__card,
+.jg-work-slide.jr-ui-contained .jg-work-slide__card img {
+  background: #0E0F11;
+}
+.jg-work-slide.jr-ui-contained .jg-work-slide__card img {
+  object-fit: contain;
+}
+.jg-work-slide.jr-ui-contained .jg-work-slide__card:hover img {
+  transform: none;
+}
+.jr-hero-index__item.jr-ui-contained .jr-hero-index__thumb {
+  background: #0E0F11;
+}
+.jr-hero-index__item.jr-ui-contained .jr-hero-index__thumb img {
+  object-fit: contain;
+}

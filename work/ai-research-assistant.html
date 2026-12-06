@@ -7,16 +7,28 @@
   <meta name="description" content="把重阅读的研究工作按「溯源」重新排过，而不是按流畅度。" />
   <meta name="theme-color" content="#f7f6f3" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;600;900&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
   <script>
     try { if (sessionStorage.getItem('kasper:transition')) document.documentElement.classList.add('is-entering'); } catch (e) {}
   </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <script type="module" crossorigin src="../assets/main-DXE8ojFl.js"></script>
+  <script type="module" src="../assets/jordan-replication.js?v=2"></script>
   <link rel="stylesheet" crossorigin href="../assets/main-CXKwn2Nt.css">
+  <link rel="stylesheet" href="../assets/jordan-replication.css?v=2">
 </head>
 <body>
+  <div class="jr-entry-curtain" aria-hidden="true"></div>
   <div class="page-curtain"></div>
 
-  <a class="jg-case-back" href="../index.html#work" data-transition>[←] BACK</a>
+  <a class="jg-case-back" href="../index.html#work" data-transition data-hover-stagger data-i18n="ra-001" data-i18n-mode="stagger">[←] BACK</a>
 
   <section class="jg-case-hero">
     <img class="jg-case-hero__bg" data-src="assets/previews/research.webp" alt="AI Research Assistant" />
@@ -29,16 +41,16 @@
         <div class="case__kicker">
           <span>02 / 06</span>
           <span>2026</span>
-          <span>概念设计 · 未上线</span>
+          <span data-i18n="ra-004">概念设计 · 未上线</span>
         </div>
         <h1 class="jg-case-drawer__title">AI Research Assistant</h1>
-        <p class="jg-case-drawer__summary">把重阅读的研究工作按「溯源」重新排过，而不是按流畅度。</p>
+        <p class="jg-case-drawer__summary" data-i18n="ra-005">把重阅读的研究工作按「溯源」重新排过，而不是按流畅度。</p>
       </div>
       <dl class="jg-case-drawer__meta">
-        <div><dt>Role</dt><dd>概念与产品定义</dd></div>
-        <div><dt>Type</dt><dd>概念设计</dd></div>
-        <div><dt>Year</dt><dd>2026</dd></div>
-        <div><dt>Tools</dt><dd>Figma · LLM 工作流映射 · 引用模型</dd></div>
+        <div><dt data-i18n="ra-006">Role</dt><dd data-i18n="ra-007">概念与产品定义</dd></div>
+        <div><dt data-i18n="ra-008">Type</dt><dd data-i18n="ra-009">概念设计</dd></div>
+        <div><dt data-i18n="ra-010">Year</dt><dd>2026</dd></div>
+        <div><dt data-i18n="ra-012">Tools</dt><dd data-i18n="ra-013">Figma · LLM 工作流映射 · 引用模型</dd></div>
       </dl>
     </div>
   </div>
@@ -46,87 +58,87 @@
   <main class="case">
     <div class="case__body">
       <section class="case-block">
-        <div class="case-block__no">01 — 概念</div>
-        <div class="case-block__text"><p>一个把引用放在第一位的研究助手概念。文档进去，出来一张结构化、可以交叉参照的阅读界面。</p><p>这是一个概念设计。没训过模型，也没做过用户测试——这一页的东西都不是已交付的成果。</p>
+        <div class="case-block__no" data-i18n="ra-014">01 — 概念</div>
+        <div class="case-block__text"><p data-i18n="ra-015">一个把引用放在第一位的研究助手概念。文档进去，出来一张结构化、可以交叉参照的阅读界面。</p><p data-i18n="ra-016">这是一个概念设计。没训过模型，也没做过用户测试——这一页的东西都不是已交付的成果。</p>
         </div>
       </section>
 
         <figure class="case-figure" data-image-reveal>
-          <img data-src="assets/work/research/01.webp" width="1200" height="900" alt="研究笔记示意" loading="lazy" decoding="async" />
-          <figcaption><b>01</b><span>阅读界面草图 — 论断与出处并列</span></figcaption>
+          <img data-src="assets/work/research/01.webp" width="1200" height="900" alt="研究笔记示意" loading="lazy" decoding="async"  data-i18n-alt="ra-017"/>
+          <figcaption><b>01</b><span data-i18n="ra-018">阅读界面草图 — 论断与出处并列</span></figcaption>
         </figure>
 
     <section class="research">
       <div class="research__head">
-        <h2>用户调研</h2>
-        <span>Research &amp; Evidence</span>
+        <h2 data-i18n="ra-019">用户调研</h2>
+        <span data-i18n="ra-020">Research &amp; Evidence</span>
       </div>
-      <p class="research__lede">这个项目停在概念阶段——调研计划已经写好，但还没有执行。下面区分「已确认的判断」与「尚未验证的假设」。</p>
-      <p class="research__source">资料来源：项目作品集问题陈述；无问卷、访谈或测试记录</p>
-      <dl class="research-grid"><div><dt>调研背景</dt><dd>现有助手擅长生成流畅段落，弱于说明每句话的出处。而在学术阅读里，一句没有出处的话没有价值——验证它要额外花时间，成本被悄悄转移回读者身上。</dd></div><div><dt>目标用户</dt><dd>需要做重阅读的人：研究生、研究者、以及需要跨文献比对的产品与策略岗。原资料未给出用户画像与分层。<span class="tbd">待补充</span></dd></div><div><dt>调研目标</dt><dd>① 确认「溯源」是否真的比「流畅」更影响信任与效率；② 找出读者在何处放弃验证；③ 判断引用优先的版式能否改变阅读行为，而不只是看起来严谨。</dd></div><div><dt>方法与样本</dt><dd>尚未执行。计划采用绿野仙踪法（Wizard-of-Oz），邀请 5 位研究者完成一次真实文献综述。此为计划，不是已完成的调研。<span class="tbd">待补充</span></dd></div></dl>
+      <p class="research__lede" data-i18n="ra-021">这个项目停在概念阶段——调研计划已经写好，但还没有执行。下面区分「已确认的判断」与「尚未验证的假设」。</p>
+      <p class="research__source" data-i18n="ra-022">资料来源：项目作品集问题陈述；无问卷、访谈或测试记录</p>
+      <dl class="research-grid"><div><dt data-i18n="ra-023">调研背景</dt><dd data-i18n="ra-024">现有助手擅长生成流畅段落，弱于说明每句话的出处。而在学术阅读里，一句没有出处的话没有价值——验证它要额外花时间，成本被悄悄转移回读者身上。</dd></div><div><dt data-i18n="ra-025">目标用户</dt><dd data-i18n="ra-026" data-i18n-mode="html">需要做重阅读的人：研究生、研究者、以及需要跨文献比对的产品与策略岗。原资料未给出用户画像与分层。<span class="tbd">待补充</span></dd></div><div><dt data-i18n="ra-027">调研目标</dt><dd data-i18n="ra-028">① 确认「溯源」是否真的比「流畅」更影响信任与效率；② 找出读者在何处放弃验证；③ 判断引用优先的版式能否改变阅读行为，而不只是看起来严谨。</dd></div><div><dt data-i18n="ra-029">方法与样本</dt><dd data-i18n="ra-030" data-i18n-mode="html">尚未执行。计划采用绿野仙踪法（Wizard-of-Oz），邀请 5 位研究者完成一次真实文献综述。此为计划，不是已完成的调研。<span class="tbd">待补充</span></dd></div></dl>
       
       
       
       
-      <p class="research-placeholder">本项目的调研数据尚未产生。作品集只记录了「问题判断」与「计划方法」，没有任何问卷、访谈、样本量或测试结果。为避免编造，此处不做数字呈现——待绿野仙踪测试完成后回填。</p>
+      <p class="research-placeholder" data-i18n="ra-031" data-i18n-mode="html">本项目的调研数据尚未产生。作品集只记录了「问题判断」与「计划方法」，没有任何问卷、访谈、样本量或测试结果。为避免编造，此处不做数字呈现——待绿野仙踪测试完成后回填。</p>
       
     </section>
 
       <section class="case-block">
-        <div class="case-block__no">02 — 问题</div>
-        <div class="case-block__text"><p>现有助手写流畅段落很在行，却不擅长告诉你每句话从哪来。在学术阅读里，没有出处的句子没有价值——验证它要花时间。</p><p>真正的瓶颈不是理解速度，是得时刻记着一张图：谁主张了什么，哪两篇论文在悄悄互相反对。</p>
+        <div class="case-block__no" data-i18n="ra-032">02 — 问题</div>
+        <div class="case-block__text"><p data-i18n="ra-033">现有助手写流畅段落很在行，却不擅长告诉你每句话从哪来。在学术阅读里，没有出处的句子没有价值——验证它要花时间。</p><p data-i18n="ra-034">真正的瓶颈不是理解速度，是得时刻记着一张图：谁主张了什么，哪两篇论文在悄悄互相反对。</p>
         </div>
       </section>
 
       <section class="case-block">
-        <div class="case-block__no">03 — 工作流</div>
-        <div class="case-block__text"><p>五个动作，每一步都能往回走。</p>
+        <div class="case-block__no" data-i18n="ra-035">03 — 工作流</div>
+        <div class="case-block__text"><p data-i18n="ra-036">五个动作，每一步都能往回走。</p>
           <ol class="case-steps">
-            <li><span class="n">01</span><div><h3>导入</h3><p>批量导入 PDF，保留页级锚点。</p></div></li>
-            <li><span class="n">02</span><div><h3>抽取</h3><p>论断、定义与数据抽进一张结构化表。</p></div></li>
-            <li><span class="n">03</span><div><h3>比读</h3><p>跨文档对齐，先呈现分歧再呈现共识。</p></div></li>
-            <li><span class="n">04</span><div><h3>回答</h3><p>每句生成内容都带引用，否则明确标为推断。</p></div></li>
-            <li><span class="n">05</span><div><h3>成稿</h3><p>导出草稿，每段都可跳回来源页。</p></div></li>
+            <li><span class="n">01</span><div><h3 data-i18n="ra-037">导入</h3><p data-i18n="ra-038">批量导入 PDF，保留页级锚点。</p></div></li>
+            <li><span class="n">02</span><div><h3 data-i18n="ra-039">抽取</h3><p data-i18n="ra-040">论断、定义与数据抽进一张结构化表。</p></div></li>
+            <li><span class="n">03</span><div><h3 data-i18n="ra-041">比读</h3><p data-i18n="ra-042">跨文档对齐，先呈现分歧再呈现共识。</p></div></li>
+            <li><span class="n">04</span><div><h3 data-i18n="ra-043">回答</h3><p data-i18n="ra-044">每句生成内容都带引用，否则明确标为推断。</p></div></li>
+            <li><span class="n">05</span><div><h3 data-i18n="ra-045">成稿</h3><p data-i18n="ra-046">导出草稿，每段都可跳回来源页。</p></div></li>
           </ol>
         </div>
       </section>
 
         <figure class="case-figure" data-image-reveal>
-          <img data-src="assets/work/research/02.webp" width="1200" height="900" alt="结构化抽取示意" loading="lazy" decoding="async" />
-          <figcaption><b>02</b><span>抽取结果 — 一张表装下所有论断</span></figcaption>
+          <img data-src="assets/work/research/02.webp" width="1200" height="900" alt="结构化抽取示意" loading="lazy" decoding="async"  data-i18n-alt="ra-047"/>
+          <figcaption><b>02</b><span data-i18n="ra-048">抽取结果 — 一张表装下所有论断</span></figcaption>
         </figure>
 
       <section class="case-block">
-        <div class="case-block__no">04 — 自动化边界</div>
-        <div class="case-block__text"><p>不是每一步都该自动化。抽取和对齐是模型拿手的高置信任务；解释和判断留给读者，界面也把这点说清楚：推断的结论和抽取的事实，看起来就是分开的。</p><p>分开这件事本身就是设计。把抽取和推断混在一起的工具，比没有工具更糟——验证的活儿又悄悄落回用户头上。</p>
+        <div class="case-block__no" data-i18n="ra-049">04 — 自动化边界</div>
+        <div class="case-block__text"><p data-i18n="ra-050">不是每一步都该自动化。抽取和对齐是模型拿手的高置信任务；解释和判断留给读者，界面也把这点说清楚：推断的结论和抽取的事实，看起来就是分开的。</p><p data-i18n="ra-051">分开这件事本身就是设计。把抽取和推断混在一起的工具，比没有工具更糟——验证的活儿又悄悄落回用户头上。</p>
         </div>
       </section>
 
         <figure class="case-figure" data-image-reveal>
-          <img data-src="assets/work/research/03.webp" width="1200" height="900" alt="界面分区示意" loading="lazy" decoding="async" />
-          <figcaption><b>03</b><span>推断与事实在视觉上分开</span></figcaption>
+          <img data-src="assets/work/research/03.webp" width="1200" height="900" alt="界面分区示意" loading="lazy" decoding="async"  data-i18n-alt="ra-052"/>
+          <figcaption><b>03</b><span data-i18n="ra-053">推断与事实在视觉上分开</span></figcaption>
         </figure>
 
       <section class="case-block">
-        <div class="case-block__no">05 — 局限与下一步</div>
-        <div class="case-block__text"><p>已知局限：长表格和非英文来源还是会误引；学术文章写得密的时候，模型分不清「保留意见」和「明确主张」。</p><p>下一步是用绿野仙踪法找五位研究者做一次真实文献综述，看引用优先的版式是真的改变了阅读行为，还是只是看起来严谨。</p>
+        <div class="case-block__no" data-i18n="ra-054">05 — 局限与下一步</div>
+        <div class="case-block__text"><p data-i18n="ra-055">已知局限：长表格和非英文来源还是会误引；学术文章写得密的时候，模型分不清「保留意见」和「明确主张」。</p><p data-i18n="ra-056">下一步是用绿野仙踪法找五位研究者做一次真实文献综述，看引用优先的版式是真的改变了阅读行为，还是只是看起来严谨。</p>
         </div>
       </section>
     </div>
 
     <a class="jg-case-next" href="./smart-beauty-pillow.html" data-transition>
       <img class="jg-case-next__bg" data-src="assets/previews/pillow.webp" alt="" />
-      <span class="jg-case-next__label">[NEXT PROJECT]</span>
+      <span class="jg-case-next__label" data-i18n="ra-057">[NEXT PROJECT]</span>
       <strong class="jg-case-next__title">Smart Beauty Pillow <span>[↗]</span></strong>
     </a>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__grid">
-      <dl><dt>Email</dt><dd><a href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a></dd></dl>
-      <dl><dt>Location</dt><dd>Wuhan, China</dd></dl>
-      <dl><dt>Index</dt><dd><a href="../index.html" data-transition>All works</a></dd></dl>
-      <dl><dt>© 2026</dt><dd>Kasper Kuai</dd></dl>
+      <dl><dt data-i18n="ra-058">Email</dt><dd><a href="mailto:kasper5201314@gmail.com" data-hover-stagger data-i18n="ra-059">kasper5201314@gmail.com</a></dd></dl>
+      <dl><dt data-i18n="ra-060">Location</dt><dd>Wuhan, China</dd></dl>
+      <dl><dt data-i18n="ra-061">Index</dt><dd><a href="../index.html" data-transition data-hover-stagger data-i18n="ra-062">All works</a></dd></dl>
+      <dl><dt data-i18n="ra-063">© 2026</dt><dd>Kasper Kuai</dd></dl>
     </div>
   </footer>
 

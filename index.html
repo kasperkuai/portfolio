@@ -9,12 +9,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;600;900&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
     <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
     <noscript><style>.k-intro{display:none}.jg-hero__statement,.jg-hero__portrait{opacity:1}</style></noscript>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
     <script type="module" crossorigin src="./assets/main-DXE8ojFl.js"></script>
+    <script type="module" src="./assets/jordan-replication.js?v=2"></script>
     <link rel="stylesheet" crossorigin href="./assets/main-CXKwn2Nt.css">
+    <link rel="stylesheet" href="./assets/jordan-replication.css?v=2">
   </head>
   <body class="is-home">
+  <div class="jr-entry-curtain" aria-hidden="true"></div>
     <!-- 进入层：大 K → 停留 → 整层上移，释放滚动 -->
     <div class="k-intro" id="k-intro" aria-hidden="true">
       <div class="k-intro__mark">K<span class="k-intro__tm">™</span></div>
@@ -35,19 +47,19 @@
     <!-- 3 栏固定 Header -->
     <header class="site-header jg-header">
       <nav class="jg-nav" aria-label="Primary">
-        <a class="jg-nav__link" href="#info" data-nav-target="info" data-hover-stagger>
+        <a class="jg-nav__link" href="#info" data-nav-target="info" data-hover-stagger data-i18n="idx-001" data-i18n-mode="stagger">
           <span class="jg-nav__bg" aria-hidden="true"></span>
           <span>01 INFO</span>
         </a>
-        <a class="jg-nav__link" href="#work" data-nav-target="work" data-hover-stagger>
+        <a class="jg-nav__link" href="#work" data-nav-target="work" data-hover-stagger data-i18n="idx-002" data-i18n-mode="stagger">
           <span class="jg-nav__bg" aria-hidden="true"></span>
           <span>02 WORK</span>
         </a>
-        <a class="jg-nav__link" href="#archive" data-nav-target="archive" data-hover-stagger>
+        <a class="jg-nav__link" href="#research" data-nav-target="research" data-hover-stagger data-i18n="idx-003" data-i18n-mode="stagger">
           <span class="jg-nav__bg" aria-hidden="true"></span>
-          <span>03 ARCHIVE</span>
+          <span>03 RESEARCH</span>
         </a>
-        <a class="jg-nav__link" href="#contact" data-nav-target="contact" data-hover-stagger>
+        <a class="jg-nav__link" href="#contact" data-nav-target="contact" data-hover-stagger data-i18n="idx-004" data-i18n-mode="stagger">
           <span class="jg-nav__bg" aria-hidden="true"></span>
           <span>04 CONTACT</span>
         </a>
@@ -56,12 +68,13 @@
 
       <div class="jg-header__center">
         <a class="jg-header__brand" href="./index.html" data-hover-stagger>KASPER KUAI</a>
-        <span class="jg-header__role">PRODUCT &amp; AI DESIGNER</span>
+        <span class="jg-header__role" data-i18n="idx-005">PRODUCT &amp; AI DESIGNER</span>
       </div>
 
       <div class="jg-header__right">
         <span id="clock">--:--:-- [WH]</span>
         <span class="jg-header__date" id="date-label">----.--.--</span>
+        <button class="jr-lang-toggle" type="button" aria-label="Switch language / 切换语言"><span class="jr-lang-toggle__opt is-on" data-lang="en">EN</span><span class="jr-lang-toggle__sep">/</span><span class="jr-lang-toggle__opt" data-lang="zh">中文</span></button>
       </div>
     </header>
 
@@ -82,10 +95,10 @@
           <span class="jg-hero__reveal-k">K</span>
           <div class="jg-hero__reveal-meta">
             <span class="jg-hero__reveal-name">KASPER KUAI</span>
-            <span class="jg-hero__reveal-role">PRODUCT &amp; AI DESIGNER</span>
+            <span class="jg-hero__reveal-role" data-i18n="idx-006">PRODUCT &amp; AI DESIGNER</span>
           </div>
           <div class="jg-hero__reveal-foot">
-            <span>SIX SELECTED WORKS</span>
+            <span data-i18n="idx-007">SIX SELECTED WORKS</span>
             <span>MACAU / WH — 2026</span>
           </div>
         </div>
@@ -96,10 +109,10 @@
           <canvas class="jg-canvas-bg" id="jg-canvas-bg" aria-hidden="true"></canvas>
 
           <div class="jg-hero__split-left">
-            <h1 class="jg-hero__statement">
+            <h1 class="jg-hero__statement" data-i18n="idx-009" data-i18n-mode="html">
               Crafting <em>order</em><br />within complexity.
             </h1>
-            <div class="jg-hero__scroll">[SCROLL TO EXPLORE]</div>
+            <div class="jg-hero__scroll" data-i18n="idx-010">[SCROLL TO EXPLORE]</div>
           </div>
 
           <div class="jg-hero__split-right">
@@ -108,7 +121,7 @@
             </figure>
             <div class="jg-hero__portrait-cap">
               <span class="jg-hero__portrait-k">K</span>
-              <span>MACAU / 2025 — 本人与猫</span>
+              <span data-i18n="idx-011">MACAU / 2025 — 本人与猫</span>
             </div>
           </div>
 
@@ -130,17 +143,25 @@
               <div class="jg-thumb__media"><img data-src="assets/previews/ecorea.webp" alt="ECOREA" /></div>
             </a>
           </div>
+          <div class="jr-hero-index" aria-label="Works index">
+            <button class="jr-hero-index__item" type="button" data-work="0" data-img="assets/previews/virtuwear.webp" data-title="VIRTUWEAR"><span class="jr-hero-index__thumb"><img src="assets/previews/virtuwear.webp" alt="" /></span><span class="jr-hero-index__label"><span class="jr-hero-index__num">01</span><span class="jr-hero-index__name">VIRTUWEAR</span></span></button>
+            <button class="jr-hero-index__item" type="button" data-work="1" data-img="assets/previews/research.webp" data-title="AI Research Assistant"><span class="jr-hero-index__thumb"><img src="assets/previews/research.webp" alt="" /></span><span class="jr-hero-index__label"><span class="jr-hero-index__num">02</span><span class="jr-hero-index__name">AI Research Assistant</span></span></button>
+            <button class="jr-hero-index__item" type="button" data-work="2" data-img="assets/previews/pillow.webp" data-title="Smart Beauty Pillow"><span class="jr-hero-index__thumb"><img src="assets/previews/pillow.webp" alt="" /></span><span class="jr-hero-index__label"><span class="jr-hero-index__num">03</span><span class="jr-hero-index__name">Smart Beauty Pillow</span></span></button>
+            <button class="jr-hero-index__item" type="button" data-work="3" data-img="assets/previews/ecorea.webp" data-title="ECOREA"><span class="jr-hero-index__thumb"><img src="assets/previews/ecorea.webp" alt="" /></span><span class="jr-hero-index__label"><span class="jr-hero-index__num">04</span><span class="jr-hero-index__name">ECOREA</span></span></button>
+            <button class="jr-hero-index__item" type="button" data-work="4" data-img="assets/previews/cha-chaan-teng.webp" data-title="CHA CHAAN TENG"><span class="jr-hero-index__thumb"><img src="assets/previews/cha-chaan-teng.webp" alt="" /></span><span class="jr-hero-index__label"><span class="jr-hero-index__num">05</span><span class="jr-hero-index__name">CHA CHAAN TENG</span></span></button>
+            <button class="jr-hero-index__item" type="button" data-work="5" data-img="assets/previews/uimoment-studio.webp" data-title="UiMoments Studio"><span class="jr-hero-index__thumb"><img src="assets/previews/uimoment-studio.webp" alt="" /></span><span class="jr-hero-index__label"><span class="jr-hero-index__num">06</span><span class="jr-hero-index__name">UiMoments Studio</span></span></button>
+          </div>
         </div>
       </section>
 
       <!-- 2. INFO (#info, 深色 #191B20) -->
       <section class="jg-info" id="info" data-dark-section>
+        <div class="jg-info__gothic">About</div>
         <div class="jg-info__about-stage">
           <div class="jg-info__dim" aria-hidden="true"></div>
           <div class="jg-info__photo is-1" data-parallax="-18">
             <img data-src="assets/personal/about-01.webp" alt="Kasper 在澳门大三巴前的抓拍" />
           </div>
-          <div class="jg-info__gothic">About</div>
           <div class="jg-info__photo is-2" data-parallax="20">
             <img data-src="assets/personal/about-02.webp" alt="Kasper 在展览现场手写调研记录" />
           </div>
@@ -150,26 +171,67 @@
         </div>
 
         <div class="jg-services">
-          <div class="jg-services__watermark" aria-hidden="true">About</div>
+          <p class="jg-info__intro" data-i18n="idx-027">Product &amp; interaction designer. BFA in Fashion &amp; Apparel Design, Wuhan Business University — average 88/100, top 3% overall, exchange student at the University of Macau (2025). I work where AI, interaction and creative technology meet: AI product design, AIGC content and real-time 3D interfaces — now looking for product and interaction roles in Shanghai.</p>
           <div class="jg-service-row">
             <span class="jg-service-row__idx">[01]</span>
-            <h2 class="jg-service-row__title">AI Product Design</h2>
-            <p class="jg-service-row__desc">Designing LLM workflows, computer vision try-on pipelines, and agentic interfaces that turn probabilistic models into calm, predictable tools.</p>
+            <h2 class="jg-service-row__title" data-i18n="idx-012">AI Product Design</h2>
+            <p class="jg-service-row__desc" data-i18n="idx-013">Designing LLM workflows, computer vision try-on pipelines, and agentic interfaces that turn probabilistic models into calm, predictable tools.</p>
           </div>
           <div class="jg-service-row">
             <span class="jg-service-row__idx">[02]</span>
-            <h2 class="jg-service-row__title">Design Systems</h2>
-            <p class="jg-service-row__desc">Building tokenized component libraries, micro-interaction specs, and production-ready UI kits that scale across web and hardware surfaces.</p>
+            <h2 class="jg-service-row__title" data-i18n="idx-014">Design Systems</h2>
+            <p class="jg-service-row__desc" data-i18n="idx-015">Building tokenized component libraries, micro-interaction specs, and production-ready UI kits that scale across web and hardware surfaces.</p>
           </div>
           <div class="jg-service-row">
             <span class="jg-service-row__idx">[03]</span>
-            <h2 class="jg-service-row__title">Interactive &amp; 3D UI</h2>
-            <p class="jg-service-row__desc">Crafting spatial interfaces, Unreal Engine HUDs, and GSAP/WebGL motion systems with tactile physicality.</p>
+            <h2 class="jg-service-row__title" data-i18n="idx-016">Interactive &amp; 3D UI</h2>
+            <p class="jg-service-row__desc" data-i18n="idx-017">Crafting spatial interfaces, Unreal Engine HUDs, and GSAP/WebGL motion systems with tactile physicality.</p>
           </div>
           <div class="jg-service-row">
             <span class="jg-service-row__idx">[04]</span>
-            <h2 class="jg-service-row__title">Creative Direction</h2>
-            <p class="jg-service-row__desc">Bridging cultural storytelling, hardware ergonomics, and editorial typography from zero-to-one concept to shipped product.</p>
+            <h2 class="jg-service-row__title" data-i18n="idx-018">Creative Direction</h2>
+            <p class="jg-service-row__desc" data-i18n="idx-019">Bridging cultural storytelling, hardware ergonomics, and editorial typography from zero-to-one concept to shipped product.</p>
+          </div>
+        </div>
+        <div class="jg-info__group">
+          <div class="jg-info__subhead" data-i18n="idx-028">EXPERIENCE</div>
+          <div class="jg-service-row">
+            <span class="jg-service-row__idx">[05]</span>
+            <h2 class="jg-service-row__title" data-i18n="idx-029">Guangzhou Zhijie Yishu Creative Technology</h2>
+            <p class="jg-service-row__desc" data-i18n="idx-032">AI Digital Creative Product Planning Intern · 2026.07–2026.09 — Digital creative planning with ChatGPT-assisted concepting, research and content strategy; AIGC visual production, prompt tuning and result selection.</p>
+          </div>
+          <div class="jg-service-row">
+            <span class="jg-service-row__idx">[06]</span>
+            <h2 class="jg-service-row__title" data-i18n="idx-030">Banmi Sunshine (Beijing) International Culture &amp; Media</h2>
+            <p class="jg-service-row__desc" data-i18n="idx-033">AI Product Intern · 2025.06–2026.08 — Competitor analysis of AI content generation and assistant products; user-feedback-driven requirements, breaking down generation, display and re-edit flows; Figma prototypes and PRD work, following development and testing through to acceptance.</p>
+          </div>
+          <div class="jg-service-row">
+            <span class="jg-service-row__idx">[07]</span>
+            <h2 class="jg-service-row__title" data-i18n="idx-031">Hubei Xingyi Media</h2>
+            <p class="jg-service-row__desc" data-i18n="idx-034">Graphic Designer · 2024.07–2024.08 — Five design projects across digital and print; 40+ digital visual assets and 20+ print pieces delivered.</p>
+          </div>
+        </div>
+        <div class="jg-info__group">
+          <div class="jg-info__subhead" data-i18n="idx-035">SKILLS</div>
+          <div class="jg-service-row">
+            <span class="jg-service-row__idx">[08]</span>
+            <h2 class="jg-service-row__title" data-i18n="idx-036">Product &amp; UX</h2>
+            <p class="jg-service-row__desc" data-i18n="idx-040">User research, competitor analysis, requirements, interaction design, information architecture, Figma prototyping.</p>
+          </div>
+          <div class="jg-service-row">
+            <span class="jg-service-row__idx">[09]</span>
+            <h2 class="jg-service-row__title" data-i18n="idx-037">Design Tools</h2>
+            <p class="jg-service-row__desc" data-i18n="idx-041">Figma, Axure, XMind, Photoshop, Illustrator, Blender, CLO 3D.</p>
+          </div>
+          <div class="jg-service-row">
+            <span class="jg-service-row__idx">[10]</span>
+            <h2 class="jg-service-row__title" data-i18n="idx-038">AI Tools</h2>
+            <p class="jg-service-row__desc" data-i18n="idx-042">ChatGPT, Gemini, Antigravity — LLM applications, prompt design, AI-assisted development.</p>
+          </div>
+          <div class="jg-service-row">
+            <span class="jg-service-row__idx">[11]</span>
+            <h2 class="jg-service-row__title" data-i18n="idx-039">Engineering &amp; 3D</h2>
+            <p class="jg-service-row__desc" data-i18n="idx-043">Python, MediaPipe, UE5, Tripo3D — AI 3D modeling, real-time pose recognition, interactive development.</p>
           </div>
         </div>
       </section>
@@ -190,7 +252,7 @@
                 <span class="jg-tag">UNREAL ENGINE</span>
                 <span class="jg-tag">2026</span>
               </div>
-              <a class="jg-work-slide__cta" href="./work/virtuwear.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+              <a class="jg-work-slide__cta" href="./work/virtuwear.html" data-transition data-hover-stagger data-i18n="idx-020" data-i18n-mode="stagger">VIEW PROJECT [↗]</a>
             </div>
           </div>
         </article>
@@ -209,7 +271,7 @@
                 <span class="jg-tag">PRODUCT UX</span>
                 <span class="jg-tag">2026</span>
               </div>
-              <a class="jg-work-slide__cta" href="./work/ai-research-assistant.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+              <a class="jg-work-slide__cta" href="./work/ai-research-assistant.html" data-transition data-hover-stagger data-i18n="idx-021" data-i18n-mode="stagger">VIEW PROJECT [↗]</a>
             </div>
           </div>
         </article>
@@ -228,7 +290,7 @@
                 <span class="jg-tag">IOT APP</span>
                 <span class="jg-tag">2026</span>
               </div>
-              <a class="jg-work-slide__cta" href="./work/smart-beauty-pillow.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+              <a class="jg-work-slide__cta" href="./work/smart-beauty-pillow.html" data-transition data-hover-stagger data-i18n="idx-022" data-i18n-mode="stagger">VIEW PROJECT [↗]</a>
             </div>
           </div>
         </article>
@@ -247,7 +309,7 @@
                 <span class="jg-tag">GAME UI</span>
                 <span class="jg-tag">2026</span>
               </div>
-              <a class="jg-work-slide__cta" href="./work/ecorea.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+              <a class="jg-work-slide__cta" href="./work/ecorea.html" data-transition data-hover-stagger data-i18n="idx-023" data-i18n-mode="stagger">VIEW PROJECT [↗]</a>
             </div>
           </div>
         </article>
@@ -266,7 +328,7 @@
                 <span class="jg-tag">CULTURE</span>
                 <span class="jg-tag">2025–26</span>
               </div>
-              <a class="jg-work-slide__cta" href="./work/cha-chaan-teng.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+              <a class="jg-work-slide__cta" href="./work/cha-chaan-teng.html" data-transition data-hover-stagger data-i18n="idx-024" data-i18n-mode="stagger">VIEW PROJECT [↗]</a>
             </div>
           </div>
         </article>
@@ -285,64 +347,107 @@
                 <span class="jg-tag">MOTION KIT</span>
                 <span class="jg-tag">2026</span>
               </div>
-              <a class="jg-work-slide__cta" href="./work/uimoment-studio.html" data-transition data-hover-stagger>VIEW PROJECT [↗]</a>
+              <a class="jg-work-slide__cta" href="./work/uimoment-studio.html" data-transition data-hover-stagger data-i18n="idx-025" data-i18n-mode="stagger">VIEW PROJECT [↗]</a>
             </div>
           </div>
         </article>
       </section>
 
-      <!-- 4. ARCHIVE (#archive) -->
-      <section class="jg-archive" id="archive">
-        <div class="jg-archive__head">
-          <h2 class="jg-archive__title">Archive</h2>
-          <span class="jg-archive__count">[2023 — 2026]</span>
+      <!-- 4. RESEARCH (#research) — replaces Archive (v2 §6; copy verbatim from main site research.html / data.js) -->
+      <section class="jg-research" id="research">
+        <div class="jg-research__head">
+          <p class="jg-research__kicker" data-i18n="res-kicker">RESEARCH / THINKING OUT LOUD</p>
+          <h2 class="jg-research__title" data-i18n="res-title" data-i18n-mode="html">NOTES FROM<br />THE FIELD.</h2>
+          <p class="jg-research__lead" data-i18n="res-lead">Studies, observations and one essay. Everything listed here exists — with the method stated and the limits kept visible. Where work is unfinished, it says so.</p>
+          <p class="jg-research__count" data-i18n="res-count">06 ENTRIES / 02 COMPLETED · 01 ONGOING · 01 IN REVIEW</p>
         </div>
-        <div class="jg-archive__list">
-          <div class="jg-archive-row" data-cursor="view">
-            <div class="jg-archive-row__thumbs">
-              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/virtuwear/02.webp"><img data-src="assets/work/virtuwear/02.webp" alt="" /></button>
-              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/virtuwear/03.webp"><img data-src="assets/work/virtuwear/03.webp" alt="" /></button>
+        <div class="jg-research__list">
+          <article class="jg-research-row">
+            <span class="jg-research-row__num">P-01</span>
+            <div class="jg-research-row__main">
+              <h3 class="jg-research-row__title" data-i18n="res-p01-t">A multi-functional ergonomic beauty pillow — EI paper</h3>
+              <p class="jg-research-row__desc" data-i18n="res-p01-a">Peer-reviewed paper on a pillow that has to hold three things at once: facial pressure, cervical curvature and overnight skincare. The contribution is the parametric surface plus the PE nano-soft-tube filling system, evaluated against conventional pillows on pressure distribution and moisture retention. Second author, with Kanping Yu.</p>
+              <p class="jg-research-row__cite" data-i18n="res-p01-cite" data-i18n-mode="html">Yu, K. &amp; Kuai, Y. (2026). <i>Research and Product Development of a Multi-Functional Ergonomic Beauty Pillow.</i> Frontiers in Artificial Intelligence and Applications.</p>
+              <div class="jg-research-row__links">
+                <a href="./work/smart-beauty-pillow.html" data-transition>产品案例 →</a>
+                <a href="https://kasperkuai.github.io/assets/paper/beauty-pillow-faia-2026.pdf" target="_blank" rel="noopener">PDF ↗</a>
+              </div>
             </div>
-            <div class="jg-archive-row__name"><span class="jg-archive-row__name-inner">VIRTUWEAR Try-On Pipeline</span></div>
-            <div class="jg-archive-row__year">2026</div>
-          </div>
-          <div class="jg-archive-row" data-cursor="view">
-            <div class="jg-archive-row__thumbs">
-              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/research/02.webp"><img data-src="assets/work/research/02.webp" alt="" /></button>
+            <div class="jg-research-row__side">
+              <span class="jg-research-row__tag" data-i18n="res-p01-tag">已发表 · EI / FAIA 2026</span>
+              <span class="jg-research-row__year" data-i18n="res-p01-year">2026</span>
             </div>
-            <div class="jg-archive-row__name"><span class="jg-archive-row__name-inner">LLM Citation Graph</span></div>
-            <div class="jg-archive-row__year">2026</div>
-          </div>
-          <div class="jg-archive-row" data-cursor="view">
-            <div class="jg-archive-row__thumbs">
-              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/pillow/02.webp"><img data-src="assets/work/pillow/02.webp" alt="" /></button>
-              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/pillow/03.webp"><img data-src="assets/work/pillow/03.webp" alt="" /></button>
+          </article>
+          <article class="jg-research-row">
+            <span class="jg-research-row__num">P-02</span>
+            <div class="jg-research-row__main">
+              <h3 class="jg-research-row__title" data-i18n="res-p02-t">An immersive system for made-to-measure apparel — SCI Q3, in review</h3>
+              <p class="jg-research-row__desc" data-i18n="res-p02-a">Moving made-to-measure from measuring to co-creation: an immersive system where a user adjusts pattern, fabric and construction in a virtual space and sees the garment against their own body in real time. The paper studies how immersive interaction changes customisation decisions, plus the system architecture and the evaluation method. Currently under review at an SCI Q3 journal.</p>
+              <p class="jg-research-row__cite" data-i18n="res-p02-cite" data-i18n-mode="html">Y. Kuai et al. (2026). <i>An Immersive System for Made-to-Measure Apparel.</i> SCI Q3 journal — under review.</p>
+              <div class="jg-research-row__links">
+                <a href="./work/virtuwear.html" data-transition>虚拟试衣案例 →</a>
+              </div>
             </div>
-            <div class="jg-archive-row__name"><span class="jg-archive-row__name-inner">Sleep Posture Telemetry</span></div>
-            <div class="jg-archive-row__year">2026</div>
-          </div>
-          <div class="jg-archive-row" data-cursor="view">
-            <div class="jg-archive-row__thumbs">
-              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/ecorea/02.webp"><img data-src="assets/work/ecorea/02.webp" alt="" /></button>
+            <div class="jg-research-row__side">
+              <span class="jg-research-row__tag" data-i18n="res-p02-tag">在投 · SCI 三区</span>
+              <span class="jg-research-row__year" data-i18n="res-p02-year">2026</span>
             </div>
-            <div class="jg-archive-row__name"><span class="jg-archive-row__name-inner">ECOREA Spatial HUD</span></div>
-            <div class="jg-archive-row__year">2026</div>
-          </div>
-          <div class="jg-archive-row" data-cursor="view">
-            <div class="jg-archive-row__thumbs">
-              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/cha-chaan-teng/02.webp"><img data-src="assets/work/cha-chaan-teng/02.webp" alt="" /></button>
+          </article>
+          <article class="jg-research-row">
+            <span class="jg-research-row__num">R-01</span>
+            <div class="jg-research-row__main">
+              <h3 class="jg-research-row__title" data-i18n="res-r01-t">Real-time virtual fitting pipeline</h3>
+              <p class="jg-research-row__desc" data-i18n="res-r01-a">Whether a consumer webcam can reach an acceptable fitting latency. The pipeline was rebuilt from a three-process chain to a single Python → UDP → UE5 hop, and landmark dropout was measured against cloth deformation error.</p>
             </div>
-            <div class="jg-archive-row__name"><span class="jg-archive-row__name-inner">Cantonese Tea Culture Index</span></div>
-            <div class="jg-archive-row__year">2025</div>
-          </div>
-          <div class="jg-archive-row" data-cursor="view">
-            <div class="jg-archive-row__thumbs">
-              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/uimoment-studio/02.webp"><img data-src="assets/work/uimoment-studio/02.webp" alt="" /></button>
-              <button class="jg-archive-row__thumb" type="button" data-lightbox-src="assets/work/uimoment-studio/03.webp"><img data-src="assets/work/uimoment-studio/03.webp" alt="" /></button>
+            <div class="jg-research-row__side">
+              <span class="jg-research-row__tag" data-i18n="res-r01-tag">ONGOING · NATIONAL INNOVATION PROGRAMME</span>
+              <span class="jg-research-row__year" data-i18n="res-r01-year">2025 —</span>
             </div>
-            <div class="jg-archive-row__name"><span class="jg-archive-row__name-inner">UiMoments 30+ SVG Micro-Interactions</span></div>
-            <div class="jg-archive-row__year">2026</div>
-          </div>
+          </article>
+          <article class="jg-research-row">
+            <span class="jg-research-row__num">R-02</span>
+            <div class="jg-research-row__main">
+              <h3 class="jg-research-row__title" data-i18n="res-r02-t">Side-sleep posture and facial pressure marks</h3>
+              <p class="jg-research-row__desc" data-i18n="res-r02-a">A small field study on where pressure actually accumulates during side-sleeping. 42 questionnaire responses, two in-depth interviews, and nine structural variants — concluding that marks come from the shoulder–pillow height difference rather than firmness alone.</p>
+            </div>
+            <div class="jg-research-row__side">
+              <span class="jg-research-row__tag" data-i18n="res-r02-tag">COMPLETED · SELF-INITIATED</span>
+              <span class="jg-research-row__year" data-i18n="res-r02-year">2025</span>
+            </div>
+          </article>
+          <article class="jg-research-row">
+            <span class="jg-research-row__num">R-03</span>
+            <div class="jg-research-row__main">
+              <h3 class="jg-research-row__title" data-i18n="res-r03-t">The ordering grammar of a cha chaan teng</h3>
+              <p class="jg-research-row__desc" data-i18n="res-r03-a">Cantonese ordering shorthand behaves like a compressed protocol: drink, temperature, sweetness, ice, toppings. Documenting it as a rule set rather than a phrasebook produced a design that fits on one screen.</p>
+            </div>
+            <div class="jg-research-row__side">
+              <span class="jg-research-row__tag" data-i18n="res-r03-tag">COMPLETED · FIELD STUDY</span>
+              <span class="jg-research-row__year" data-i18n="res-r03-year">2025</span>
+            </div>
+          </article>
+          <article class="jg-research-row">
+            <span class="jg-research-row__num">R-04</span>
+            <div class="jg-research-row__main">
+              <h3 class="jg-research-row__title" data-i18n="res-r04-t">Citation-first AI reading workflows</h3>
+              <p class="jg-research-row__desc" data-i18n="res-r04-a">Where LLM assistants fail researchers is provenance, not fluency. This study maps a reading workflow onto model capabilities and proposes a document structure where every claim keeps a page anchor.</p>
+            </div>
+            <div class="jg-research-row__side">
+              <span class="jg-research-row__tag" data-i18n="res-r04-tag">IN PROGRESS · CONCEPT</span>
+              <span class="jg-research-row__year" data-i18n="res-r04-year">2026</span>
+            </div>
+          </article>
+          <article class="jg-research-row">
+            <span class="jg-research-row__num">R-05</span>
+            <div class="jg-research-row__main">
+              <h3 class="jg-research-row__title" data-i18n="res-r05-t">A pattern is an interface for the body</h3>
+              <p class="jg-research-row__desc" data-i18n="res-r05-a">An essay connecting apparel pattern-making to interface layout: both define how a body negotiates a system, both fail at the seam. Written as a bridge between two educations.</p>
+            </div>
+            <div class="jg-research-row__side">
+              <span class="jg-research-row__tag" data-i18n="res-r05-tag">ESSAY · 2026</span>
+              <span class="jg-research-row__year" data-i18n="res-r05-year">2026</span>
+            </div>
+          </article>
         </div>
       </section>
     </main>
@@ -350,7 +455,7 @@
     <!-- 5. CONTACT / FOOTER -->
     <footer class="jg-footer" id="contact">
       <div>
-        <div class="jg-footer__kicker">Let’s collaborate</div>
+        <div class="jg-footer__kicker" data-i18n="idx-026">Let’s collaborate</div>
         <a class="jg-footer__email" href="mailto:kasper5201314@gmail.com" data-hover-stagger>↳ kasper5201314@gmail.com</a>
       </div>
       <div class="jg-footer__socials">
@@ -368,6 +473,7 @@
         </a>
       </div>
       <div class="jg-footer__copy">© 2026 KASPER KUAI — WUHAN / REMOTE</div>
+      <div class="jr-footer-gothic" aria-hidden="true">Connect</div>
     </footer>
 
     <!-- Lightbox 弹窗 -->
@@ -376,6 +482,7 @@
         <img id="jg-lightbox-img" src="" alt="Preview" />
       </div>
     </div>
-
+
+
   </body>
 </html>

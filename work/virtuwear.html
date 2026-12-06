@@ -7,16 +7,28 @@
   <meta name="description" content="一条跑通的实时试衣管线：普通摄像头驱动 Unreal 里带布料解算的服装，端到端 30fps。" />
   <meta name="theme-color" content="#f7f6f3" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;600;900&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
   <script>
     try { if (sessionStorage.getItem('kasper:transition')) document.documentElement.classList.add('is-entering'); } catch (e) {}
   </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <script type="module" crossorigin src="../assets/main-DXE8ojFl.js"></script>
+  <script type="module" src="../assets/jordan-replication.js?v=2"></script>
   <link rel="stylesheet" crossorigin href="../assets/main-CXKwn2Nt.css">
+  <link rel="stylesheet" href="../assets/jordan-replication.css?v=2">
 </head>
 <body>
+  <div class="jr-entry-curtain" aria-hidden="true"></div>
   <div class="page-curtain"></div>
 
-  <a class="jg-case-back" href="../index.html#work" data-transition>[←] BACK</a>
+  <a class="jg-case-back" href="../index.html#work" data-transition data-hover-stagger data-i18n="vw-001" data-i18n-mode="stagger">[←] BACK</a>
 
   <section class="jg-case-hero">
     <img class="jg-case-hero__bg" data-src="assets/previews/virtuwear.webp" alt="VIRTUWEAR" />
@@ -29,16 +41,16 @@
         <div class="case__kicker">
           <span>01 / 06</span>
           <span>2026</span>
-          <span>已交付 · 可运行版本</span>
+          <span data-i18n="vw-004">已交付 · 可运行版本</span>
         </div>
         <h1 class="jg-case-drawer__title">VIRTUWEAR</h1>
-        <p class="jg-case-drawer__summary">一条跑通的实时试衣管线：普通摄像头驱动 Unreal 里带布料解算的服装，端到端 30fps。</p>
+        <p class="jg-case-drawer__summary" data-i18n="vw-005">一条跑通的实时试衣管线：普通摄像头驱动 Unreal 里带布料解算的服装，端到端 30fps。</p>
       </div>
       <dl class="jg-case-drawer__meta">
-        <div><dt>Role</dt><dd>设计与开发，独立</dd></div>
-        <div><dt>Type</dt><dd>AI 产品 / 实时系统</dd></div>
-        <div><dt>Year</dt><dd>2026</dd></div>
-        <div><dt>Tools</dt><dd>Python · MediaPipe · Unreal 5 · UDP · CLO3D</dd></div>
+        <div><dt data-i18n="vw-006">Role</dt><dd data-i18n="vw-007">设计与开发，独立</dd></div>
+        <div><dt data-i18n="vw-008">Type</dt><dd data-i18n="vw-009">AI 产品 / 实时系统</dd></div>
+        <div><dt data-i18n="vw-010">Year</dt><dd>2026</dd></div>
+        <div><dt data-i18n="vw-012">Tools</dt><dd>Python · MediaPipe · Unreal 5 · UDP · CLO3D</dd></div>
       </dl>
     </div>
   </div>
@@ -46,125 +58,125 @@
   <main class="case">
     <div class="case__body">
       <section class="case-block">
-        <div class="case-block__no">01 — 概述</div>
-        <div class="case-block__text"><p>一间由摄像头、一个 Python 进程和 Unreal Engine 组成的试衣间。系统从实时画面读取 13 个身体关键点，经单跳 UDP 传输，驱动一件带布料解算的骨骼服装。</p><p>它是跑通的。在普通硬件上，端到端能跑住 30fps，录屏是系统在真实运行，不是渲染图。</p>
+        <div class="case-block__no" data-i18n="vw-014">01 — 概述</div>
+        <div class="case-block__text"><p data-i18n="vw-015">一间由摄像头、一个 Python 进程和 Unreal Engine 组成的试衣间。系统从实时画面读取 13 个身体关键点，经单跳 UDP 传输，驱动一件带布料解算的骨骼服装。</p><p data-i18n="vw-016">它是跑通的。在普通硬件上，端到端能跑住 30fps，录屏是系统在真实运行，不是渲染图。</p>
         </div>
       </section>
 
         <figure class="case-figure case-figure--portrait" data-image-reveal>
-          <img data-src="assets/work/virtuwear/01.webp" width="800" height="1122" alt="三件服装并排挂在暖灰色墙前" loading="lazy" decoding="async" />
-          <figcaption><b>01</b><span>三件完成绑定的服装 — 硬光、长投影</span></figcaption>
+          <img data-src="assets/work/virtuwear/01.webp" width="800" height="1122" alt="三件服装并排挂在暖灰色墙前" loading="lazy" decoding="async"  data-i18n-alt="vw-017"/>
+          <figcaption><b>01</b><span data-i18n="vw-018">三件完成绑定的服装 — 硬光、长投影</span></figcaption>
         </figure>
 
     <section class="research">
       <div class="research__head">
-        <h2>用户调研</h2>
-        <span>Research &amp; Evidence</span>
+        <h2 data-i18n="vw-019">用户调研</h2>
+        <span data-i18n="vw-020">Research &amp; Evidence</span>
       </div>
-      <p class="research__lede">在写第一行代码之前，我先去确认「不确定」到底值多少钱。结论是：它既是退货的主因，也是这个产品唯一值得被做出来的理由。</p>
-      <p class="research__source">资料来源：项目三文档（Research / Inspiration）、行业公开调研（Vogue Business · B2C · Baymard）</p>
-      <dl class="research-grid"><div><dt>调研背景</dt><dd>线上买衣服的核心缺陷不是「看不到」，而是「判断不了」：用户无法准确预判合身度、外观与动态，下单变成一次赌博。与此同时，标准化尺码与量产进一步压缩了个性化空间，用户只能在既有款式里做选择。</dd></div><div><dt>目标用户</dt><dd>线上服装购物者，尤其是对版型判断没把握、且愿意为「先看到上身效果」多走一步的人。原资料只界定了人群方向，没有给出用户分层与各层比例。<span class="tbd">待补充</span></dd></div><div><dt>调研目标</dt><dd>① 确认「不合身 / 不可预判」是否为退货的首要原因；② 量化虚拟试衣对退货率的潜在影响，判断商业价值；③ 判断这个市场是否值得投入两年以上的开发。</dd></div><div><dt>方法与样本</dt><dd>以二手研究与行业公开数据为主（Vogue Business、B2C、Baymard 的调研汇总），叠加市场预测。本项目未自采问卷、未做用户访谈，所有数字均非本产品实测。</dd></div></dl>
+      <p class="research__lede" data-i18n="vw-021">在写第一行代码之前，我先去确认「不确定」到底值多少钱。结论是：它既是退货的主因，也是这个产品唯一值得被做出来的理由。</p>
+      <p class="research__source" data-i18n="vw-022">资料来源：项目三文档（Research / Inspiration）、行业公开调研（Vogue Business · B2C · Baymard）</p>
+      <dl class="research-grid"><div><dt data-i18n="vw-023">调研背景</dt><dd data-i18n="vw-024">线上买衣服的核心缺陷不是「看不到」，而是「判断不了」：用户无法准确预判合身度、外观与动态，下单变成一次赌博。与此同时，标准化尺码与量产进一步压缩了个性化空间，用户只能在既有款式里做选择。</dd></div><div><dt data-i18n="vw-025">目标用户</dt><dd data-i18n="vw-026" data-i18n-mode="html">线上服装购物者，尤其是对版型判断没把握、且愿意为「先看到上身效果」多走一步的人。原资料只界定了人群方向，没有给出用户分层与各层比例。<span class="tbd">待补充</span></dd></div><div><dt data-i18n="vw-027">调研目标</dt><dd data-i18n="vw-028">① 确认「不合身 / 不可预判」是否为退货的首要原因；② 量化虚拟试衣对退货率的潜在影响，判断商业价值；③ 判断这个市场是否值得投入两年以上的开发。</dd></div><div><dt data-i18n="vw-029">方法与样本</dt><dd data-i18n="vw-030">以二手研究与行业公开数据为主（Vogue Business、B2C、Baymard 的调研汇总），叠加市场预测。本项目未自采问卷、未做用户访谈，所有数字均非本产品实测。</dd></div></dl>
       
-      <div class="case-stats"><div><b>65%</b><span>受访者把尺码与合身列为退货原因</span></div><div><b>40%</b><span>品牌侧称虚拟试衣可降低的退货上限</span></div><div><b>5.2M</b><span>有效 AR 试衣方案的两年月活预测</span></div></div>
-      <figure class="viz"><figcaption class="viz__head"><span class="viz__title">线上服装退货与购买障碍的归因</span><span class="viz__note">两项口径不同：65% 为退货原因，其余为购物过程中的障碍；来源见上</span></figcaption><svg viewBox="0 0 760 250" role="img">
-      <text x="0" y="36" class="v-strong">尺码与合身 — 退货原因</text>
+      <div class="case-stats"><div><b>65%</b><span data-i18n="vw-031">受访者把尺码与合身列为退货原因</span></div><div><b>40%</b><span data-i18n="vw-032">品牌侧称虚拟试衣可降低的退货上限</span></div><div><b>5.2M</b><span data-i18n="vw-033">有效 AR 试衣方案的两年月活预测</span></div></div>
+      <figure class="viz"><figcaption class="viz__head"><span class="viz__title" data-i18n="vw-034">线上服装退货与购买障碍的归因</span><span class="viz__note" data-i18n="vw-035">两项口径不同：65% 为退货原因，其余为购物过程中的障碍；来源见上</span></figcaption><svg viewBox="0 0 760 250" role="img">
+      <text x="0" y="36" class="v-strong" data-i18n="vw-036">尺码与合身 — 退货原因</text>
       <rect x="230" y="14" width="440" height="18" fill="rgba(10,10,10,.06)"/>
       <rect x="230" y="14" width="286" height="18" fill="rgba(10,10,10,1)" data-viz-bar/>
       <text x="682" y="28" class="v-num" data-count="65" data-suffix="%" font-size="15">65%</text>
-      <text x="0" y="82" class="v-strong">尺码标注不一致</text>
+      <text x="0" y="82" class="v-strong" data-i18n="vw-038">尺码标注不一致</text>
       <rect x="230" y="60" width="440" height="18" fill="rgba(10,10,10,.06)"/>
       <rect x="230" y="60" width="233.2" height="18" fill="rgba(10,10,10,0.8)" data-viz-bar/>
       <text x="682" y="74" class="v-num" data-count="53" data-suffix="%" font-size="15">53%</text>
-      <text x="0" y="128" class="v-strong">实际不合身</text>
+      <text x="0" y="128" class="v-strong" data-i18n="vw-040">实际不合身</text>
       <rect x="230" y="106" width="440" height="18" fill="rgba(10,10,10,.06)"/>
       <rect x="230" y="106" width="211.2" height="18" fill="rgba(10,10,10,0.58)" data-viz-bar/>
       <text x="682" y="120" class="v-num" data-count="48" data-suffix="%" font-size="15">48%</text>
-      <text x="0" y="174" class="v-strong">缺少质量信息</text>
+      <text x="0" y="174" class="v-strong" data-i18n="vw-042">缺少质量信息</text>
       <rect x="230" y="152" width="440" height="18" fill="rgba(10,10,10,.06)"/>
       <rect x="230" y="152" width="184.8" height="18" fill="rgba(10,10,10,0.4)" data-viz-bar/>
       <text x="682" y="166" class="v-num" data-count="42" data-suffix="%" font-size="15">42%</text>
-      <text x="0" y="220" class="v-strong">欢迎个性化推荐</text>
+      <text x="0" y="220" class="v-strong" data-i18n="vw-044">欢迎个性化推荐</text>
       <rect x="230" y="198" width="440" height="18" fill="rgba(10,10,10,.06)"/>
       <rect x="230" y="198" width="176" height="18" fill="rgba(10,10,10,0.26)" data-viz-bar/>
-      <text x="682" y="212" class="v-num" data-count="40" data-suffix="%" font-size="15">40%</text></svg></figure><figure class="viz"><figcaption class="viz__head"><span class="viz__title">全球服装电商营收走势（2019–2024）</span><span class="viz__note">纵轴单位在原资料中未标注，此处为原图纵轴读数示意，不作为绝对值引用</span></figcaption><svg viewBox="0 0 760 330" role="img"><line x1="64" y1="278" x2="736" y2="278" class="v-grid"/>
+      <text x="682" y="212" class="v-num" data-count="40" data-suffix="%" font-size="15">40%</text></svg></figure><figure class="viz"><figcaption class="viz__head"><span class="viz__title" data-i18n="vw-046">全球服装电商营收走势（2019–2024）</span><span class="viz__note" data-i18n="vw-047">纵轴单位在原资料中未标注，此处为原图纵轴读数示意，不作为绝对值引用</span></figcaption><svg viewBox="0 0 760 330" role="img"><line x1="64" y1="278" x2="736" y2="278" class="v-grid"/>
       <text x="54" y="281" text-anchor="end">0</text><line x1="64" y1="220" x2="736" y2="220" class="v-grid"/>
       <text x="54" y="223" text-anchor="end">300</text><line x1="64" y1="162" x2="736" y2="162" class="v-grid"/>
       <text x="54" y="165" text-anchor="end">600</text><line x1="64" y1="104" x2="736" y2="104" class="v-grid"/>
       <text x="54" y="107" text-anchor="end">900</text><line x1="64" y1="46" x2="736" y2="46" class="v-grid"/>
       <text x="54" y="49" text-anchor="end">1,200</text>
     <line x1="64" y1="278" x2="736" y2="278" class="v-axis"/><path d="M64 162 L198.4 146.53333333333333 L332.8 131.06666666666666 L467.2 113.66666666666666 L601.6 94.33333333333334 L736 65.33333333333334" fill="none" stroke="rgba(10,10,10,1)" stroke-width="2"
-        data-viz-line /><circle cx="64" cy="162" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="198.4" cy="146.53333333333333" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="332.8" cy="131.06666666666666" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="467.2" cy="113.66666666666666" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="601.6" cy="94.33333333333334" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="736" cy="65.33333333333334" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><text x="64" y="300" text-anchor="middle">2019</text><text x="198.4" y="300" text-anchor="middle">2020</text><text x="332.8" y="300" text-anchor="middle">2021</text><text x="467.2" y="300" text-anchor="middle">2022</text><text x="601.6" y="300" text-anchor="middle">2023</text><text x="736" y="300" text-anchor="middle">2024</text><text x="64" y="24" fill="rgba(10,10,10,1)">营收指数</text>
+        data-viz-line /><circle cx="64" cy="162" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="198.4" cy="146.53333333333333" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="332.8" cy="131.06666666666666" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="467.2" cy="113.66666666666666" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="601.6" cy="94.33333333333334" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="736" cy="65.33333333333334" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><text x="64" y="300" text-anchor="middle">2019</text><text x="198.4" y="300" text-anchor="middle">2020</text><text x="332.8" y="300" text-anchor="middle">2021</text><text x="467.2" y="300" text-anchor="middle">2022</text><text x="601.6" y="300" text-anchor="middle">2023</text><text x="736" y="300" text-anchor="middle">2024</text><text x="64" y="24" fill="rgba(10,10,10,1)" data-i18n="vw-059">营收指数</text>
     </svg></figure>
       <div class="insights">
-          <div><h3>用户痛点</h3><ol><li data-n="01">无法预判「穿上身」的合身度与动态外观，下单像赌运气。</li><li data-n="02">标准化尺码与个体差异直接冲突：同码不同人，结果完全不同。</li><li data-n="03">量产限制个性化表达，用户只能在既有设计里挑，而不是按自己的偏好定义。</li></ol></div>
-          <div><h3>需求洞察</h3><ol><li data-n="01">「不确定性」是可被产品化的痛点——它不是体验问题，是可量化的成本问题（退货）。</li><li data-n="02">虚拟试衣的价值不在渲染有多真，而在退货率能降多少。这决定了资源该投在交付链上，不是画质上。</li><li data-n="03">市场窗口存在（预测两年 520 万月活），但这个数字是预测值，不能当作需求已被验证的证据。</li></ol></div>
-          <div><h3>如何指导设计</h3><ol><li data-n="01">把设计目标写成「降低退货」，而不是「更真实的画面」——目标变了，取舍就变了。</li><li data-n="02">既然用户真正感知的失败是延迟（衣服比身体慢几帧），就把「一帧预算内完成姿态传递」当作硬约束。</li><li data-n="03">用 13 个关键点 + 单跳 UDP 换取端到端 30fps，而不是用三进程串行换精度。</li></ol></div>
+          <div><h3 data-i18n="vw-060">用户痛点</h3><ol><li data-n="01" data-i18n="vw-061">无法预判「穿上身」的合身度与动态外观，下单像赌运气。</li><li data-n="02" data-i18n="vw-062">标准化尺码与个体差异直接冲突：同码不同人，结果完全不同。</li><li data-n="03" data-i18n="vw-063">量产限制个性化表达，用户只能在既有设计里挑，而不是按自己的偏好定义。</li></ol></div>
+          <div><h3 data-i18n="vw-064">需求洞察</h3><ol><li data-n="01" data-i18n="vw-065">「不确定性」是可被产品化的痛点——它不是体验问题，是可量化的成本问题（退货）。</li><li data-n="02" data-i18n="vw-066">虚拟试衣的价值不在渲染有多真，而在退货率能降多少。这决定了资源该投在交付链上，不是画质上。</li><li data-n="03" data-i18n="vw-067">市场窗口存在（预测两年 520 万月活），但这个数字是预测值，不能当作需求已被验证的证据。</li></ol></div>
+          <div><h3 data-i18n="vw-068">如何指导设计</h3><ol><li data-n="01" data-i18n="vw-069">把设计目标写成「降低退货」，而不是「更真实的画面」——目标变了，取舍就变了。</li><li data-n="02" data-i18n="vw-070">既然用户真正感知的失败是延迟（衣服比身体慢几帧），就把「一帧预算内完成姿态传递」当作硬约束。</li><li data-n="03" data-i18n="vw-071">用 13 个关键点 + 单跳 UDP 换取端到端 30fps，而不是用三进程串行换精度。</li></ol></div>
         </div>
       
-      <p class="research-placeholder"><b>边界与缺口：</b>原资料未包含本项目自采的用户访谈、可用性测试与退货率实测。65% / 40% / 5.2M 均为二手数据与市场预测，不是本产品跑出来的结果；用户分层、样本量与访谈原文待补充。</p>
+      <p class="research-placeholder" data-i18n="vw-072" data-i18n-mode="html"><b>边界与缺口：</b>原资料未包含本项目自采的用户访谈、可用性测试与退货率实测。65% / 40% / 5.2M 均为二手数据与市场预测，不是本产品跑出来的结果；用户分层、样本量与访谈原文待补充。</p>
     </section>
 
       <section class="case-block">
-        <div class="case-block__no">02 — 问题</div>
-        <div class="case-block__text"><p>虚拟试衣通常看单帧好不好看。但用户真正注意到的问题出在时间上：衣服比身体慢几帧，幻觉立刻就塌了。</p><p>所以设计目标不是渲染质量，是延迟。后面的一切——传输、骨骼、布料求解——都是为了「在一帧预算内，把姿态送到衣服上」。</p>
+        <div class="case-block__no" data-i18n="vw-073">02 — 问题</div>
+        <div class="case-block__text"><p data-i18n="vw-074">虚拟试衣通常看单帧好不好看。但用户真正注意到的问题出在时间上：衣服比身体慢几帧，幻觉立刻就塌了。</p><p data-i18n="vw-075">所以设计目标不是渲染质量，是延迟。后面的一切——传输、骨骼、布料求解——都是为了「在一帧预算内，把姿态送到衣服上」。</p>
         </div>
       </section>
 
       <section class="case-block">
-        <div class="case-block__no">03 — 实现</div>
-        <div class="case-block__text"><p>管线分五段，每段只做一件事。</p>
+        <div class="case-block__no" data-i18n="vw-076">03 — 实现</div>
+        <div class="case-block__text"><p data-i18n="vw-077">管线分五段，每段只做一件事。</p>
           <ol class="case-steps">
-            <li><span class="n">01</span><div><h3>采集</h3><p>摄像头帧经 MediaPipe Pose 处理，保留躯干、手臂与腿部的 13 个关键点。</p></div></li>
-            <li><span class="n">02</span><div><h3>序列化</h3><p>关键点归一化到屏幕空间，打包成固定的 312 字节。</p></div></li>
-            <li><span class="n">03</span><div><h3>传输</h3><p>本机单跳 UDP，无握手、无队列，约增加 4ms 延迟。</p></div></li>
-            <li><span class="n">04</span><div><h3>驱动</h3><p>Unreal 把关键点映射到 Control Rig 骨骼，布料跟着动画后的身体解算。</p></div></li>
-            <li><span class="n">05</span><div><h3>呈现</h3><p>服装随实时姿态渲染，端到端 30fps。</p></div></li>
+            <li><span class="n">01</span><div><h3 data-i18n="vw-078">采集</h3><p data-i18n="vw-079">摄像头帧经 MediaPipe Pose 处理，保留躯干、手臂与腿部的 13 个关键点。</p></div></li>
+            <li><span class="n">02</span><div><h3 data-i18n="vw-080">序列化</h3><p data-i18n="vw-081">关键点归一化到屏幕空间，打包成固定的 312 字节。</p></div></li>
+            <li><span class="n">03</span><div><h3 data-i18n="vw-082">传输</h3><p data-i18n="vw-083">本机单跳 UDP，无握手、无队列，约增加 4ms 延迟。</p></div></li>
+            <li><span class="n">04</span><div><h3 data-i18n="vw-084">驱动</h3><p data-i18n="vw-085">Unreal 把关键点映射到 Control Rig 骨骼，布料跟着动画后的身体解算。</p></div></li>
+            <li><span class="n">05</span><div><h3 data-i18n="vw-086">呈现</h3><p data-i18n="vw-087">服装随实时姿态渲染，端到端 30fps。</p></div></li>
           </ol>
         </div>
       </section>
 
         <figure class="case-figure case-figure--portrait" data-image-reveal>
-          <img data-src="assets/work/virtuwear/02.webp" width="800" height="1122" alt="皮革材质服装细节" loading="lazy" decoding="async" />
-          <figcaption><b>02</b><span>皮革材质 — 布料解算后的褶皱</span></figcaption>
+          <img data-src="assets/work/virtuwear/02.webp" width="800" height="1122" alt="皮革材质服装细节" loading="lazy" decoding="async"  data-i18n-alt="vw-088"/>
+          <figcaption><b>02</b><span data-i18n="vw-089">皮革材质 — 布料解算后的褶皱</span></figcaption>
         </figure>
 
       <section class="case-block">
-        <div class="case-block__no">04 — 结果</div>
-        <div class="case-block__text"><p>已经是可运行的版本，一镜到底录了下来。以下数据在开发机上测得：单摄像头、纯色背景。</p>
+        <div class="case-block__no" data-i18n="vw-090">04 — 结果</div>
+        <div class="case-block__text"><p data-i18n="vw-091">已经是可运行的版本，一镜到底录了下来。以下数据在开发机上测得：单摄像头、纯色背景。</p>
           <div class="case-stats">
-            <div><b>13</b><span>每帧身体关键点</span></div>
-            <div><b>30</b><span>端到端帧率</span></div>
-            <div><b>120</b><span>毫秒，摄像头到服装</span></div>
-            <div><b>3</b><span>件服装完成绑定与解算</span></div>
+            <div><b>13</b><span data-i18n="vw-092">每帧身体关键点</span></div>
+            <div><b>30</b><span data-i18n="vw-093">端到端帧率</span></div>
+            <div><b>120</b><span data-i18n="vw-094">毫秒，摄像头到服装</span></div>
+            <div><b>3</b><span data-i18n="vw-095">件服装完成绑定与解算</span></div>
           </div>
         </div>
       </section>
 
         <figure class="case-figure case-figure--portrait" data-image-reveal>
-          <img data-src="assets/work/virtuwear/03.webp" width="800" height="1122" alt="功能服装形态" loading="lazy" decoding="async" />
-          <figcaption><b>03</b><span>第三件 — utility 系列</span></figcaption>
+          <img data-src="assets/work/virtuwear/03.webp" width="800" height="1122" alt="功能服装形态" loading="lazy" decoding="async"  data-i18n-alt="vw-096"/>
+          <figcaption><b>03</b><span data-i18n="vw-097">第三件 — utility 系列</span></figcaption>
         </figure>
 
       <section class="case-block">
-        <div class="case-block__no">05 — 已知边界</div>
-        <div class="case-block__text"><p>管线是完整的，下面是它目前还覆盖不到的情况——写进文档，是因为它们标出了演示的边界，而不是缺了什么功能。</p><p>遮挡：手经过躯干时，关键点估计会跳，袖子跟着跳两三帧。加时间滤波能让跳动小一点，但会带来延迟——正好把目标抵消了。角度：服装默认人基本是正面站着，转身超过约 45 度，肩部映射就会扭曲。这两条是下一版最先要做的事。</p>
+        <div class="case-block__no" data-i18n="vw-098">05 — 已知边界</div>
+        <div class="case-block__text"><p data-i18n="vw-099">管线是完整的，下面是它目前还覆盖不到的情况——写进文档，是因为它们标出了演示的边界，而不是缺了什么功能。</p><p data-i18n="vw-100">遮挡：手经过躯干时，关键点估计会跳，袖子跟着跳两三帧。加时间滤波能让跳动小一点，但会带来延迟——正好把目标抵消了。角度：服装默认人基本是正面站着，转身超过约 45 度，肩部映射就会扭曲。这两条是下一版最先要做的事。</p>
         </div>
       </section>
     </div>
 
     <a class="jg-case-next" href="./ai-research-assistant.html" data-transition>
       <img class="jg-case-next__bg" data-src="assets/previews/research.webp" alt="" />
-      <span class="jg-case-next__label">[NEXT PROJECT]</span>
+      <span class="jg-case-next__label" data-i18n="vw-101">[NEXT PROJECT]</span>
       <strong class="jg-case-next__title">AI Research Assistant <span>[↗]</span></strong>
     </a>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__grid">
-      <dl><dt>Email</dt><dd><a href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a></dd></dl>
-      <dl><dt>Location</dt><dd>Wuhan, China</dd></dl>
-      <dl><dt>Index</dt><dd><a href="../index.html" data-transition>All works</a></dd></dl>
-      <dl><dt>© 2026</dt><dd>Kasper Kuai</dd></dl>
+      <dl><dt data-i18n="vw-102">Email</dt><dd><a href="mailto:kasper5201314@gmail.com" data-hover-stagger data-i18n="vw-103">kasper5201314@gmail.com</a></dd></dl>
+      <dl><dt data-i18n="vw-104">Location</dt><dd>Wuhan, China</dd></dl>
+      <dl><dt data-i18n="vw-105">Index</dt><dd><a href="../index.html" data-transition data-hover-stagger data-i18n="vw-106">All works</a></dd></dl>
+      <dl><dt data-i18n="vw-107">© 2026</dt><dd>Kasper Kuai</dd></dl>
     </div>
   </footer>
 

@@ -7,16 +7,28 @@
   <meta name="description" content="一个 App 解决茶餐厅里最尴尬的一段：找座、用等座小游戏熬过等待、再用这个房间真正在说的缩写点单。" />
   <meta name="theme-color" content="#f7f6f3" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;600;900&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
   <script>
     try { if (sessionStorage.getItem('kasper:transition')) document.documentElement.classList.add('is-entering'); } catch (e) {}
   </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
   <script type="module" crossorigin src="../assets/main-DXE8ojFl.js"></script>
+  <script type="module" src="../assets/jordan-replication.js?v=2"></script>
   <link rel="stylesheet" crossorigin href="../assets/main-CXKwn2Nt.css">
+  <link rel="stylesheet" href="../assets/jordan-replication.css?v=2">
 </head>
 <body>
+  <div class="jr-entry-curtain" aria-hidden="true"></div>
   <div class="page-curtain"></div>
 
-  <a class="jg-case-back" href="../index.html#work" data-transition>[←] BACK</a>
+  <a class="jg-case-back" href="../index.html#work" data-transition data-hover-stagger data-i18n="ct-001" data-i18n-mode="stagger">[←] BACK</a>
 
   <section class="jg-case-hero">
     <img class="jg-case-hero__bg" data-src="assets/previews/cha-chaan-teng.webp" alt="CHA CHAAN TENG" />
@@ -29,16 +41,16 @@
         <div class="case__kicker">
           <span>05 / 06</span>
           <span>2025—2026</span>
-          <span>原型完成 · 未做店内实测</span>
+          <span data-i18n="ct-004">原型完成 · 未做店内实测</span>
         </div>
         <h1 class="jg-case-drawer__title">CHA CHAAN TENG</h1>
-        <p class="jg-case-drawer__summary">一个 App 解决茶餐厅里最尴尬的一段：找座、用等座小游戏熬过等待、再用这个房间真正在说的缩写点单。</p>
+        <p class="jg-case-drawer__summary" data-i18n="ct-005">一个 App 解决茶餐厅里最尴尬的一段：找座、用等座小游戏熬过等待、再用这个房间真正在说的缩写点单。</p>
       </div>
       <dl class="jg-case-drawer__meta">
-        <div><dt>Role</dt><dd>研究、信息架构、界面、小游戏设计，独立</dd></div>
-        <div><dt>Type</dt><dd>产品 + 小游戏</dd></div>
-        <div><dt>Year</dt><dd>2025—2026</dd></div>
-        <div><dt>Tools</dt><dd>Figma · 原型 · SwiftUI 研究</dd></div>
+        <div><dt data-i18n="ct-006">Role</dt><dd data-i18n="ct-007">研究、信息架构、界面、小游戏设计，独立</dd></div>
+        <div><dt data-i18n="ct-008">Type</dt><dd data-i18n="ct-009">产品 + 小游戏</dd></div>
+        <div><dt data-i18n="ct-010">Year</dt><dd>2025—2026</dd></div>
+        <div><dt data-i18n="ct-012">Tools</dt><dd data-i18n="ct-013">Figma · 原型 · SwiftUI 研究</dd></div>
       </dl>
     </div>
   </div>
@@ -46,24 +58,24 @@
   <main class="case">
     <div class="case__body">
       <section class="case-block">
-        <div class="case-block__no">01 — 概述</div>
-        <div class="case-block__text"><p>一个给不会讲粤语的游客用的数字伴侣。不是菜单翻译 App——它管的是「吃到东西」之前每一分钟：排队、等座、点单。</p><p>设计来自三个早晨，坐在同一张卡座里，看人们在同一分钟失败：点单的那一刻。等座小游戏是后来加的——因为我发现那一分钟之前的十一分钟，同样难熬。</p>
+        <div class="case-block__no" data-i18n="ct-014">01 — 概述</div>
+        <div class="case-block__text"><p data-i18n="ct-015">一个给不会讲粤语的游客用的数字伴侣。不是菜单翻译 App——它管的是「吃到东西」之前每一分钟：排队、等座、点单。</p><p data-i18n="ct-016">设计来自三个早晨，坐在同一张卡座里，看人们在同一分钟失败：点单的那一刻。等座小游戏是后来加的——因为我发现那一分钟之前的十一分钟，同样难熬。</p>
         </div>
       </section>
 
         <figure class="case-figure case-figure--portrait" data-image-reveal>
-          <img data-src="assets/work/cha-chaan-teng/01.webp" width="804" height="1748" alt="茶餐厅 App 首页" loading="lazy" decoding="async" />
-          <figcaption><b>01</b><span>首页 — 早晨好，以及今天有什么</span></figcaption>
+          <img data-src="assets/work/cha-chaan-teng/01.webp" width="804" height="1748" alt="茶餐厅 App 首页" loading="lazy" decoding="async"  data-i18n-alt="ct-017"/>
+          <figcaption><b>01</b><span data-i18n="ct-018">首页 — 早晨好，以及今天有什么</span></figcaption>
         </figure>
 
     <section class="research">
       <div class="research__head">
-        <h2>用户调研</h2>
-        <span>Research &amp; Evidence</span>
+        <h2 data-i18n="ct-019">用户调研</h2>
+        <span data-i18n="ct-020">Research &amp; Evidence</span>
       </div>
-      <p class="research__lede">三个早晨坐在同一张卡座里，我看到所有人都在同一分钟失败——点单的那一刻。等座小游戏是后来才加的，因为我发现那一分钟之前的十一分钟，同样难熬。</p>
-      <p class="research__source">资料来源：现场观察（3 个早晨）+ 3 位深访 + 二手投诉数据（分布 / 趋势）+ 2 份 Persona + Empathy Map；另用 3 位粤语使用者测卡片可读性</p>
-      <dl class="research-grid"><div><dt>调研背景</dt><dd>不会讲粤语的游客在茶餐厅里，失败不发生在「看不懂菜单」，而发生在「开口的那一分钟」：侍应已经在走，而这套缩写根本没有句子形式。设计必须匹配房间的语法，而不是菜单的语法。</dd></div><div><dt>目标用户</dt><dd>两类人：不会粤语的游客（首次来港的学生、商务出差者、与家人同行的长者），以及店方与本地熟客——后者的效率诉求决定了游客的方案不能增加柜台负担。</dd></div><div><dt>调研目标</dt><dd>① 定位失败究竟发生在哪一分钟；② 验证「语言障碍」是否被误读成了「服务态度」；③ 找出不增加柜台负担的可读性方案。</dd></div><div><dt>方法与样本</dt><dd>现场观察 3 个早晨（同一张卡座）→ 深度访谈 3 位（22 岁学生游客 / 45 岁商务出差 / 63 岁退休家庭游）→ 二手投诉数据（类别分布、客群差异、2019–2025 趋势）→ 2 份 Persona 与同理心地图 → 界面原型请 3 位粤语使用者测可读性。</dd></div></dl>
+      <p class="research__lede" data-i18n="ct-021">三个早晨坐在同一张卡座里，我看到所有人都在同一分钟失败——点单的那一刻。等座小游戏是后来才加的，因为我发现那一分钟之前的十一分钟，同样难熬。</p>
+      <p class="research__source" data-i18n="ct-022">资料来源：现场观察（3 个早晨）+ 3 位深访 + 二手投诉数据（分布 / 趋势）+ 2 份 Persona + Empathy Map；另用 3 位粤语使用者测卡片可读性</p>
+      <dl class="research-grid"><div><dt data-i18n="ct-023">调研背景</dt><dd data-i18n="ct-024">不会讲粤语的游客在茶餐厅里，失败不发生在「看不懂菜单」，而发生在「开口的那一分钟」：侍应已经在走，而这套缩写根本没有句子形式。设计必须匹配房间的语法，而不是菜单的语法。</dd></div><div><dt data-i18n="ct-025">目标用户</dt><dd data-i18n="ct-026">两类人：不会粤语的游客（首次来港的学生、商务出差者、与家人同行的长者），以及店方与本地熟客——后者的效率诉求决定了游客的方案不能增加柜台负担。</dd></div><div><dt data-i18n="ct-027">调研目标</dt><dd data-i18n="ct-028">① 定位失败究竟发生在哪一分钟；② 验证「语言障碍」是否被误读成了「服务态度」；③ 找出不增加柜台负担的可读性方案。</dd></div><div><dt data-i18n="ct-029">方法与样本</dt><dd data-i18n="ct-030">现场观察 3 个早晨（同一张卡座）→ 深度访谈 3 位（22 岁学生游客 / 45 岁商务出差 / 63 岁退休家庭游）→ 二手投诉数据（类别分布、客群差异、2019–2025 趋势）→ 2 份 Persona 与同理心地图 → 界面原型请 3 位粤语使用者测可读性。</dd></div></dl>
       <div class="personas"><div class="persona">
             <p class="persona__name">Li Xiaotong</p>
             <p class="persona__role">25 · 香港短途游策略型消费者 · 真实美食评论者</p>
@@ -73,102 +85,102 @@
             <p class="persona__role">45 · 茶餐厅常客 · 价格敏感型熟客</p>
             <dl><dt>生活方式</dt><dd>在茶餐厅的传统文化中沉淀，务实，重视地道口味、点单效率与本地服务。</dd><dt>性格</dt><dd>利落、高效、礼貌，但会为点错单和沟通不畅感到不满。</dd><dt>核心痛点</dt><dd>语言障碍、频繁出错、等待时间、App 操作复杂。</dd><dt>动机</dt><dd>要一次简单顺畅、不出错、不多花钱的用餐。</dd></dl>
           </div></div>
-      <div class="case-stats"><div><b>3</b><span>个早晨 · 同一张卡座的现场观察</span></div><div><b>3</b><span>位深访：22 / 45 / 63 岁</span></div><div><b>60%</b><span>投诉集中在语言与服务（35 + 25）</span></div><div><b>11</b><span>分钟：等座死时间的上限</span></div></div>
-      <figure class="viz"><figcaption class="viz__head"><span class="viz__title">茶餐厅投诉类别分布</span><span class="viz__note">原图为饼图读数，六项合计 105%，存在取整误差；服务 + 语言合计约 60%</span></figcaption><svg viewBox="0 0 760 340" role="img"><path d="M200 170L200 52A118 118 0 0 1 302.1909976465638 228.99999999999997Z" fill="rgba(10,10,10,1)" data-viz-arc/><path d="M200 170L302.1909976465638 228.99999999999997A118 118 0 0 1 148.80171878412816 276.31432641248546Z" fill="rgba(10,10,10,0.8)" data-viz-arc/><path d="M200 170L148.80171878412816 276.31432641248546A118 118 0 0 1 84.95850636254481 196.2574702068451Z" fill="rgba(10,10,10,0.58)" data-viz-arc/><path d="M200 170L84.95850636254481 196.2574702068451A118 118 0 0 1 90.1568976599839 126.88975912476539Z" fill="rgba(10,10,10,0.4)" data-viz-arc/><path d="M200 170L90.1568976599839 126.88975912476539A118 118 0 0 1 133.5282331484926 72.5038246307126Z" fill="rgba(10,10,10,0.26)" data-viz-arc/><path d="M200 170L133.5282331484926 72.5038246307126A118 118 0 0 1 199.99999999999997 52Z" fill="rgba(10,10,10,0.16)" data-viz-arc/><rect x="392" y="43" width="9" height="9" fill="rgba(10,10,10,1)"/>
-        <text x="410" y="52" class="v-strong">服务态度</text>
+      <div class="case-stats"><div><b>3</b><span data-i18n="ct-031">个早晨 · 同一张卡座的现场观察</span></div><div><b>3</b><span data-i18n="ct-032">位深访：22 / 45 / 63 岁</span></div><div><b>60%</b><span data-i18n="ct-033">投诉集中在语言与服务（35 + 25）</span></div><div><b>11</b><span data-i18n="ct-034">分钟：等座死时间的上限</span></div></div>
+      <figure class="viz"><figcaption class="viz__head"><span class="viz__title" data-i18n="ct-035">茶餐厅投诉类别分布</span><span class="viz__note" data-i18n="ct-036">原图为饼图读数，六项合计 105%，存在取整误差；服务 + 语言合计约 60%</span></figcaption><svg viewBox="0 0 760 340" role="img"><path d="M200 170L200 52A118 118 0 0 1 302.1909976465638 228.99999999999997Z" fill="rgba(10,10,10,1)" data-viz-arc/><path d="M200 170L302.1909976465638 228.99999999999997A118 118 0 0 1 148.80171878412816 276.31432641248546Z" fill="rgba(10,10,10,0.8)" data-viz-arc/><path d="M200 170L148.80171878412816 276.31432641248546A118 118 0 0 1 84.95850636254481 196.2574702068451Z" fill="rgba(10,10,10,0.58)" data-viz-arc/><path d="M200 170L84.95850636254481 196.2574702068451A118 118 0 0 1 90.1568976599839 126.88975912476539Z" fill="rgba(10,10,10,0.4)" data-viz-arc/><path d="M200 170L90.1568976599839 126.88975912476539A118 118 0 0 1 133.5282331484926 72.5038246307126Z" fill="rgba(10,10,10,0.26)" data-viz-arc/><path d="M200 170L133.5282331484926 72.5038246307126A118 118 0 0 1 199.99999999999997 52Z" fill="rgba(10,10,10,0.16)" data-viz-arc/><rect x="392" y="43" width="9" height="9" fill="rgba(10,10,10,1)"/>
+        <text x="410" y="52" class="v-strong" data-i18n="ct-037">服务态度</text>
         <text x="710" y="52" text-anchor="end" class="v-num" data-count="35" data-suffix="%" font-size="15">35%</text><rect x="392" y="76" width="9" height="9" fill="rgba(10,10,10,0.8)"/>
-        <text x="410" y="85" class="v-strong">语言障碍</text>
+        <text x="410" y="85" class="v-strong" data-i18n="ct-039">语言障碍</text>
         <text x="710" y="85" text-anchor="end" class="v-num" data-count="25" data-suffix="%" font-size="15">25%</text><rect x="392" y="109" width="9" height="9" fill="rgba(10,10,10,0.58)"/>
-        <text x="410" y="118" class="v-strong">价格与纠纷</text>
+        <text x="410" y="118" class="v-strong" data-i18n="ct-041">价格与纠纷</text>
         <text x="710" y="118" text-anchor="end" class="v-num" data-count="15" data-suffix="%" font-size="15">15%</text><rect x="392" y="142" width="9" height="9" fill="rgba(10,10,10,0.4)"/>
-        <text x="410" y="151" class="v-strong">数字支付问题</text>
+        <text x="410" y="151" class="v-strong" data-i18n="ct-043">数字支付问题</text>
         <text x="710" y="151" text-anchor="end" class="v-num" data-count="10" data-suffix="%" font-size="15">10%</text><rect x="392" y="175" width="9" height="9" fill="rgba(10,10,10,0.26)"/>
-        <text x="410" y="184" class="v-strong">卫生</text>
+        <text x="410" y="184" class="v-strong" data-i18n="ct-045">卫生</text>
         <text x="710" y="184" text-anchor="end" class="v-num" data-count="10" data-suffix="%" font-size="15">10%</text><rect x="392" y="208" width="9" height="9" fill="rgba(10,10,10,0.16)"/>
-        <text x="410" y="217" class="v-strong">出餐准确性</text>
-        <text x="710" y="217" text-anchor="end" class="v-num" data-count="10" data-suffix="%" font-size="15">10%</text></svg></figure><figure class="viz"><figcaption class="viz__head"><span class="viz__title">2019–2025 投诉案件量变化</span><span class="viz__note">原图为散点趋势读数，非逐年精确统计</span></figcaption><svg viewBox="0 0 760 330" role="img"><line x1="64" y1="278" x2="736" y2="278" class="v-grid"/>
+        <text x="410" y="217" class="v-strong" data-i18n="ct-047">出餐准确性</text>
+        <text x="710" y="217" text-anchor="end" class="v-num" data-count="10" data-suffix="%" font-size="15">10%</text></svg></figure><figure class="viz"><figcaption class="viz__head"><span class="viz__title" data-i18n="ct-049">2019–2025 投诉案件量变化</span><span class="viz__note" data-i18n="ct-050">原图为散点趋势读数，非逐年精确统计</span></figcaption><svg viewBox="0 0 760 330" role="img"><line x1="64" y1="278" x2="736" y2="278" class="v-grid"/>
       <text x="54" y="281" text-anchor="end">0</text><line x1="64" y1="220" x2="736" y2="220" class="v-grid"/>
       <text x="54" y="223" text-anchor="end">2,000</text><line x1="64" y1="162" x2="736" y2="162" class="v-grid"/>
       <text x="54" y="165" text-anchor="end">4,000</text><line x1="64" y1="104" x2="736" y2="104" class="v-grid"/>
       <text x="54" y="107" text-anchor="end">6,000</text><line x1="64" y1="46" x2="736" y2="46" class="v-grid"/>
       <text x="54" y="49" text-anchor="end">8,000</text>
     <line x1="64" y1="278" x2="736" y2="278" class="v-axis"/><path d="M64 278 L176 225.8 L288 208.4 L400 193.9 L512 159.1 L624 118.5 L736 66.30000000000001" fill="none" stroke="rgba(10,10,10,1)" stroke-width="2"
-        data-viz-line /><circle cx="64" cy="278" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="176" cy="225.8" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="288" cy="208.4" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="400" cy="193.9" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="512" cy="159.1" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="624" cy="118.5" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="736" cy="66.30000000000001" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><text x="64" y="300" text-anchor="middle">2019</text><text x="176" y="300" text-anchor="middle">2020</text><text x="288" y="300" text-anchor="middle">2021</text><text x="400" y="300" text-anchor="middle">2022</text><text x="512" y="300" text-anchor="middle">2023</text><text x="624" y="300" text-anchor="middle">2024</text><text x="736" y="300" text-anchor="middle">2025</text><text x="64" y="24" fill="rgba(10,10,10,1)">投诉案件量</text>
+        data-viz-line /><circle cx="64" cy="278" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="176" cy="225.8" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="288" cy="208.4" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="400" cy="193.9" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="512" cy="159.1" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="624" cy="118.5" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><circle cx="736" cy="66.30000000000001" r="3.4" fill="rgba(10,10,10,1)" data-viz-dot/><text x="64" y="300" text-anchor="middle">2019</text><text x="176" y="300" text-anchor="middle">2020</text><text x="288" y="300" text-anchor="middle">2021</text><text x="400" y="300" text-anchor="middle">2022</text><text x="512" y="300" text-anchor="middle">2023</text><text x="624" y="300" text-anchor="middle">2024</text><text x="736" y="300" text-anchor="middle">2025</text><text x="64" y="24" fill="rgba(10,10,10,1)" data-i18n="ct-063">投诉案件量</text>
     </svg></figure>
       <div class="insights">
-          <div><h3>用户痛点</h3><ol><li data-n="01">点单是一套压缩协议：饮品带温度、甜度、冰量、柠檬；主食带粉面、配料、酱汁。熟客四个音节说完，游客的整句翻译对不上语法。</li><li data-n="02">语言失效被读成态度差：35% 服务 + 25% 语言，六成投诉落在同一分钟，其实是同一件事的两面。</li><li data-n="03">等座 4–11 分钟无事可做，游客能做的只有「觉得自己格格不入」。</li><li data-n="04">63 岁受访者明确表示不擅长复杂 App——功能堆叠会把最需要帮助的人先筛掉。</li></ol></div>
-          <div><h3>需求洞察</h3><ol><li data-n="01">问题不是「翻译」，是「可读性」：要让订单在嘈杂柜台前一眼读懂，而不是把句子译得更准。</li><li data-n="02">32 条粤语缩写可以收敛成三条规则（主食 / 配料 / 饮品修饰），不必做短语表。</li><li data-n="03">等座是死时间，也是设计面——它同时能承担「教会缩写」的任务。</li><li data-n="04">45 岁受访者要求离线可用：茶餐厅常常信号差，联网方案会当场失效。</li></ol></div>
-          <div><h3>如何指导设计</h3><ol><li data-n="01">点单卡设计成「给人看」而不是「给人念」：大字 + 一行粤语 + 指示手势。</li><li data-n="02">用三条规则生成组合，而不是逐条翻译 32 句短语——错一个修饰就是另一道菜，规则比短语更不容易错。</li><li data-n="03">等座小游戏设三种角色（顾客 / 厨师 / 服务员），让玩家在等待中先学会缩写。</li><li data-n="04">全程离线可用，把「必须有网」从前提里删掉。</li></ol></div>
+          <div><h3 data-i18n="ct-064">用户痛点</h3><ol><li data-n="01" data-i18n="ct-065">点单是一套压缩协议：饮品带温度、甜度、冰量、柠檬；主食带粉面、配料、酱汁。熟客四个音节说完，游客的整句翻译对不上语法。</li><li data-n="02" data-i18n="ct-066">语言失效被读成态度差：35% 服务 + 25% 语言，六成投诉落在同一分钟，其实是同一件事的两面。</li><li data-n="03" data-i18n="ct-067">等座 4–11 分钟无事可做，游客能做的只有「觉得自己格格不入」。</li><li data-n="04" data-i18n="ct-068">63 岁受访者明确表示不擅长复杂 App——功能堆叠会把最需要帮助的人先筛掉。</li></ol></div>
+          <div><h3 data-i18n="ct-069">需求洞察</h3><ol><li data-n="01" data-i18n="ct-070">问题不是「翻译」，是「可读性」：要让订单在嘈杂柜台前一眼读懂，而不是把句子译得更准。</li><li data-n="02" data-i18n="ct-071">32 条粤语缩写可以收敛成三条规则（主食 / 配料 / 饮品修饰），不必做短语表。</li><li data-n="03" data-i18n="ct-072">等座是死时间，也是设计面——它同时能承担「教会缩写」的任务。</li><li data-n="04" data-i18n="ct-073">45 岁受访者要求离线可用：茶餐厅常常信号差，联网方案会当场失效。</li></ol></div>
+          <div><h3 data-i18n="ct-074">如何指导设计</h3><ol><li data-n="01" data-i18n="ct-075">点单卡设计成「给人看」而不是「给人念」：大字 + 一行粤语 + 指示手势。</li><li data-n="02" data-i18n="ct-076">用三条规则生成组合，而不是逐条翻译 32 句短语——错一个修饰就是另一道菜，规则比短语更不容易错。</li><li data-n="03" data-i18n="ct-077">等座小游戏设三种角色（顾客 / 厨师 / 服务员），让玩家在等待中先学会缩写。</li><li data-n="04" data-i18n="ct-078">全程离线可用，把「必须有网」从前提里删掉。</li></ol></div>
         </div>
       
-      <p class="research-placeholder"><b>边界与缺口：</b>未做店内实测：卡片可读，但在忙碌柜台前举起手机，侍应接不接受，是原型回答不了的社会问题。问卷完整题目与抽样规模、投诉数据的原始出处（年份、样本、统计口径）原资料未提供，待补充。</p>
+      <p class="research-placeholder" data-i18n="ct-079" data-i18n-mode="html"><b>边界与缺口：</b>未做店内实测：卡片可读，但在忙碌柜台前举起手机，侍应接不接受，是原型回答不了的社会问题。问卷完整题目与抽样规模、投诉数据的原始出处（年份、样本、统计口径）原资料未提供，待补充。</p>
     </section>
 
       <section class="case-block">
-        <div class="case-block__no">02 — 田野笔记</div>
-        <div class="case-block__text"><p>茶餐厅点单是一套压缩协议。一杯饮料带温度、甜度、冰量与柠檬；一份主食带粉面、配料与酱汁。熟客四个音节说完。</p><p>游客试图翻译整句，于是失败两次：侍应已经在走了，而这套缩写根本没有句子形式。设计必须匹配这个房间的语法，而不是菜单的语法。</p>
+        <div class="case-block__no" data-i18n="ct-080">02 — 田野笔记</div>
+        <div class="case-block__text"><p data-i18n="ct-081">茶餐厅点单是一套压缩协议。一杯饮料带温度、甜度、冰量与柠檬；一份主食带粉面、配料与酱汁。熟客四个音节说完。</p><p data-i18n="ct-082">游客试图翻译整句，于是失败两次：侍应已经在走了，而这套缩写根本没有句子形式。设计必须匹配这个房间的语法，而不是菜单的语法。</p>
         </div>
       </section>
 
       <section class="case-block">
-        <div class="case-block__no">03 — 关键洞察</div>
-        <div class="case-block__text"><p>研究里的投诉集中在服务态度（35%）和语言障碍（25%）——六成投诉落在同一分钟，而前两类常常是同一件事的两面。</p><p>语言失效时，服务会被当成态度差。这么一想，项目就从「翻译」变成了「可读性」：让订单在嘈杂的柜台前一眼就能读懂。</p>
-        </div>
-      </section>
-
-        <figure class="case-figure case-figure--portrait" data-image-reveal>
-          <img data-src="assets/work/cha-chaan-teng/02.webp" width="804" height="1748" alt="点单卡界面" loading="lazy" decoding="async" />
-          <figcaption><b>02</b><span>点单卡 — 缩写已解码，可以直接出示</span></figcaption>
-        </figure>
-
-      <section class="case-block">
-        <div class="case-block__no">04 — 系统</div>
-        <div class="case-block__text"><p>点单这边只有三条规则，不是一张短语表：选主食、选配料、选饮品修饰。32 条粤语缩写就填进这些空里。</p><p>怎么组合，都会出一张卡：大字、一行粤语、一个指示手势。这张卡是给人看的，不是给人念的。</p>
+        <div class="case-block__no" data-i18n="ct-083">03 — 关键洞察</div>
+        <div class="case-block__text"><p data-i18n="ct-084">研究里的投诉集中在服务态度（35%）和语言障碍（25%）——六成投诉落在同一分钟，而前两类常常是同一件事的两面。</p><p data-i18n="ct-085">语言失效时，服务会被当成态度差。这么一想，项目就从「翻译」变成了「可读性」：让订单在嘈杂的柜台前一眼就能读懂。</p>
         </div>
       </section>
 
         <figure class="case-figure case-figure--portrait" data-image-reveal>
-          <img data-src="assets/work/cha-chaan-teng/03.webp" width="804" height="1748" alt="等座小游戏角色选择" loading="lazy" decoding="async" />
-          <figcaption><b>03</b><span>角色选择 — 厨师、顾客、服务员</span></figcaption>
+          <img data-src="assets/work/cha-chaan-teng/02.webp" width="804" height="1748" alt="点单卡界面" loading="lazy" decoding="async"  data-i18n-alt="ct-086"/>
+          <figcaption><b>02</b><span data-i18n="ct-087">点单卡 — 缩写已解码，可以直接出示</span></figcaption>
         </figure>
 
       <section class="case-block">
-        <div class="case-block__no">05 — 等座小游戏</div>
-        <div class="case-block__text"><p>等座才是真正要解决的问题。从取号到坐下有四到十一分钟，游客除了觉得自己格格不入，无事可做。小游戏填的就是这段空白——顺手把缩写教会你。</p>
+        <div class="case-block__no" data-i18n="ct-088">04 — 系统</div>
+        <div class="case-block__text"><p data-i18n="ct-089">点单这边只有三条规则，不是一张短语表：选主食、选配料、选饮品修饰。32 条粤语缩写就填进这些空里。</p><p data-i18n="ct-090">怎么组合，都会出一张卡：大字、一行粤语、一个指示手势。这张卡是给人看的，不是给人念的。</p>
+        </div>
+      </section>
+
+        <figure class="case-figure case-figure--portrait" data-image-reveal>
+          <img data-src="assets/work/cha-chaan-teng/03.webp" width="804" height="1748" alt="等座小游戏角色选择" loading="lazy" decoding="async"  data-i18n-alt="ct-091"/>
+          <figcaption><b>03</b><span data-i18n="ct-092">角色选择 — 厨师、顾客、服务员</span></figcaption>
+        </figure>
+
+      <section class="case-block">
+        <div class="case-block__no" data-i18n="ct-093">05 — 等座小游戏</div>
+        <div class="case-block__text"><p data-i18n="ct-094">等座才是真正要解决的问题。从取号到坐下有四到十一分钟，游客除了觉得自己格格不入，无事可做。小游戏填的就是这段空白——顺手把缩写教会你。</p>
           <ol class="case-steps">
-            <li><span class="n">01</span><div><h3>选位子</h3><p>角色选择：厨师、顾客、服务员。同一张单，三种视角。</p></div></li>
-            <li><span class="n">02</span><div><h3>读单</h3><p>简报先用白话说明目标，再把你要用的缩写交到你手上。</p></div></li>
-            <li><span class="n">03</span><div><h3>用缩写点单</h3><p>饮品、温度、甜度、冰量、加料。漏掉一个修饰就是另一道菜，而不是「错了」。</p></div></li>
-            <li><span class="n">04</span><div><h3>落座</h3><p>号码被叫到时这一局结束；你刚用过的缩写，就是点单卡上那一套。</p></div></li>
+            <li><span class="n">01</span><div><h3 data-i18n="ct-095">选位子</h3><p data-i18n="ct-096">角色选择：厨师、顾客、服务员。同一张单，三种视角。</p></div></li>
+            <li><span class="n">02</span><div><h3 data-i18n="ct-097">读单</h3><p data-i18n="ct-098">简报先用白话说明目标，再把你要用的缩写交到你手上。</p></div></li>
+            <li><span class="n">03</span><div><h3 data-i18n="ct-099">用缩写点单</h3><p data-i18n="ct-100">饮品、温度、甜度、冰量、加料。漏掉一个修饰就是另一道菜，而不是「错了」。</p></div></li>
+            <li><span class="n">04</span><div><h3 data-i18n="ct-101">落座</h3><p data-i18n="ct-102">号码被叫到时这一局结束；你刚用过的缩写，就是点单卡上那一套。</p></div></li>
           </ol>
         </div>
       </section>
 
         <figure class="case-figure case-figure--portrait" data-image-reveal>
-          <img data-src="assets/work/cha-chaan-teng/04.webp" width="804" height="1748" alt="茶餐厅地图界面" loading="lazy" decoding="async" />
-          <figcaption><b>04</b><span>地图 — 最近的那一家在哪</span></figcaption>
+          <img data-src="assets/work/cha-chaan-teng/04.webp" width="804" height="1748" alt="茶餐厅地图界面" loading="lazy" decoding="async"  data-i18n-alt="ct-103"/>
+          <figcaption><b>04</b><span data-i18n="ct-104">地图 — 最近的那一家在哪</span></figcaption>
         </figure>
 
       <section class="case-block">
-        <div class="case-block__no">06 — 结果</div>
-        <div class="case-block__text"><p>十一屏高保真，覆盖 32 条短语和一个可玩的等座循环；找了三位会讲粤语的人，用原型测了测卡片能不能看懂。</p><p>没有做店内实测。实话说，局限在这里：卡片是可读的，但在忙碌的柜台前举起手机，侍应接不接受，是原型回答不了的社会问题。</p>
+        <div class="case-block__no" data-i18n="ct-105">06 — 结果</div>
+        <div class="case-block__text"><p data-i18n="ct-106">十一屏高保真，覆盖 32 条短语和一个可玩的等座循环；找了三位会讲粤语的人，用原型测了测卡片能不能看懂。</p><p data-i18n="ct-107">没有做店内实测。实话说，局限在这里：卡片是可读的，但在忙碌的柜台前举起手机，侍应接不接受，是原型回答不了的社会问题。</p>
         </div>
       </section>
     </div>
 
     <a class="jg-case-next" href="./uimoment-studio.html" data-transition>
       <img class="jg-case-next__bg" data-src="assets/previews/uimoment-studio.webp" alt="" />
-      <span class="jg-case-next__label">[NEXT PROJECT]</span>
+      <span class="jg-case-next__label" data-i18n="ct-108">[NEXT PROJECT]</span>
       <strong class="jg-case-next__title">UiMoments Studio <span>[↗]</span></strong>
     </a>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__grid">
-      <dl><dt>Email</dt><dd><a href="mailto:kasper5201314@gmail.com">kasper5201314@gmail.com</a></dd></dl>
-      <dl><dt>Location</dt><dd>Wuhan, China</dd></dl>
-      <dl><dt>Index</dt><dd><a href="../index.html" data-transition>All works</a></dd></dl>
-      <dl><dt>© 2026</dt><dd>Kasper Kuai</dd></dl>
+      <dl><dt data-i18n="ct-109">Email</dt><dd><a href="mailto:kasper5201314@gmail.com" data-hover-stagger data-i18n="ct-110">kasper5201314@gmail.com</a></dd></dl>
+      <dl><dt data-i18n="ct-111">Location</dt><dd>Wuhan, China</dd></dl>
+      <dl><dt data-i18n="ct-112">Index</dt><dd><a href="../index.html" data-transition data-hover-stagger data-i18n="ct-113">All works</a></dd></dl>
+      <dl><dt data-i18n="ct-114">© 2026</dt><dd>Kasper Kuai</dd></dl>
     </div>
   </footer>
 
