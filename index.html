@@ -313,16 +313,39 @@
       .detail-row .dr-desc{ font-size:15px; line-height:1.75; }
 
       /* ---------- work : pinned card stack ---------- */
-      /* v29: no frosted-glass backdrop behind the info text — kasper:
-         "project板块信息栏不需要毛玻璃遮罩，只需要文字". The v23
-         ambient stack is gone (per-card blurred .wc-bg, .wc-shade,
-         stage .work-backdrop, bokeh .work-stage::before, grain
-         .work-stage::after); the text sits directly on the flat dark
-         section ground. The header's own mask is the v34 Jordan mask
-         (header .hdr-mask: masked blur + section-colour gradient
-         scrim); the v23 header.frosted strip is retired by it. */
+      /* v47: ambient background restored (kasper: "project界面背景图
+         怎么全消失了，补回来") — the v23 stack removed in v29 is back
+         exactly as in v28: stage .work-backdrop, per-card blurred
+         .wc-bg (follows the current project) + .wc-shade, bokeh
+         .work-stage::before, grain .work-stage::after. SECTION
+         background only: the info bar stays text-only per kasper's
+         v29 instruction ("只需要文字") — no frosted glass on it.
+         The header's own mask is the v34 mask (header .hdr-mask). */
       #work{ background:#0E0F11; }
       .work-stage{ height:100vh; position:relative; overflow:hidden; background:#0E0F11; }
+      .work-backdrop{
+        position:absolute; inset:0; z-index:0;
+        background:url("assets/work-backdrop.jpg") center / cover no-repeat;
+        filter:blur(60px) saturate(1.15); transform:scale(1.08);
+      }
+      /* v23 ambient background : soft bokeh discs float above the blurred
+         backdrop but below the card image/text (z-index 1 vs .wc-inner
+         z-index 2); film grain sits over the whole stage (z-index 2,
+         last-painted, pointer-events none) at low opacity */
+      .work-stage::before{
+        content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+        background:
+          radial-gradient(circle at 18% 28%, rgba(255,255,255,.16) 0 46px, rgba(255,255,255,0) 47px),
+          radial-gradient(circle at 82% 18%, rgba(255,255,255,.12) 0 70px, rgba(255,255,255,0) 71px),
+          radial-gradient(circle at 68% 78%, rgba(255,244,220,.12) 0 56px, rgba(255,244,220,0) 57px),
+          radial-gradient(circle at 30% 82%, rgba(255,255,255,.09) 0 84px, rgba(255,255,255,0) 85px);
+        filter:blur(3px);
+      }
+      .work-stage::after{
+        content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+        opacity:.35; mix-blend-mode:overlay;
+        background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.55'/></svg>");
+      }
       /* v35 — WORK WIPE FIX (kasper: mid-wipe the two cards' texts
          doubled and the background vanished). Root cause: .work-card
          was TRANSPARENT. The clip-path wipe only decides WHERE the
@@ -340,6 +363,14 @@
          Settled look is pixel-identical (same colour as the stage);
          wipe constants, scrub and directions untouched. */
       .work-card{ position:absolute; inset:0; will-change:clip-path; background:#0E0F11; }
+      .work-card .wc-bg{
+        position:absolute; inset:-40px; background-size:cover; background-position:center;
+        filter:blur(60px) saturate(1.15); transform:scale(1.18);
+        /* v23: no top mask — the blurred atmosphere runs full-bleed.
+           The header carries its own v34 mask, so no clear band is
+           needed over Project. */
+      }
+      .work-card .wc-shade{ position:absolute; inset:0; background:rgba(10,10,8,.12); }
       .work-card .wc-inner{
         position:relative; z-index:2; height:100%; display:grid;
         grid-template-columns:1.25fr .9fr; gap:5vw; align-items:center;
@@ -382,10 +413,10 @@
       /* wipe mode : the inner image is scroll-driven, so no CSS transition / hover zoom on it */
       #work.work-wipe .wc-media img{ transition:none; }
       #work.work-wipe .wc-media:hover img{ transform:none; }
-      /* wipe mode : the title transform is pinned during the pin —
+      /* wipe mode : ambient and title transforms pinned during the pin —
          the reveal lives on the title's .ch spans, the dwell zoom on
          .wc-media img, so neither is touched by this guard */
-      #work.work-wipe .wc-title{ transform:none !important; }
+      #work.work-wipe .wc-bg, #work.work-wipe .wc-title{ transform:none !important; }
 
       /* ---------- archive ---------- */
       #archive{ padding:150px 28px 130px; }
@@ -746,44 +777,17 @@
         .cs-bar-row{ grid-template-columns:minmax(0,1fr) auto; }
       }
 
-      /* ---------- v32 : detail left-aligned, images right + slightly larger (kasper 2026-12-07) ----------
-         "详情居中也很怪，局左吧，图片放在右边放大一点点，再看看效果，数据数字要居中，不要跑偏"
-         - Left-align: the v30 centred 1120px column is undone — the case
-           body hugs the left at the same 1120px width and 28px view
-           padding; only the centring goes. Text blocks keep their
-           readable measure (68–76ch). Positions only; no copy changed.
-         - Images right + a little larger: the timeline thumbs — the small
-           images on the left in kasper's VIRTUWEAR screenshot — now sit
-           on the right of each timeline item at 250px (was 190px left).
-           Output grids, the phone set and the 06 embed get a wider cap
-           (1360px) so their cells grow ~25% over v30. There are no
-           standalone img/duo blocks in the data, so no right-hand gallery
-           column is created: the right side is used by the thumbs inside
-           the timeline, not by an empty grid column.
-         - Data numbers stay centred in their own blocks: the v20/v30
-           centring rules are untouched (donut rows justify-content:center,
-           donut centre values text-align:center in their ring box, bar
-           values glued to the end of their bar track). Counter + stat
-           numbers are centred in their cards below, so the left-aligned
-           body can never drag a number off-centre. */
-      .pv-gallery > *{ margin-left:0; margin-right:auto; }
-      /* image sets: a little wider than the v30 column, cells ~25% larger */
-      .pv-gallery > .ov-grid, .pv-gallery > .pv-ui-slot,
-      .pv-gallery > .pv-anim:has(.tp-grid){ max-width:1360px; }
-      /* timeline: thumb on the right, 250px (was 190px on the left) */
-      .cs-tl-item:has(.tl-thumb){ grid-template-columns:minmax(0,1fr) 250px; column-gap:20px; }
-      .cs-tl-item:has(.tl-thumb) .tw, .cs-tl-item:has(.tl-thumb) .tt,
-      .cs-tl-item:has(.tl-thumb) .td{ grid-column:1; }
-      .cs-tl-item .tl-thumb{ grid-column:2; grid-row:1 / span 3; width:100%; margin-top:0; align-self:start; }
-      /* v43: virtwear timeline has no date label — its thumb spans 2 rows (title + desc), not 3 */
-      .cs-tl-item:has(.tl-thumb):not(:has(.tw)) .tl-thumb{ grid-row:1 / span 2; }
-      /* data numbers: centred inside their own cards/boxes */
+      /* ---------- v47 : detail pages back to centered (kasper 2026-12-07) ----------
+         "project详情界面居中吧" — the v32 left-align is reverted for
+         all six projects (EN + ZH): the v30 centred 1120px column
+         stands again (.pv-gallery > * margin auto above), image sets
+         return to that column (no 1360px cap) and timeline thumbs
+         return to the centred flow at their v30 190px size instead of
+         right-side 250px. Content, order and lightbox untouched.
+         Data numbers stay centred in their own blocks: donut
+         rows/centres and bar values keep the v20/v30 rules; counter
+         + stat numbers stay centred in their cards below. */
       .cs-counter, .cs-stat{ text-align:center; }
-      @media (max-width:900px){
-        /* single column again: thumbs stack under the text, still 250px max */
-        .cs-tl-item:has(.tl-thumb){ grid-template-columns:minmax(0,1fr); }
-        .cs-tl-item .tl-thumb{ grid-column:1; grid-row:auto; width:100%; max-width:250px; }
-      }
 
       /* ---------- v2 : language switch ---------- */
       .head-right{ display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
@@ -1109,7 +1113,7 @@
 
       <!-- 02 WORK : pinned clip-path wipe cards -->
       <section id="work">
-        <div class="work-stage" id="work-stage"></div>
+        <div class="work-stage" id="work-stage"><div class="work-backdrop" aria-hidden="true"></div></div>
         <div class="work-progress" aria-hidden="true">
           <span id="wp-cur">01</span><span>/</span><span>06</span>
           <span class="wp-bar"><span class="wp-fill" id="wp-fill"></span></span>
@@ -1582,6 +1586,8 @@ var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t
         var card = document.createElement("article");
         card.className = "work-card"; card.dataset.index = i; card._idx = i;
         card.innerHTML =
+          '<div class="wc-bg" style="background-image:url(' + p.img + ')"></div>' +
+          '<div class="wc-shade"></div>' +
           '<div class="wc-inner">' +
             '<figure class="wc-media' + (p.fit === "contain" ? " wc-media--contain" : "") + '" data-open="' + i + '"><img src="' + p.img + '" alt="' + p.title[L()] + ' project cover" loading="lazy" /></figure>' +
             '<div class="wc-text">' +
