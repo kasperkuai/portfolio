@@ -95,18 +95,43 @@
       .clockbox .ck-time{ font-weight:500; font-size:13px; }
       header.on-dark{ color:#F4F6F1; }
       header.on-dark .brand .b-role, header.on-dark .clockbox .ck-label{ color:#CBD2C4; }
-      /* v23 — NO gradient mask under the header anywhere : the old ::after
-         laid a (near-)opaque band over the top ~130px of every section
-         (height 100% + 56px), veiling the hero's hover images and the top
-         of Project. Legibility now comes from the header theme (on-dark)
-         and, over Project only, a narrow frosted-glass strip on the
-         header element itself (header.frosted below) — blur, not a
-         gradient, and only as tall as the header bar. */
+      /* v34 — Jordan header mask (studied live 2026-12-07 from
+         jordangilroy.com): his fixed nav carries TWO layers, both of
+         which dissolve toward the bottom edge instead of ending in a
+         hard line — (1) .nav_base: backdrop-filter blur(10px) under a
+         mask of linear-gradient(#000,#000,#0000), so the frost is full
+         at the top and gone at the bottom; (2) .gradient-background:
+         linear-gradient(to bottom, <section bg> 0%, <section bg> 60%,
+         transparent 100%) in the CURRENT section's own background
+         colour, switched by ScrollTrigger as sections pass under the
+         nav. This replaces the v23 header.frosted strip (a flat
+         rgba + blur rectangle with a hard bottom edge, Project only)
+         and the v23-rejected ::after band (near-opaque, ~130px tall):
+         the new mask is exactly header-height, fades out inside that
+         height, and always wears the section under the header's own
+         colour (set as --hdr-bg from updateScrollUI, same single
+         flip point as the on-dark text flip), so the header text
+         always sits on its own section's ground — legible in all
+         four sections, with no visible seam where the mask ends. */
       header::after{ display:none; }
-      header.frosted{
-        background:rgba(13,14,12,.20);
-        -webkit-backdrop-filter:blur(14px) saturate(1.25);
-        backdrop-filter:blur(14px) saturate(1.25);
+      .hdr-mask{ position:absolute; inset:0; z-index:-1; pointer-events:none; transition:opacity .45s ease; }
+      header.mask-off .hdr-mask{ opacity:0; }
+      .hdr-mask .hdr-blur{
+        position:absolute; inset:0;
+        -webkit-backdrop-filter:blur(10px) saturate(1.2);
+        backdrop-filter:blur(10px) saturate(1.2);
+        /* v35 — lighter feather: full frost only to 65%, then a short
+           dissolve (was solid to 50% — a wide, heavy band) */
+        -webkit-mask-image:linear-gradient(#000 0%,#000 65%,#0000 100%);
+        mask-image:linear-gradient(#000 0%,#000 65%,#0000 100%);
+      }
+      .hdr-mask .hdr-scrim{
+        position:absolute; inset:0; background:var(--hdr-bg,#E4EEE3);
+        /* v35 — lighter feather: solid section colour to 70%, then a
+           short natural dissolve (was solid to 55% — the heavy
+           mint-to-black band kasper flagged over About) */
+        -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%);
+        mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%);
       }
       /* v26 — header colour fade : one .4s family across the header so the
          white/black flip reads as a smooth crossfade in sync with the
@@ -120,8 +145,16 @@
       /* vertical section nav, left edge — the active item carries a solid
          HIGH-PURITY purple progress PILL behind its text (the .sn-fill
          element, clip-path driven 1:1 by that section's scroll traversal
-         from updateScrollUI); the link text turns WHITE while its pill
-         shows, so it always reads on the vivid purple */
+         from updateScrollUI). v34: the white text on that pill is a
+         separate white copy of the link text (.sn-white, built by JS),
+         clipped by the fill's EXACT clip-path — white appears only
+         where the purple already covers it, sweeping left to right in
+         step with the fill. The base text keeps the header's section
+         colour at all times, so the old failure (white tail on a light
+         section while the fill was still growing) and its mirror
+         (dark text on the growing purple) are both gone. Jordan's
+         equivalent: .menu_link_bg is a separate layer behind the
+         text, never the text's own background. */
       #sidenav{ position:relative; min-width:170px; }
       #sidenav ul{ position:relative; z-index:1; }
       #sidenav li{ height:34px; }
@@ -130,7 +163,7 @@
         display:flex; align-items:center; gap:12px; height:34px; padding:0 2px;
         font-size:11px; letter-spacing:.22em; font-weight:500; min-height:36px;
       }
-      #sidenav a > *:not(.sn-fill){ position:relative; z-index:1; }
+      #sidenav a > *:not(.sn-fill):not(.sn-white){ position:relative; z-index:1; }
       #sidenav .sn-num{ font-size:10px; opacity:.55; font-weight:500; }
       .sn-label{ position:relative; display:inline-block; }
       .sn-fill{
@@ -138,7 +171,13 @@
         background:#8348FF; border-radius:8px; pointer-events:none;
         clip-path:inset(0 100% 0 0); opacity:0; will-change:clip-path;
       }
-      #sidenav a.pill-on, #sidenav a.pill-on.on-dark{ color:#FFFFFF; }
+      #sidenav a .sn-white{
+        position:absolute; top:0; bottom:0; left:-9px; right:-9px; z-index:2;
+        display:flex; align-items:center; gap:12px; padding:0 11px;
+        color:#FFFFFF; pointer-events:none; white-space:nowrap;
+        clip-path:inset(0 100% 0 0); opacity:0; will-change:clip-path;
+      }
+      #sidenav a .sn-white .sn-num{ opacity:.85; }
       #sidenav a.pill-on .sn-num{ opacity:.85; }
 
       /* ---------- roll-over text links ---------- */
@@ -257,41 +296,50 @@
       .detail-row .dr-name{ font-family:var(--serif); font-size:clamp(22px,2.6vw,34px); font-weight:400; line-height:1.2; }
       .detail-row .dr-desc{ margin-top:8px; font-size:12.5px; line-height:1.8; color:#9BA39B; max-width:66ch; font-family:var(--body); }
 
+      /* ---------- v35 : info type bigger (kasper: intro, FASHION chain,
+         EXPERIENCE / SKILLS / WHAT I DO all read too small). Copy and
+         layout unchanged — sizes only. Desktop 1440px: lead 38->46,
+         pathline 11->14, detail names 34->40, detail descs 12.5->15,
+         service names 24->30, service descs 11->13.5, section heads
+         and index numbers 10/11->12. Clamps keep the same growth on
+         phones (service descs stay hidden <=900px, as before). */
+      .about-copy .ac-lead{ font-size:clamp(28px,3.6vw,46px); }
+      .pathline{ font-size:14px; line-height:2.0; }
+      .services .sv-head, .info-block .sv-head{ font-size:12px; }
+      .service-row .sv-num, .detail-row .sv-num{ font-size:12px; }
+      .service-row .sv-name{ font-size:clamp(1.5rem,2.2vw,1.9rem); }
+      .service-row .sv-desc{ font-size:13.5px; }
+      .detail-row .dr-name{ font-size:clamp(26px,3vw,40px); }
+      .detail-row .dr-desc{ font-size:15px; line-height:1.75; }
+
       /* ---------- work : pinned card stack ---------- */
-      #work{ background:transparent; }
-      .work-stage{ height:100vh; position:relative; overflow:hidden; }
-      .work-backdrop{
-        position:absolute; inset:0; z-index:0;
-        background:url("assets/work-backdrop.jpg") center / cover no-repeat;
-        filter:blur(60px) saturate(1.15); transform:scale(1.08);
-      }
-      /* v23 ambient background : soft bokeh discs float above the blurred
-         backdrop but below the card image/text (z-index 1 vs .wc-inner
-         z-index 2); film grain sits over the whole stage (z-index 2,
-         last-painted, pointer-events none) at low opacity */
-      .work-stage::before{
-        content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-        background:
-          radial-gradient(circle at 18% 28%, rgba(255,255,255,.16) 0 46px, rgba(255,255,255,0) 47px),
-          radial-gradient(circle at 82% 18%, rgba(255,255,255,.12) 0 70px, rgba(255,255,255,0) 71px),
-          radial-gradient(circle at 68% 78%, rgba(255,244,220,.12) 0 56px, rgba(255,244,220,0) 57px),
-          radial-gradient(circle at 30% 82%, rgba(255,255,255,.09) 0 84px, rgba(255,255,255,0) 85px);
-        filter:blur(3px);
-      }
-      .work-stage::after{
-        content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
-        opacity:.35; mix-blend-mode:overlay;
-        background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.55'/></svg>");
-      }
-      .work-card{ position:absolute; inset:0; will-change:clip-path; }
-      .work-card .wc-bg{
-        position:absolute; inset:-40px; background-size:cover; background-position:center;
-        filter:blur(60px) saturate(1.15); transform:scale(1.18);
-        /* v23: no top mask — the blurred atmosphere runs full-bleed.
-           The header no longer needs a clear band over Project: it
-           carries its own frosted-glass treatment (header.frosted). */
-      }
-      .work-card .wc-shade{ position:absolute; inset:0; background:rgba(10,10,8,.12); }
+      /* v29: no frosted-glass backdrop behind the info text — kasper:
+         "project板块信息栏不需要毛玻璃遮罩，只需要文字". The v23
+         ambient stack is gone (per-card blurred .wc-bg, .wc-shade,
+         stage .work-backdrop, bokeh .work-stage::before, grain
+         .work-stage::after); the text sits directly on the flat dark
+         section ground. The header's own mask is the v34 Jordan mask
+         (header .hdr-mask: masked blur + section-colour gradient
+         scrim); the v23 header.frosted strip is retired by it. */
+      #work{ background:#0E0F11; }
+      .work-stage{ height:100vh; position:relative; overflow:hidden; background:#0E0F11; }
+      /* v35 — WORK WIPE FIX (kasper: mid-wipe the two cards' texts
+         doubled and the background vanished). Root cause: .work-card
+         was TRANSPARENT. The clip-path wipe only decides WHERE the
+         incoming card may paint — the incoming card paints only its
+         image + glyphs, so everywhere else the OUTGOING card showed
+         straight through it: both texts legible at once (11px apart,
+         interleaved) and nothing behind the text but the bare stage.
+         The v4 wipe spec assumes opaque cards ("past the boundary the
+         next card is already fully in place, before it the previous
+         card is untouched") — the cards just never carried the
+         ground. Each card now carries the section ground (#0E0F11,
+         identical to #work / .work-stage), so the incoming card fully
+         occludes the outgoing one wherever its clip reveals it: one
+         text at a time, background present through the whole wipe.
+         Settled look is pixel-identical (same colour as the stage);
+         wipe constants, scrub and directions untouched. */
+      .work-card{ position:absolute; inset:0; will-change:clip-path; background:#0E0F11; }
       .work-card .wc-inner{
         position:relative; z-index:2; height:100%; display:grid;
         grid-template-columns:1.25fr .9fr; gap:5vw; align-items:center;
@@ -334,10 +382,10 @@
       /* wipe mode : the inner image is scroll-driven, so no CSS transition / hover zoom on it */
       #work.work-wipe .wc-media img{ transition:none; }
       #work.work-wipe .wc-media:hover img{ transform:none; }
-      /* wipe mode : ambient and title transforms pinned during the pin —
+      /* wipe mode : the title transform is pinned during the pin —
          the reveal lives on the title's .ch spans, the dwell zoom on
          .wc-media img, so neither is touched by this guard */
-      #work.work-wipe .wc-bg, #work.work-wipe .wc-title{ transform:none !important; }
+      #work.work-wipe .wc-title{ transform:none !important; }
 
       /* ---------- archive ---------- */
       #archive{ padding:150px 28px 130px; }
@@ -404,7 +452,7 @@
       .pv-gallery .duo{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
       .pv-gallery .duo img{ aspect-ratio:4/3; }
 
-      /* ---------- v17 : case-study detail content (research first, then output) ---------- */
+      /* ---------- v17 : case-study detail content (v30: output first, then research) ---------- */
       .cs-kicker{ font-size:10px; letter-spacing:.3em; color:#7A7462; margin-top:56px; }
       .cs-kicker:first-child{ margin-top:8px; }
       .cs-h{ font-family:var(--serif); font-weight:500; font-size:clamp(22px,2.6vw,30px); line-height:1.15; margin-top:10px; }
@@ -461,13 +509,13 @@
       .cs-bars .cs-bar-note{ font-size:11px; color:#7A7462; margin-top:10px; line-height:1.6; }
       /* donuts */
       .cs-donuts{ display:flex; gap:34px; flex-wrap:wrap; margin-top:22px; }
-      .cs-donut-box{ text-align:center; max-width:230px; }
+      .cs-donut-box{ position:relative; text-align:center; max-width:230px; }
       .cs-donut-box svg{ width:150px; height:150px; transform:rotate(-90deg); }
       .cs-donut-box .track{ fill:none; stroke:#DDD5C2; stroke-width:13; }
       .cs-donut-box .fg{ fill:none; stroke:var(--vz-lav); stroke-width:13; stroke-linecap:round; stroke-dasharray:326.7; stroke-dashoffset:326.7; transition:stroke-dashoffset 1.3s cubic-bezier(.2,.6,.2,1) .15s; }
       .pv-anim.in .cs-donut-box .fg{ stroke-dashoffset:var(--do); }
-      .cs-donut-box .dc{ font-family:var(--serif); font-size:26px; margin-top:-104px; position:relative; }
-      .cs-donut-box .dl{ font-size:11.5px; line-height:1.55; color:#454134; margin-top:76px; }
+      .cs-donut-box .dc{ position:absolute; top:75px; left:0; right:0; transform:translateY(-50%); font-family:var(--serif); font-size:26px; margin-top:0; }
+      .cs-donut-box .dl{ font-size:11.5px; line-height:1.55; color:#454134; margin-top:12px; }
       .cs-donut-lg{ display:flex; gap:26px; align-items:center; flex-wrap:wrap; margin-top:22px; }
       .cs-donut-lg svg{ width:190px; height:190px; transform:rotate(-90deg); flex:none; }
       .cs-donut-lg .seg{ fill:none; stroke-width:22; transition:opacity .3s; }
@@ -516,6 +564,37 @@
       .cs-tl-item .tl-thumb{ width:190px; border-radius:4px; overflow:hidden; cursor:zoom-in; margin-top:4px; }
       .cs-tl-item .tl-thumb img{ width:100%; aspect-ratio:16/10; object-fit:cover; display:block; transition:transform .5s cubic-bezier(.2,.6,.2,1); }
       .cs-tl-item .tl-thumb:hover img{ transform:scale(1.05); }
+      /* ---------- v33 : horizontal night journey (pillow) ----------
+         One screen, one row: 11 time slots on a sleep-depth arc — shallow
+         at bedtime, deepest at 03:00–04:00 Deep Sleep Peak, rising to wake.
+         The arc is the site's own line language (lavender 2px stroke with
+         the .cs-curve/.cs-line draw-in, cream dots with lavender rings);
+         moon at the left end, rising sun at the right. Times sit in a mono
+         row above the arc, stage + description in a matching 11-column
+         grid below it, joined to their dot by a 1px taupe tick — so the
+         three rows share one set of column fractions and stay aligned at
+         any width. Copy is identical to the old vertical timeline; layout
+         only. Mobile: the strip scrolls inside its own box (min 1020px),
+         so the page itself never gains horizontal overflow. */
+      .cs-journey{ margin-top:20px; max-width:1120px; }
+      .cs-journey .jn-scroll{ min-width:0; }
+      .jn-times, .jn-slots{ display:grid; grid-template-columns:repeat(11, minmax(0,1fr)); }
+      .jn-time{ font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:#7A7462; text-align:center; white-space:nowrap; }
+      .jn-svg{ width:100%; height:auto; display:block; margin-top:8px; }
+      .jn-arc{ fill:none; stroke:var(--vz-lav); stroke-width:2; stroke-linecap:round; stroke-dasharray:1200; stroke-dashoffset:1200; transition:stroke-dashoffset 1.6s ease .2s; }
+      .pv-anim.in .jn-arc{ stroke-dashoffset:0; }
+      .jn-tick{ stroke:#C9C0A6; stroke-width:1; }
+      .jn-dot{ fill:var(--beige); stroke:var(--vz-lav); stroke-width:2; opacity:0; transition:opacity .5s ease 1s; }
+      .pv-anim.in .jn-dot{ opacity:1; }
+      .jn-dot.peak{ fill:var(--vz-lav); }
+      .jn-moon, .jn-sun{ fill:none; stroke:var(--vz-lav); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+      .jn-slot{ text-align:center; padding:0 4px; }
+      .jn-stage{ font-family:var(--serif); font-size:14px; line-height:1.35; color:#26241C; }
+      .jn-desc{ font-size:12px; line-height:1.55; color:#454134; margin-top:3px; }
+      @media (max-width:900px){
+        .cs-journey{ overflow-x:auto; }
+        .cs-journey .jn-scroll{ min-width:1020px; }
+      }
       /* emotion curve */
       .cs-curve{ margin-top:18px; max-width:760px; }
       .cs-curve svg{ width:100%; height:auto; display:block; }
@@ -617,6 +696,94 @@
       .pv-next .nx-in{ position:relative; z-index:2; padding:40px 28px; color:#F4F2EC; }
       .pv-next .nx-label{ font-size:10px; letter-spacing:.32em; opacity:.85; }
       .pv-next .nx-name{ font-family:var(--serif); font-size:clamp(36px,5.4vw,76px); font-weight:500; margin-top:8px; }
+
+      /* ---------- v30 : detail re-layout (kasper 2026-12-07) ----------
+         Detail pages no longer hug the left: the case body lives in a
+         centered column (max 1120px) and every data block — bars, donuts,
+         counters, steps, lists, grids — spans that column, so the right
+         side is used instead of empty. Text blocks keep a readable measure
+         but are centred as blocks. Positions only; no copy changed.
+         Also fixed here: bar fills were invisible (inline <span> ignores
+         width/height) and the line/curve draw selectors never matched
+         (`.cs-line` / `.cs-curve` ARE the .pv-anim element, not a child). */
+      #project-view{ overflow-x:hidden; }
+      .pv-gallery > *{ width:100%; max-width:1120px; margin-left:auto; margin-right:auto; min-width:0; box-sizing:border-box; }
+      /* the gallery rule above (later in the sheet, same specificity) already
+         lifts the v20 viz caps (760/780/820px) to the 1120px column, so no
+         max-width:none is needed here — viz spans the column, text stays
+         at a readable measure, both centred. */
+      .cs-p, .cs-q, .cs-list, .cs-person, .cs-note, .cs-stp-panel{ max-width:76ch; }
+      .cs-donuts, .cs-donut-lg, .cs-swatches{ justify-content:center; }
+      .cs-donut-lg .cs-donut-legend{ min-width:280px; }
+      /* bars: fills render + encode level with colour (high vivid, low muted).
+         The renderer picks the class from the normalised value; the old
+         per-row muted classes (c-ink / c-taupe / c-grey) are no longer used
+         for bars. Compare pairs keep their before/after ink-vs-lavender. */
+      .cs-bar-fill{ display:block; }
+      .cs-bar-fill.c-lv4{ background:#7C6BD6; }
+      .cs-bar-fill.c-lv3{ background:#4E7A4E; }
+      .cs-bar-fill.c-lv2{ background:#C08A2D; }
+      .cs-bar-fill.c-lv1{ background:#A79B7E; }
+      .cs-bar-row{ grid-template-columns:minmax(150px,250px) minmax(0,1fr) auto; }
+      .cs-bar-row .bl{ min-width:0; overflow-wrap:break-word; }
+      .cs-bar-track{ min-width:0; }
+      /* line + curve draw: .cs-line / .cs-curve carry .pv-anim themselves */
+      .pv-anim.in .ln-path{ stroke-dashoffset:0; }
+      .pv-anim.in .cl-line{ stroke-dashoffset:0; }
+      /* output grids, one view: smaller thumbs, denser columns, so a whole
+         set fits in one screen; click opens the original in the lightbox */
+      .ov-grid{ grid-template-columns:repeat(5,1fr); }
+      .ov-grid.r-phone{ grid-template-columns:repeat(6,1fr); }
+      .ov-grid.c2{ grid-template-columns:repeat(3,1fr); }
+      .cs-fig img{ cursor:zoom-in; }
+      .pv-rail .pv-facts div{ gap:12px; }
+      .pv-rail .pv-facts div span{ min-width:0; text-align:right; overflow-wrap:break-word; }
+      @media (max-width:900px){
+        .ov-grid{ grid-template-columns:repeat(3,1fr); }
+        .ov-grid.r-phone{ grid-template-columns:repeat(4,1fr); }
+        .ov-grid.c3, .ov-grid.c2{ grid-template-columns:repeat(3,1fr); }
+        .cs-donuts, .cs-donut-lg, .cs-swatches{ justify-content:center; }
+        .cs-bar-row{ grid-template-columns:minmax(0,1fr) auto; }
+      }
+
+      /* ---------- v32 : detail left-aligned, images right + slightly larger (kasper 2026-12-07) ----------
+         "详情居中也很怪，局左吧，图片放在右边放大一点点，再看看效果，数据数字要居中，不要跑偏"
+         - Left-align: the v30 centred 1120px column is undone — the case
+           body hugs the left at the same 1120px width and 28px view
+           padding; only the centring goes. Text blocks keep their
+           readable measure (68–76ch). Positions only; no copy changed.
+         - Images right + a little larger: the timeline thumbs — the small
+           images on the left in kasper's VIRTUWEAR screenshot — now sit
+           on the right of each timeline item at 250px (was 190px left).
+           Output grids, the phone set and the 06 embed get a wider cap
+           (1360px) so their cells grow ~25% over v30. There are no
+           standalone img/duo blocks in the data, so no right-hand gallery
+           column is created: the right side is used by the thumbs inside
+           the timeline, not by an empty grid column.
+         - Data numbers stay centred in their own blocks: the v20/v30
+           centring rules are untouched (donut rows justify-content:center,
+           donut centre values text-align:center in their ring box, bar
+           values glued to the end of their bar track). Counter + stat
+           numbers are centred in their cards below, so the left-aligned
+           body can never drag a number off-centre. */
+      .pv-gallery > *{ margin-left:0; margin-right:auto; }
+      /* image sets: a little wider than the v30 column, cells ~25% larger */
+      .pv-gallery > .ov-grid, .pv-gallery > .pv-ui-slot,
+      .pv-gallery > .pv-anim:has(.tp-grid){ max-width:1360px; }
+      /* timeline: thumb on the right, 250px (was 190px on the left) */
+      .cs-tl-item:has(.tl-thumb){ grid-template-columns:minmax(0,1fr) 250px; column-gap:20px; }
+      .cs-tl-item:has(.tl-thumb) .tw, .cs-tl-item:has(.tl-thumb) .tt,
+      .cs-tl-item:has(.tl-thumb) .td{ grid-column:1; }
+      .cs-tl-item .tl-thumb{ grid-column:2; grid-row:1 / span 3; width:100%; margin-top:0; align-self:start; }
+      /* v43: virtwear timeline has no date label — its thumb spans 2 rows (title + desc), not 3 */
+      .cs-tl-item:has(.tl-thumb):not(:has(.tw)) .tl-thumb{ grid-row:1 / span 2; }
+      /* data numbers: centred inside their own cards/boxes */
+      .cs-counter, .cs-stat{ text-align:center; }
+      @media (max-width:900px){
+        /* single column again: thumbs stack under the text, still 250px max */
+        .cs-tl-item:has(.tl-thumb){ grid-template-columns:minmax(0,1fr); }
+        .cs-tl-item .tl-thumb{ grid-column:1; grid-row:auto; width:100%; max-width:250px; }
+      }
 
       /* ---------- v2 : language switch ---------- */
       .head-right{ display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
@@ -783,6 +950,11 @@
         #sidenav{ min-width:0; order:3; flex:1 1 100%; }
         #sidenav ul{ display:flex; flex-wrap:wrap; gap:2px 20px; }
         #sidenav a{ font-size:10px; letter-spacing:.06em; gap:7px; padding:0; }
+        /* v34 — the white pill-text copy tracks the mobile link metrics
+           (gap 7px, no padding, fill overhang ±9px) so it stays exactly
+           over the base text; the number is hidden on mobile, as is the
+           base .sn-num, so the clone hides with it. */
+        #sidenav a .sn-white{ gap:7px; padding:0 9px; }
         .ls-btn{ font-size:10px; letter-spacing:.1em; padding:5px 10px; min-height:28px; }
         .ls-sep{ font-size:10px; }
         #sidenav .sn-num{ display:none; }
@@ -852,6 +1024,7 @@
 
     <!-- fixed header -->
     <header id="site-header">
+      <div class="hdr-mask" aria-hidden="true"><div class="hdr-blur"></div><div class="hdr-scrim"></div></div>
       <nav id="sidenav" aria-label="Sections">
         <ul>
           <li><a href="#info" data-target="info"><span class="sn-fill" aria-hidden="true"></span><span class="sn-num">01</span><span class="sn-label"><span data-roll data-i18n="nav.info">INFO</span></span></a></li>
@@ -936,7 +1109,7 @@
 
       <!-- 02 WORK : pinned clip-path wipe cards -->
       <section id="work">
-        <div class="work-stage" id="work-stage"><div class="work-backdrop" aria-hidden="true"></div></div>
+        <div class="work-stage" id="work-stage"></div>
         <div class="work-progress" aria-hidden="true">
           <span id="wp-cur">01</span><span>/</span><span>06</span>
           <span class="wp-bar"><span class="wp-fill" id="wp-fill"></span></span>
@@ -1069,37 +1242,37 @@ var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t
           tags:[["VIRTUAL TRY-ON","MEDIAPIPE","UNREAL ENGINE"],["虚拟试衣","MEDIAPIPE","UNREAL ENGINE"]],
           desc:["Pose recognition meets virtual clothing. A Python + MediaPipe pipeline reads body posture in real time and streams it over UDP into Unreal Engine, so garments respond to the wearer instead of a mannequin.",
                 "姿态识别遇上虚拟服装。一条 Python + MediaPipe 管线实时读取身体姿态，经 UDP 送入 Unreal Engine，让服装回应穿着者本人，而不是假人模特。"],
-          facts:[["FIELD","领域","FASHION TECH / INTERACTION","时尚科技 / 交互"],["STACK","技术栈","PYTHON · MEDIAPIPE · UE5","PYTHON · MEDIAPIPE · UE5"],["TYPE","类型","NATIONAL INNOVATION PROJECT","国家级大创项目"],["YEAR","年份","2025","2025"]] },
+          facts:[["FIELD","领域","FASHION TECH / INTERACTION","时尚科技 / 交互"],["STACK","技术栈","PYTHON · MEDIAPIPE · UE5","PYTHON · MEDIAPIPE · UE5"],["TYPE","类型","INTERACTIVE SYSTEM","交互系统"],["YEAR","年份","2025","2025"]] },
         { id:"ai-assistant", num:"02", img:"assets/ai-assistant.webp",
           title:["AI Research Assistant","AI 研究助理"],
           tags:[["AI PRODUCT","UX DESIGN","KNOWLEDGE GRAPH"],["AI 产品","UX 设计","知识图谱"]],
           desc:["Reordering heavy reading work around traceability, not fluency. A citation-first research assistant: every AI claim anchored to a verifiable source.",
                 "把重阅读的研究工作按「溯源」重新排过，而不是按流畅度。一个以引用为先的研究助手：AI 的每一句论断，都锚定在一个可验证的出处上。"],
-          facts:[["FIELD","领域","CONCEPT & PRODUCT DEFINITION","概念与产品定义"],["STACK","技术栈","FIGMA · LLM WORKFLOW MAPPING · CITATION MODEL","FIGMA · LLM 工作流映射 · 引用模型"],["TYPE","类型","CONCEPT DESIGN · NOT LAUNCHED","概念设计 · 未上线"],["YEAR","年份","2026","2026"]] },
+          facts:[["FIELD","领域","CONCEPT & PRODUCT DEFINITION","概念与产品定义"],["STACK","技术栈","FIGMA · LLM WORKFLOW MAPPING · CITATION MODEL","FIGMA · LLM 工作流映射 · 引用模型"],["TYPE","类型","CONCEPT PRODUCT","概念产品"],["YEAR","年份","2026","2026"]] },
         { id:"pillow", num:"03", img:"assets/pillow.webp",
           title:["Smart Beauty Pillow","智能美容枕"],
           tags:[["PRODUCT UI/UX","ERGONOMICS","IOT"],["产品 UI/UX","人体工学","物联网"]],
           desc:["Interface and interaction design for a multi-functional ergonomic beauty pillow — anti-wrinkle support, nano-spray care and night massage, controlled through one calm, sleep-first UI.",
                 "为一款多功能人体工学美容枕做界面与交互设计——抗皱支撑、纳米喷雾护理与夜间按摩，都收进一个以睡眠为先的平静 UI 里。"],
-          facts:[["FIELD","领域","PRODUCT UI/UX","产品 UI/UX"],["STACK","技术栈","FIGMA · ERGONOMIC RESEARCH","FIGMA · 人体工学研究"],["TYPE","类型","EI PAPER PRODUCT","EI 论文产品"],["YEAR","年份","2025","2025"]] },
+          facts:[["FIELD","领域","PRODUCT UI/UX","产品 UI/UX"],["STACK","技术栈","FIGMA · ERGONOMIC RESEARCH","FIGMA · 人体工学研究"],["TYPE","类型","PRODUCT INTERFACE","产品界面"],["YEAR","年份","2025","2025"]] },
         { id:"ecorea", num:"04", img:"assets/ecorea.webp",
           title:["ECOREA","ECOREA"],
           tags:[["GAME UI/UX","ECO-WEB","SYSTEM DESIGN"],["游戏 UI/UX","生态网络","系统设计"]],
           desc:["An environmental exploration game built on the Eco-Web: restore broken links between species and habitats, and watch health propagate through the network. One river quest — Clean the River — lifts forest eco-health from 32% to 78%. Decision, consequence, look-back: a visible closed loop.",
                 "一款围绕 Eco-Web 生态网络构建的环境探索游戏：修复物种与栖息地之间断裂的连接，看着健康度在网络中传播。一条河流任务——清理河流——把森林生态健康度从 32% 提升到 78%。决策、后果、回望：一个看得见的闭环。"],
-          facts:[["FIELD","领域","GAME INTERACTION","游戏交互"],["STACK","技术栈","FIGMA · GAME UI SYSTEM","FIGMA · 游戏 UI 系统"],["TYPE","类型","PORTFOLIO PROJECT","作品集项目"],["YEAR","年份","2026","2026"]] },
+          facts:[["FIELD","领域","GAME INTERACTION","游戏交互"],["STACK","技术栈","FIGMA · GAME UI SYSTEM","FIGMA · 游戏 UI 系统"],["TYPE","类型","GAME EXPERIENCE","游戏体验"],["YEAR","年份","2026","2026"]] },
         { id:"cha-chaan-teng", num:"05", img:"assets/cha-chaan-teng.webp",
           title:["Cha Chaan Teng","港式茶餐厅"],
           tags:[["APP UI","TRANSLATION","CANTONESE"],["应用 UI","翻译","粤语"]],
           desc:["A translation interface for Hong Kong tea-restaurant culture: photograph a handwritten order chit full of Cantonese shorthand and get plain-Chinese and English back — the slang, decoded.",
                 "为香港茶餐厅文化做的翻译界面：拍一张写满粤语缩写的点单纸，得到普通话与英文——把黑话解码。"],
-          facts:[["FIELD","领域","APP UI / UX","应用 UI / UX"],["STACK","技术栈","FIGMA · MOBILE UI","FIGMA · 移动端 UI"],["TYPE","类型","CULTURAL DESIGN","文化设计"],["YEAR","年份","2025","2025"]] },
+          facts:[["FIELD","领域","APP UI / UX","应用 UI / UX"],["STACK","技术栈","FIGMA · MOBILE UI","FIGMA · 移动端 UI"],["TYPE","类型","APP INTERFACE","应用界面"],["YEAR","年份","2025","2025"]] },
         { id:"ui-studio", num:"06", img:"assets/ui-studio.webp", fit:"contain",
           title:["UiMoments Studio","UiMoments Studio"],
           tags:[["DESIGN SYSTEM","ICONS","TOKENS"],["设计系统","图标","设计令牌"]],
           desc:["A personal design-system lab: 36 hand-built SVG icons, a token set and motion rules — the shared visual language underneath every other project on this page.",
                 "一个个人设计系统实验室：36 个手工绘制的 SVG 图标、一套设计令牌与动效规则——这页上每个其他项目共用的视觉语言。"],
-          facts:[["FIELD","领域","DESIGN SYSTEM","设计系统"],["STACK","技术栈","SVG · TOKENS · MOTION","SVG · 令牌 · 动效"],["TYPE","类型","OPEN-SOURCE LAB","开源实验室"],["YEAR","年份","2026","2026"]] }
+          facts:[["FIELD","领域","DESIGN SYSTEM","设计系统"],["STACK","技术栈","SVG · TOKENS · MOTION","SVG · 令牌 · 动效"],["TYPE","类型","DESIGN SYSTEM","设计系统"],["YEAR","年份","2026","2026"]] }
       ];
 
       /* Research entries — copy taken verbatim from kasperkuai.github.io/research.html
@@ -1409,8 +1582,6 @@ var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t
         var card = document.createElement("article");
         card.className = "work-card"; card.dataset.index = i; card._idx = i;
         card.innerHTML =
-          '<div class="wc-bg" style="background-image:url(' + p.img + ')"></div>' +
-          '<div class="wc-shade"></div>' +
           '<div class="wc-inner">' +
             '<figure class="wc-media' + (p.fit === "contain" ? " wc-media--contain" : "") + '" data-open="' + i + '"><img src="' + p.img + '" alt="' + p.title[L()] + ' project cover" loading="lazy" /></figure>' +
             '<div class="wc-text">' +
@@ -1503,8 +1674,9 @@ var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t
         }, { root: pv, threshold: 0.15 });
         items.forEach(function(el){ pvObserver.observe(el); });
       }
-      /* ---------------- case-study content (v17) ----------------
-         Research first, then the full output, per project. EN text is
+      /* ---------------- case-study content (v17, reordered v30) ----------------
+         Full output first, then the research, per project (kasper 2026-12-07:
+         the interviewer sees the results at a glance). EN text is
          transcribed from the project decks / EI paper via the content
          mapping; ZH is a faithful translation. Deck figures keep the
          decks' own sourcing labels — see the notes inside each case. */
@@ -1546,7 +1718,11 @@ var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t
           else if(b.t === "bars"){
             var mx = b.max || 100;
             out += '<div class="cs-bars viz pv-anim">' + b.items.map(function(s, i){
-              return barRow(s[0][li], s[2][li], s[1] / mx * 100, s[3] || "", i * 70);
+              /* v30: fill colour encodes the level (high vivid, low muted);
+                 the old per-row muted classes are not used for bars. */
+              var pct = s[1] / mx * 100;
+              var lv = pct >= 75 ? "c-lv4" : pct >= 50 ? "c-lv3" : pct >= 25 ? "c-lv2" : "c-lv1";
+              return barRow(s[0][li], s[2][li], pct, lv, i * 70);
             }).join("") + (b.note ? '<p class="cs-bar-note">' + escT(b.note[li]) + "</p>" : "") + "</div>";
           }
           else if(b.t === "donut1"){
@@ -1585,8 +1761,33 @@ var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t
           }
           else if(b.t === "timeline"){
             out += '<div class="cs-timeline pv-anim">' + b.items.map(function(s){
-              return '<div class="cs-tl-item"><span class="tw">' + escT(s[0][li]) + '</span><span class="tt">' + escT(s[1][li]) + '</span><span class="td">' + escT(s[2][li]) + "</span>" + (s[3] ? '<figure class="tl-thumb" data-lb="' + s[3] + '" data-cap="' + escT(s[1][li]) + '"><img src="' + s[3] + '" alt="' + escT(s[1][li]) + '" loading="lazy" /></figure>' : "") + "</div>";
+              return '<div class="cs-tl-item">' + (escT(s[0][li]) ? '<span class="tw">' + escT(s[0][li]) + '</span>' : '') + '<span class="tt">' + escT(s[1][li]) + '</span><span class="td">' + escT(s[2][li]) + "</span>" + (s[3] ? '<figure class="tl-thumb" data-lb="' + s[3] + '" data-cap="' + escT(s[1][li]) + '"><img src="' + s[3] + '" alt="' + escT(s[1][li]) + '" loading="lazy" /></figure>' : "") + "</div>";
             }).join("") + "</div>";
+          }
+          else if(b.t === "journey"){
+            /* v33: horizontal night journey — the same items as the old
+               vertical timeline, laid on one sleep-depth arc. Dots sit at
+               x = (i+0.5)/11 of the 1100-wide viewBox, exactly the column
+               fractions of the time row above and the slot grid below. */
+            var depth = [14,20,28,40,46,50,56,48,34,20,12];
+            var pts = b.items.map(function(s, i){ return [50 + i * 100, depth[i]]; });
+            var d = "M" + pts[0][0] + "," + pts[0][1];
+            for(var i = 0; i < pts.length - 1; i++){
+              var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+              var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+              var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+              d += " C" + c1x.toFixed(1) + "," + c1y.toFixed(1) + " " + c2x.toFixed(1) + "," + c2y.toFixed(1) + " " + p2[0] + "," + p2[1];
+            }
+            var ticks = pts.map(function(pt){ return '<line class="jn-tick" x1="' + pt[0] + '" y1="' + (pt[1] + 8) + '" x2="' + pt[0] + '" y2="96"/>'; }).join("");
+            var dots = pts.map(function(pt, i){ return '<circle class="jn-dot' + (i === 6 ? " peak" : "") + '" cx="' + pt[0] + '" cy="' + pt[1] + '" r="5"/>'; }).join("");
+            out += '<div class="cs-journey viz pv-anim"><div class="jn-scroll">'
+              + '<div class="jn-times">' + b.items.map(function(s){ return '<span class="jn-time">' + escT(s[0][li]) + '</span>'; }).join("") + '</div>'
+              + '<svg class="jn-svg" viewBox="0 0 1100 96" aria-hidden="true">'
+              + '<path class="jn-moon" d="M22 5a9 9 0 1 0 0 18 7 7 0 1 1 0-18Z"/>'
+              + '<path class="jn-sun" d="M1076 26a8 8 0 0 1 16 0M1084 13V9M1074 16l-3-3M1094 16l3-3M1072 26h24"/>'
+              + '<path class="jn-arc" d="' + d + '"/>' + ticks + dots + '</svg>'
+              + '<div class="jn-slots">' + b.items.map(function(s){ return '<div class="jn-slot"><div class="jn-stage">' + escT(s[1][li]) + '</div><div class="jn-desc">' + escT(s[2][li]) + '</div></div>'; }).join("") + '</div>'
+              + '</div></div>';
           }
           else if(b.t === "curve"){
             out += '<div class="cs-curve viz pv-anim"><svg viewBox="0 0 600 170" aria-hidden="true"><path class="cl-line" d="M20,140 C110,132 170,118 240,92 C310,66 380,52 450,38 C500,28 545,22 580,16" />' +
@@ -1594,7 +1795,10 @@ var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t
               '</svg><div class="cl-lab">' + b.labels.map(function(s){ return "<span>" + escT(s[li]) + "</span>"; }).join("") + "</div></div>";
           }
           else if(b.t === "line"){
-            out += '<div class="cs-line viz pv-anim"><svg viewBox="0 0 600 210" aria-hidden="true">' +
+            out += '<div class="cs-line viz pv-anim"><svg viewBox="0 -12 600 222" aria-hidden="true">' +
+              /* v30: viewBox starts at y=-12 so the end-point value label
+                 (baseline y1-12, ascenders above it) is not clipped at the
+                 top edge of the svg — the label's bbox top was -5.4 units. */
               '<line class="ln-grid" x1="46" y1="20" x2="46" y2="172"/><line class="ln-grid" x1="46" y1="172" x2="580" y2="172"/>' +
               '<text class="ln-lab" x="40" y="24" text-anchor="end">' + escT(b.ymax) + '</text><text class="ln-lab" x="40" y="176" text-anchor="end">' + escT(b.ymin) + "</text>" +
               '<path class="ln-path" d="' + b.d + '" />' +
@@ -1693,6 +1897,13 @@ var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t
             });
           });
         });
+        /* v30: standalone case figures (img / duo blocks) also open in the
+           lightbox, so every output image in every project is zoomable */
+        pv.querySelectorAll(".cs-fig img").forEach(function(img){
+          img.addEventListener("click", function(){
+            lbOpen([{ src: img.getAttribute("src"), cap: img.getAttribute("alt") || "" }], 0);
+          });
+        });
         /* steppers */
         pv.querySelectorAll(".cs-stepper").forEach(function(stp){
           var dataEl = stp.nextElementSibling;
@@ -1739,35 +1950,35 @@ var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t
       }
       var CASE = {
 virtwear: [
-        { t:"h", k:["USER RESEARCH","用户调研"], x:["Why people return the clothes they buy online","人们为什么退掉网购的衣服"] },
-        { t:"p", x:["I have long observed the limitations of online clothing shopping: users often struggle to accurately visualize garment fit, appearance, and movement, leading to uncertainty and frequent returns. To address this, I developed a virtual try-on project that integrates fashion design with digital technology.","我长期观察到网购服装的局限：用户往往难以准确想象服装的合身度、外观与动态效果，由此产生不确定感并频繁退货。为此，我开发了这个将服装设计与数字技术结合的虚拟试衣项目。"] },
-        { t:"q", x:["“I noticed that many people return online clothes because the actual fit and look differ from their expectations. At the same time, we are limited to existing designs, making it difficult to customize clothing to our own preferences.”","「我注意到，很多人退掉网购衣服，是因为实际的合身度和上身效果与预期不符。同时，我们只能在现成款式里选，很难按自己的喜好定制衣服。」"], by:["INSPIRATION — PROJECT DECK, P.2","灵感来源 —— 项目方案第 2 页"] },
-        { t:"q", x:["“Traditional online shopping relies on standardized styles and sizes, offering limited room for personalization and realistic visualization. As a result, users may struggle to determine whether a garment truly suits their body and preferences.”","「传统网购依赖标准化的款式与尺码，个性化和真实预览的空间都很有限。结果是，用户很难判断一件衣服是否真的适合自己的身材与偏好。」"], by:["PROJECT DECK, P.2","项目方案第 2 页"] },
-        { t:"q", x:["“Users can choose existing styles, but have little freedom to design their own.” · “Uncertainty about fit and appearance when shopping online.”","「用户可以选择现成款式，却几乎没有自己设计的自由。」·「网购时对合身度和外观的不确定。」"], by:["PROJECT DECK, P.2","项目方案第 2 页"] },
-        { t:"donut1", items:[
-          { v:65, c:"#7C6BD6", label:["of surveyed online shoppers cite size and fit as the primary reason for returning online clothing purchases — “The Key Issue: Size Uncertainty”","受访网购用户把尺码与合身列为退货的首要原因——「关键问题：尺码不确定性」"] },
-          { v:40, c:"#131511", label:["potential reduction in returns from implementing virtual try-on, per a survey of fashion brands","据时尚品牌调查，引入虚拟试衣有望带来的退货降幅"] }
-        ] },
-        { t:"counter", items:[
-          { v:5.2, dec:1, suf:"M", label:["projected monthly active users within two years for an effective AR fitting solution (market forecast, as printed in the deck)","有效的 AR 试衣方案预计两年内可达的月活用户（市场预测，按方案所印）"] },
-          { v:13, dec:0, label:["body landmarks extracted from the JSON pose stream and mapped into Unreal Engine","从 JSON 姿态流中提取并映射进 Unreal Engine 的身体关键点"] }
-        ] },
-        { t:"h", k:["SURVEY SIGNALS — DECK P.2","调查信号 —— 方案第 2 页"], x:["What shoppers report","用户反馈了什么"] },
-        { t:"bars", max:100, items:[
-          [["Inconsistent sizing","尺码标准不一致"], 91, ["91%","91%"], "c-ink"],
-          [["Welcome personalization","欢迎个性化"], 80, ["80%","80%"], ""],
-          [["Poor fit","合身度差"], 48, ["48%","48%"], "c-taupe"],
-          [["Seek quality information","希望获得品质信息"], 40, ["40%","40%"], "c-grey"]
-        ], note:["Based on surveys by Vogue Business, BCG and Baymard, as attributed in the deck.","数据来自 Vogue Business、BCG 与 Baymard 的调查，按方案的标注。"] },
-        { t:"h", k:["MARKET CONTEXT — DECK P.2","市场背景 —— 方案第 2 页"], x:["Global apparel e-commerce revenue, 2019–2025","全球服装电商收入，2019–2025"] },
-        { t:"line", ymax:"700B", ymin:"300B", y0:134, y1:20, v0:"~400B", v1:"~700B", x0:"2019", x1:"2025", d:"M46,134 C150,126 230,112 320,92 C410,72 500,44 580,20", note:["The deck's chart rises from roughly 400B to roughly 700B; only the axis labels are printed, so no per-year figures are quoted.","方案图表从约 400B 上升至约 700B；图中只印了坐标轴标签，故不引用逐年数字。"] },
-        { t:"note", x:["Data note: every figure above is second-hand. They are reproduced from the project deck, which attributes them to surveys by Vogue Business, BCG and Baymard and to fashion-brand surveys. No self-collected questionnaire was run for this project.","数据说明：以上数字均为二手数据，复述自项目方案；方案将其归于 Vogue Business、BCG、Baymard 的调查以及若干时尚品牌调查。本项目没有自行发放问卷。"] },
-        { t:"h", k:["INTERVIEWS — AS PRESENTED IN THE DECK","访谈 —— 按方案中的呈现"], x:["Two user profiles","两个用户画像"] },
-        { t:"person", name:["Lei Qian, 27","Lei Qian，27 岁"], meta:["SHANGHAI · FASHION ENTHUSIAST · STYLE LEVEL: TRENDSETTER","上海 · 时尚爱好者 · 风格等级：潮流引领型"], x:["“I want to find the perfect look without the hassle of a physical fitting room, and share my curated outfits with friends.” Personality: tech-savvy, aesthetic-focused, visual thinker, experimental, social-sharing. Frustrations: sizing incalculability, uncertainty of look, difficult return processes, lack of social feedback. Behaviour: comparing styles, creating wishlists, sharing outfits, giving feedback, seeking personalised recommendations.","「我想不用进实体试衣间就能找到完美造型，还能把搭配分享给朋友。」性格：懂技术、重美感、视觉型思维、爱尝试、爱分享。痛点：尺码无法估算、上身效果不确定、退货流程麻烦、缺少社交反馈。行为：比款式、建心愿单、分享穿搭、给反馈、找个性化推荐。"] },
-        { t:"person", name:["Thomas Miller, 30","Thomas Miller，30 岁"], meta:["NEW YORK · MINIMALIST FASHION ADMIRER","纽约 · 极简时尚爱好者"], x:["“I need a virtual try-on that can show me how a garment really shapes and fits, to make smart and confident purchases.” Frustrations: incorrect sizing charts, uncertain material quality, time-consuming returns, limited sustainable options. Goals: reduce fit uncertainty, minimise returns, build a versatile wardrobe, save shopping time.","「我需要一种能真实呈现衣服版型与合身度的虚拟试衣，让我买得明白、买得有把握。」痛点：尺码表不准、材质品质不明、退货耗时、可持续选择太少。目标：降低合身不确定性、减少退货、构建百搭衣橱、节省购物时间。"] },
-        { t:"note", x:["The two profiles above are reproduced exactly as the project deck presents them — named interviewees with portraits. They are shown here as the deck's user profiles.","以上两位完全按项目方案的呈现方式复述——具名受访者附肖像。此处按方案中的用户画像呈现。"] },
         { t:"h", k:["FULL OUTPUT","完整产出"], x:["From failed pipeline to final concept","从失败的管线到最终概念"] },
         { t:"p", x:["Combining computer vision, AI-based pose detection, and Unreal Engine, the system creates a real-time virtual fitting experience through a digital avatar that synchronizes with users' body movements. Users can explore different garments, styles, and materials, and visualize how clothing looks in motion, making online fashion shopping more intuitive, interactive, and personalized.","系统结合计算机视觉、AI 姿态检测与 Unreal Engine，通过与用户身体动作同步的数字虚拟人，创造实时虚拟试衣体验。用户可以探索不同服装、款式与材质，看到衣服动起来的样子，让网购服装更直观、更具互动性、更个性化。"] },
+        /* v43: OUTPUT SCREENS moved to the front of the virtwear case — interviewer sees the output first */
+        { t:"h", k:["OUTPUT SCREENS","产出界面"], x:["Garment and avatar output, from the build itself","服装与虚拟人产出，来自构建本身"] },
+        { t:"p", x:["The deck's garment-development and demo pages are not reproduced here — the output below is drawn from the build log itself: garment textures and Blueprint wiring (Jul 30), the MetaHuman avatar wearing the garment (Jul 30–31), and the final T-pose avatar in the light-blue dress (Aug 3). The web interface (“Choose your favourite clothing”, “Choose your material”) and the third-person real-time demo — the avatar mirroring the user's raised and extended arms — are shown in the stills below; the full video is linked below.","方案中的服装开发与演示页不在此复述——下方产出直接取自构建日志本身：服装贴图与蓝图连线（7 月 30 日）、穿上服装的 MetaHuman 虚拟人（7 月 30–31 日），以及浅蓝连衣裙的最终 T-pose 虚拟人（8 月 3 日）。Web 界面（「Choose your favourite clothing」「Choose your material」）与第三人称实时演示——虚拟人镜像用户抬起与伸展的手臂——见下方静帧；完整视频见下方链接。"] },
+        { t:"grid", cls:"r-wide", items:[
+          { src:"assets/case/vw-log/20260730-104505.jpg", cap:["Jul 30 — Blueprint nodes and MetaHuman garment textures (denim jacket) in the UE5 editor.","7 月 30 日——UE5 编辑器中的蓝图节点与 MetaHuman 服装贴图（牛仔夹克）。"] },
+          { src:"assets/case/vw-log/20260731-101336.jpg", cap:["Jul 31 — The MetaHuman avatar wearing the garment, in-editor.","7 月 31 日——穿上服装的 MetaHuman 虚拟人，编辑器内。"] },
+          { src:"assets/case/vw-log/20260801-163457.jpg", cap:["Aug 1 — Late build session: garment and avatar refinement continues.","8 月 1 日——后期构建会话：服装与虚拟人继续细化。"] },
+          { src:"assets/case/vw-log/20260803-115124.jpg", cap:["Aug 3 — Final output: the T-pose avatar in the light-blue dress.","8 月 3 日——最终产出：浅蓝连衣裙的 T-pose 虚拟人。"] }
+        ] },
+        { t:"h", k:["WEB INTERFACE","网页界面"], x:["Choose your favourite clothing, choose your material","选你喜欢的衣服，选你的材质"] },
+        { t:"grid", cls:"r-wide", items:[
+          { src:"assets/case/vw-web/vw-web-01.jpg", cap:["Web interface — “Choose your favourite clothing”: pick a garment from the carousel.","网页界面——“选择你喜欢的衣服”：从轮播中挑选服装。"] },
+          { src:"assets/case/vw-web/vw-web-02.jpg", cap:["Web interface — red and black outfit on the avatar.","网页界面——虚拟人身穿红黑搭配服装。"] },
+          { src:"assets/case/vw-web/vw-web-03.jpg", cap:["Web interface — white dress on the avatar.","网页界面——虚拟人身穿白色连衣裙。"] },
+          { src:"assets/case/vw-web/vw-web-04.jpg", cap:["Web interface — long blue dress on the avatar.","网页界面——虚拟人身穿蓝色长裙。"] },
+          { src:"assets/case/vw-web/vw-web-05.jpg", cap:["Web interface — striped tank top on the avatar.","网页界面——虚拟人身穿条纹背心。"] },
+          { src:"assets/case/vw-web/vw-web-06.jpg", cap:["Web interface — “Choose your material”: leather jacket with material swatches.","网页界面——“选择你的材质”：皮夹克与材质色板。"] }
+        ] },
+        { t:"h", k:["LIVE DEMO","实机演示"], x:["The avatar mirrors the user, in real time","虚拟人实时镜像用户"] },
+        { t:"grid", cls:"r-wide", items:[
+          { src:"assets/case/vw-demo/vw-demo-01.jpg", cap:["Live demo still — the avatar mirrors the user’s raised arms, in front of the TV.","实机演示静帧——虚拟人镜像用户抬起的手臂，电视机前。"] },
+          { src:"assets/case/vw-demo/vw-demo-02.jpg", cap:["Live demo still — the avatar mirrors the user’s extended arms, in real time.","实机演示静帧——虚拟人实时镜像用户伸展的手臂。"] },
+          { src:"assets/case/vw-demo/vw-demo-03.jpg", cap:["Live demo still — the avatar mirrors the user’s raised arms, in real time.","实机演示静帧——虚拟人实时镜像用户抬起的手臂。"] },
+          { src:"assets/case/vw-demo/vw-demo-04.jpg", cap:["Live demo still — the avatar mirrors the user’s extended arms, in front of the TV.","实机演示静帧——虚拟人镜像用户伸展的手臂，电视机前。"] }
+        ] },
+        { t:"link", href:"https://www.youtube.com/watch?v=DhdMQWeDnWs", x:["WATCH THE LIVE DEMO ON YOUTUBE ↗","在 YOUTUBE 观看实机演示 ↗"] },
+        { t:"p", x:["Tech stack, as printed in the deck: Python 3.10 · MediaPipe 0.10.35 · Unreal Engine 5.8 · UDP port 5052 on 127.0.0.1 · 13 body landmarks extracted from the JSON pose stream.","技术栈（按方案所印）：Python 3.10 · MediaPipe 0.10.35 · Unreal Engine 5.8 · UDP 5052 端口（127.0.0.1）· 从 JSON 姿态流中提取 13 个身体关键点。"] },
         { t:"h", k:["DESIGN PROPOSAL — DECK P.3","设计提案 —— 方案第 3 页"], x:["Core features","核心功能"] },
         { t:"steps", items:[
           [["User Interface","用户界面"],["Minimalist design for body capture and item selection.","极简界面，用于身体捕捉与单品选择。"]],
@@ -1808,13 +2019,13 @@ virtwear: [
         { t:"h", k:["PROCESS — TECHNICAL CORE","过程 —— 技术核心"], x:["Seven milestones from the 169-screenshot build log","169 张构建日志截图中的七个里程碑"] },
         { t:"p", x:["The full build was logged in 169 dated screenshots (17 Jul – 3 Aug 2026). Instead of dumping the log, the key milestones are set out below — tap any frame to enlarge it.","整个开发过程记录在 169 张带日期的截图里（2026 年 7 月 17 日 – 8 月 3 日）。这里不倾倒全部日志，只列关键里程碑——点击任意一帧可放大。"] },
         { t:"timeline", items:[
-          [["JUL 17","7 月 17 日"],["Python 3.10.11 console","Python 3.10.11 控制台"],["Environment setup and the first pose-detection sessions in the Python console.","环境搭建与控制台里的第一批姿态检测会话。"],"assets/case/vw-log/20260717-120333.jpg"],
-          [["JUL 23","7 月 23 日"],["UE5 RigVM / Control Rig + AnimGraph","UE5 RigVM / Control Rig + AnimGraph"],["Control Rig (CR_Mannequin_Body) and the AnimGraph ABP_MediaPipe_Manny take shape in Unreal.","Control Rig（CR_Mannequin_Body）与 AnimGraph ABP_MediaPipe_Manny 在 Unreal 中成形。"],"assets/case/vw-log/20260723-113824.jpg"],
-          [["JUL 26","7 月 26 日"],["C++ UDP receiver, port 5052","C++ UDP 接收器，5052 端口"],["AUDPReceiver::StartUDP — the socket bound to port 5052 with a 1 MB receive buffer.","AUDPReceiver::StartUDP——套接字绑定 5052 端口，接收缓冲 1 MB。"],"assets/case/vw-log/20260726-110354.jpg"],
-          [["JUL 26–27","7 月 26–27 日"],["AnimGraph state machines + bone translation","AnimGraph 状态机 + 骨骼位移"],["State machines and “Set Translation – Bone” nodes (thigh_l, local/global space) wire the stream to the skeleton.","状态机与「Set Translation – Bone」节点（thigh_l，本地/全局空间）把数据流接到骨骼上。"],"assets/case/vw-log/20260727-114231.jpg"],
-          [["JUL 30","7 月 30 日"],["Blueprint nodes + MetaHuman garment textures","蓝图节点 + MetaHuman 服装贴图"],["Blueprint wiring (Cast To LiveLinkInstance, Get Anim Instance) and garment textures such as the denim jacket.","蓝图连线（Cast To LiveLinkInstance、Get Anim Instance）与牛仔夹克等服装贴图。"],"assets/case/vw-log/20260730-104505.jpg"],
-          [["JUL 30–31","7 月 30–31 日"],["MetaHuman avatar with garment","穿上服装的 MetaHuman 虚拟人"],["The MetaHuman avatar wears the garment inside the UE5 editor.","MetaHuman 虚拟人在 UE5 编辑器中穿上服装。"],"assets/case/vw-log/20260731-101336.jpg"],
-          [["AUG 3","8 月 3 日"],["Final T-pose avatar in light-blue dress","浅蓝连衣裙的最终 T-pose 虚拟人"],["The build log closes on the final avatar, T-posed in the light-blue dress.","构建日志以最终虚拟人收尾——浅蓝连衣裙，T-pose。"],"assets/case/vw-log/20260803-115124.jpg"]
+          [["",""],["Python 3.10.11 console","Python 3.10.11 控制台"],["Environment setup and the first pose-detection sessions in the Python console.","环境搭建与控制台里的第一批姿态检测会话。"],"assets/case/vw-log/20260717-120333.jpg"],
+          [["",""],["UE5 RigVM / Control Rig + AnimGraph","UE5 RigVM / Control Rig + AnimGraph"],["Control Rig (CR_Mannequin_Body) and the AnimGraph ABP_MediaPipe_Manny take shape in Unreal.","Control Rig（CR_Mannequin_Body）与 AnimGraph ABP_MediaPipe_Manny 在 Unreal 中成形。"],"assets/case/vw-log/20260723-113824.jpg"],
+          [["",""],["C++ UDP receiver, port 5052","C++ UDP 接收器，5052 端口"],["AUDPReceiver::StartUDP — the socket bound to port 5052 with a 1 MB receive buffer.","AUDPReceiver::StartUDP——套接字绑定 5052 端口，接收缓冲 1 MB。"],"assets/case/vw-log/20260726-110354.jpg"],
+          [["",""],["AnimGraph state machines + bone translation","AnimGraph 状态机 + 骨骼位移"],["State machines and “Set Translation – Bone” nodes (thigh_l, local/global space) wire the stream to the skeleton.","状态机与「Set Translation – Bone」节点（thigh_l，本地/全局空间）把数据流接到骨骼上。"],"assets/case/vw-log/20260727-114231.jpg"],
+          [["",""],["Blueprint nodes + MetaHuman garment textures","蓝图节点 + MetaHuman 服装贴图"],["Blueprint wiring (Cast To LiveLinkInstance, Get Anim Instance) and garment textures such as the denim jacket.","蓝图连线（Cast To LiveLinkInstance、Get Anim Instance）与牛仔夹克等服装贴图。"],"assets/case/vw-log/20260730-104505.jpg"],
+          [["",""],["MetaHuman avatar with garment","穿上服装的 MetaHuman 虚拟人"],["The MetaHuman avatar wears the garment inside the UE5 editor.","MetaHuman 虚拟人在 UE5 编辑器中穿上服装。"],"assets/case/vw-log/20260731-101336.jpg"],
+          [["",""],["Final T-pose avatar in light-blue dress","浅蓝连衣裙的最终 T-pose 虚拟人"],["The build log closes on the final avatar, T-posed in the light-blue dress.","构建日志以最终虚拟人收尾——浅蓝连衣裙，T-pose。"],"assets/case/vw-log/20260803-115124.jpg"]
         ] },
         { t:"h", k:["FINAL CONCEPT — DECK P.5","最终概念 —— 方案第 5 页"], x:["Three steps to a live fitting","三步进入实时试穿"] },
         { t:"steps", items:[
@@ -1823,18 +2034,45 @@ virtwear: [
           [["Live Motion Sync Try-On","实时动作同步试穿"],["The avatar mirrors the wearer's movement in real time.","虚拟人实时镜像穿着者的动作。"]]
         ] },
         { t:"q", x:["“Users select garments, customize options, and enter motion sync mode to interact with a real-time avatar for an intuitive fitting experience.”","「用户选择服装、定制选项，进入动作同步模式，与实时虚拟人互动，获得直观的试穿体验。」"], by:["PROJECT DECK, P.5","项目方案第 5 页"] },
-        { t:"h", k:["OUTPUT SCREENS","产出界面"], x:["Garment and avatar output, from the build itself","服装与虚拟人产出，来自构建本身"] },
-        { t:"p", x:["The deck's garment-development and demo pages are not reproduced here — the output below is drawn from the build log itself: garment textures and Blueprint wiring (Jul 30), the MetaHuman avatar wearing the garment (Jul 30–31), and the final T-pose avatar in the light-blue dress (Aug 3). The web interface (“Choose your favourite clothing”, “Choose your material”) and the third-person real-time demo — the avatar mirroring the user's raised and extended arms — are in the live demo video linked below.","方案中的服装开发与演示页不在此复述——下方产出直接取自构建日志本身：服装贴图与蓝图连线（7 月 30 日）、穿上服装的 MetaHuman 虚拟人（7 月 30–31 日），以及浅蓝连衣裙的最终 T-pose 虚拟人（8 月 3 日）。Web 界面（「Choose your favourite clothing」「Choose your material」）与第三人称实时演示——虚拟人镜像用户抬起与伸展的手臂——见下方链接的实机演示视频。"] },
-        { t:"grid", cls:"r-wide", items:[
-          { src:"assets/case/vw-log/20260730-104505.jpg", cap:["Jul 30 — Blueprint nodes and MetaHuman garment textures (denim jacket) in the UE5 editor.","7 月 30 日——UE5 编辑器中的蓝图节点与 MetaHuman 服装贴图（牛仔夹克）。"] },
-          { src:"assets/case/vw-log/20260731-101336.jpg", cap:["Jul 31 — The MetaHuman avatar wearing the garment, in-editor.","7 月 31 日——穿上服装的 MetaHuman 虚拟人，编辑器内。"] },
-          { src:"assets/case/vw-log/20260801-163457.jpg", cap:["Aug 1 — Late build session: garment and avatar refinement continues.","8 月 1 日——后期构建会话：服装与虚拟人继续细化。"] },
-          { src:"assets/case/vw-log/20260803-115124.jpg", cap:["Aug 3 — Final output: the T-pose avatar in the light-blue dress.","8 月 3 日——最终产出：浅蓝连衣裙的 T-pose 虚拟人。"] }
+        { t:"h", k:["USER RESEARCH","用户调研"], x:["Why people return the clothes they buy online","人们为什么退掉网购的衣服"] },
+        { t:"p", x:["I have long observed the limitations of online clothing shopping: users often struggle to accurately visualize garment fit, appearance, and movement, leading to uncertainty and frequent returns. To address this, I developed a virtual try-on project that integrates fashion design with digital technology.","我长期观察到网购服装的局限：用户往往难以准确想象服装的合身度、外观与动态效果，由此产生不确定感并频繁退货。为此，我开发了这个将服装设计与数字技术结合的虚拟试衣项目。"] },
+        { t:"q", x:["“I noticed that many people return online clothes because the actual fit and look differ from their expectations. At the same time, we are limited to existing designs, making it difficult to customize clothing to our own preferences.”","「我注意到，很多人退掉网购衣服，是因为实际的合身度和上身效果与预期不符。同时，我们只能在现成款式里选，很难按自己的喜好定制衣服。」"], by:["INSPIRATION — PROJECT DECK, P.2","灵感来源 —— 项目方案第 2 页"] },
+        { t:"q", x:["“Traditional online shopping relies on standardized styles and sizes, offering limited room for personalization and realistic visualization. As a result, users may struggle to determine whether a garment truly suits their body and preferences.”","「传统网购依赖标准化的款式与尺码，个性化和真实预览的空间都很有限。结果是，用户很难判断一件衣服是否真的适合自己的身材与偏好。」"], by:["PROJECT DECK, P.2","项目方案第 2 页"] },
+        { t:"q", x:["“Users can choose existing styles, but have little freedom to design their own.” · “Uncertainty about fit and appearance when shopping online.”","「用户可以选择现成款式，却几乎没有自己设计的自由。」·「网购时对合身度和外观的不确定。」"], by:["PROJECT DECK, P.2","项目方案第 2 页"] },
+        { t:"donut1", items:[
+          { v:65, c:"#7C6BD6", label:["of surveyed online shoppers cite size and fit as the primary reason for returning online clothing purchases — “The Key Issue: Size Uncertainty”","受访网购用户把尺码与合身列为退货的首要原因——「关键问题：尺码不确定性」"] },
+          { v:40, c:"#131511", label:["potential reduction in returns from implementing virtual try-on, per a survey of fashion brands","据时尚品牌调查，引入虚拟试衣有望带来的退货降幅"] }
         ] },
-        { t:"link", href:"https://www.youtube.com/watch?v=DhdMQWeDnWs", x:["WATCH THE LIVE DEMO ON YOUTUBE ↗","在 YOUTUBE 观看实机演示 ↗"] },
-        { t:"p", x:["Tech stack, as printed in the deck: Python 3.10 · MediaPipe 0.10.35 · Unreal Engine 5.8 · UDP port 5052 on 127.0.0.1 · 13 body landmarks extracted from the JSON pose stream.","技术栈（按方案所印）：Python 3.10 · MediaPipe 0.10.35 · Unreal Engine 5.8 · UDP 5052 端口（127.0.0.1）· 从 JSON 姿态流中提取 13 个身体关键点。"] }
+        { t:"counter", items:[
+          { v:5.2, dec:1, suf:"M", label:["projected monthly active users within two years for an effective AR fitting solution (market forecast, as printed in the deck)","有效的 AR 试衣方案预计两年内可达的月活用户（市场预测，按方案所印）"] },
+          { v:13, dec:0, label:["body landmarks extracted from the JSON pose stream and mapped into Unreal Engine","从 JSON 姿态流中提取并映射进 Unreal Engine 的身体关键点"] }
+        ] },
+        { t:"h", k:["SURVEY SIGNALS — DECK P.2","调查信号 —— 方案第 2 页"], x:["What shoppers report","用户反馈了什么"] },
+        { t:"bars", max:100, items:[
+          [["Inconsistent sizing","尺码标准不一致"], 91, ["91%","91%"], "c-ink"],
+          [["Welcome personalization","欢迎个性化"], 80, ["80%","80%"], ""],
+          [["Poor fit","合身度差"], 48, ["48%","48%"], "c-taupe"],
+          [["Seek quality information","希望获得品质信息"], 40, ["40%","40%"], "c-grey"]
+        ], note:["Based on surveys by Vogue Business, BCG and Baymard, as attributed in the deck.","数据来自 Vogue Business、BCG 与 Baymard 的调查，按方案的标注。"] },
+        { t:"h", k:["MARKET CONTEXT — DECK P.2","市场背景 —— 方案第 2 页"], x:["Global apparel e-commerce revenue, 2019–2025","全球服装电商收入，2019–2025"] },
+        { t:"line", ymax:"700B", ymin:"300B", y0:134, y1:20, v0:"~400B", v1:"~700B", x0:"2019", x1:"2025", d:"M46,134 C150,126 230,112 320,92 C410,72 500,44 580,20", note:["The deck's chart rises from roughly 400B to roughly 700B; only the axis labels are printed, so no per-year figures are quoted.","方案图表从约 400B 上升至约 700B；图中只印了坐标轴标签，故不引用逐年数字。"] },
+        { t:"note", x:["Data note: every figure above is second-hand. They are reproduced from the project deck, which attributes them to surveys by Vogue Business, BCG and Baymard and to fashion-brand surveys. No self-collected questionnaire was run for this project.","数据说明：以上数字均为二手数据，复述自项目方案；方案将其归于 Vogue Business、BCG、Baymard 的调查以及若干时尚品牌调查。本项目没有自行发放问卷。"] },
+        { t:"h", k:["INTERVIEWS — AS PRESENTED IN THE DECK","访谈 —— 按方案中的呈现"], x:["Two user profiles","两个用户画像"] },
+        { t:"person", name:["Lei Qian, 27","Lei Qian，27 岁"], meta:["SHANGHAI · FASHION ENTHUSIAST · STYLE LEVEL: TRENDSETTER","上海 · 时尚爱好者 · 风格等级：潮流引领型"], x:["“I want to find the perfect look without the hassle of a physical fitting room, and share my curated outfits with friends.” Personality: tech-savvy, aesthetic-focused, visual thinker, experimental, social-sharing. Frustrations: sizing incalculability, uncertainty of look, difficult return processes, lack of social feedback. Behaviour: comparing styles, creating wishlists, sharing outfits, giving feedback, seeking personalised recommendations.","「我想不用进实体试衣间就能找到完美造型，还能把搭配分享给朋友。」性格：懂技术、重美感、视觉型思维、爱尝试、爱分享。痛点：尺码无法估算、上身效果不确定、退货流程麻烦、缺少社交反馈。行为：比款式、建心愿单、分享穿搭、给反馈、找个性化推荐。"] },
+        { t:"person", name:["Thomas Miller, 30","Thomas Miller，30 岁"], meta:["NEW YORK · MINIMALIST FASHION ADMIRER","纽约 · 极简时尚爱好者"], x:["“I need a virtual try-on that can show me how a garment really shapes and fits, to make smart and confident purchases.” Frustrations: incorrect sizing charts, uncertain material quality, time-consuming returns, limited sustainable options. Goals: reduce fit uncertainty, minimise returns, build a versatile wardrobe, save shopping time.","「我需要一种能真实呈现衣服版型与合身度的虚拟试衣，让我买得明白、买得有把握。」痛点：尺码表不准、材质品质不明、退货耗时、可持续选择太少。目标：降低合身不确定性、减少退货、构建百搭衣橱、节省购物时间。"] },
+        { t:"note", x:["The two profiles above are reproduced exactly as the project deck presents them — named interviewees with portraits. They are shown here as the deck's user profiles.","以上两位完全按项目方案的呈现方式复述——具名受访者附肖像。此处按方案中的用户画像呈现。"] },
       ],
       "ai-assistant": [
+        { t:"h", k:["FULL OUTPUT","完整产出"], x:["The solution, screen by screen","方案，逐屏呈现"] },
+        { t:"grid", cls:"r-wide", items:[
+          { src:"assets/case/ai-02-cover.webp", cap:["01 · Cover — The concept in one frame: sources first, fluency second.","01 · 封面——一帧讲清概念：来源在先，流畅在后。"] },
+          { src:"assets/case/ai-02-reading.webp", cap:["02 · Reading view with inline citations — Claims and sources side by side — every sentence traceable to its page.","02 · 带文内引用的阅读界面——论断与出处并列——每句话都能追溯到来源页。"] },
+          { src:"assets/case/ai-02-summary.webp", cap:["03 · AI summary panel with verifiable sources — A summary where each line carries its citation, and uncited lines are marked as inference.","03 · 带可验证来源的 AI 摘要面板——每行摘要都带引用，没有引用的行一律标为推断。"] },
+          { src:"assets/case/ai-02-workspace.webp", cap:["04 · Research workspace / library — The imported set as a working surface: papers, anchors, and extraction status in one view.","04 · 研究工作台 / 文献库——导入的文献集合作为工作台：论文、锚点与抽取状态尽在一屏。"] },
+          { src:"assets/case/ai-02-verification.webp", cap:["05 · Source-verification flow — One click from a claim back to its source page — verification as a single move, not a search.","05 · 来源核验流程——从一句论断一键回到来源页——核查是一个动作，而不是一次搜索。"] },
+          { src:"assets/case/ai-02-mobile.webp", cap:["06 · Mobile screens — The same traceability on a small screen: citation, source, and jump-back, without the desktop table.","06 · 移动端界面——同样的可溯源性，搬到小屏幕上：引用、来源与回跳，一个不少。"] },
+          { src:"assets/case/ai-02-design-system.webp", cap:["07 · Design-system sheet — The visual rules that keep fact and inference apart: type, colour, and citation marks.","07 · 设计规范页——让事实与推断在视觉上分开的规则：字体、颜色与引用标记。"] }
+        ] },
         { t:"h", k:["USER RESEARCH","用户调研"], x:["Trust dies at the verification step","信任死在核查这一步"] },
         { t:"h", k:["RESEARCH QUESTIONS","研究问题"], x:["Does traceability beat fluency?","溯源真的比流畅更重要吗？"] },
         { t:"list", items:[
@@ -1894,16 +2132,6 @@ virtwear: [
           ["04 Answer — Every generated sentence carries a citation, otherwise marked as inference.","04 回答——每句生成内容都带引用，否则明确标为推断。"],
           ["05 Draft — Export the draft; every paragraph jumps back to its source page.","05 成稿——导出草稿，每段都可跳回来源页。"]
         ] },
-        { t:"h", k:["FULL OUTPUT","完整产出"], x:["The solution, screen by screen","方案，逐屏呈现"] },
-        { t:"grid", cls:"r-wide", items:[
-          { src:"assets/case/ai-02-cover.webp", cap:["01 · Cover — The concept in one frame: sources first, fluency second.","01 · 封面——一帧讲清概念：来源在先，流畅在后。"] },
-          { src:"assets/case/ai-02-reading.webp", cap:["02 · Reading view with inline citations — Claims and sources side by side — every sentence traceable to its page.","02 · 带文内引用的阅读界面——论断与出处并列——每句话都能追溯到来源页。"] },
-          { src:"assets/case/ai-02-summary.webp", cap:["03 · AI summary panel with verifiable sources — A summary where each line carries its citation, and uncited lines are marked as inference.","03 · 带可验证来源的 AI 摘要面板——每行摘要都带引用，没有引用的行一律标为推断。"] },
-          { src:"assets/case/ai-02-workspace.webp", cap:["04 · Research workspace / library — The imported set as a working surface: papers, anchors, and extraction status in one view.","04 · 研究工作台 / 文献库——导入的文献集合作为工作台：论文、锚点与抽取状态尽在一屏。"] },
-          { src:"assets/case/ai-02-verification.webp", cap:["05 · Source-verification flow — One click from a claim back to its source page — verification as a single move, not a search.","05 · 来源核验流程——从一句论断一键回到来源页——核查是一个动作，而不是一次搜索。"] },
-          { src:"assets/case/ai-02-mobile.webp", cap:["06 · Mobile screens — The same traceability on a small screen: citation, source, and jump-back, without the desktop table.","06 · 移动端界面——同样的可溯源性，搬到小屏幕上：引用、来源与回跳，一个不少。"] },
-          { src:"assets/case/ai-02-design-system.webp", cap:["07 · Design-system sheet — The visual rules that keep fact and inference apart: type, colour, and citation marks.","07 · 设计规范页——让事实与推断在视觉上分开的规则：字体、颜色与引用标记。"] }
-        ] },
         { t:"h", k:["05 — AUTOMATION BOUNDARY","05 —— 自动化边界"], x:["Where automation must stop","自动化必须停下的地方"] },
         { t:"p", x:["Not every step should be automated. Extraction and alignment are high-confidence model tasks — they are what the model is good at, and where automation earns its keep. Explanation and judgement stay with the reader.","不是每一步都该自动化。抽取和对齐是模型拿手的高置信任务——这是模型擅长的事，也是自动化值得存在的地方。解释和判断留给读者。"] },
         { t:"p", x:["The interface says so plainly: inferred conclusions and extracted facts look separate. That separation is itself the design. A tool that mixes extraction and inference together is worse than no tool at all — the verification work quietly falls back on the user, and the fluency makes it harder to notice.","界面也把这点说清楚：推断的结论和抽取的事实，看起来就是分开的。分开这件事本身就是设计。把抽取和推断混在一起的工具，比没有工具更糟——验证的活儿又悄悄落回用户头上，而流畅让这件事更难被察觉。"] },
@@ -1912,6 +2140,71 @@ virtwear: [
         { t:"p", x:["Next steps: The research in this case is done — four interviews plus think-aloud, qualitative, used to define the problem and the workflow. What has not been done is a behavioural test: put the citation-first layout in front of readers doing a real literature review and watch whether they actually verify more, or just feel more rigorous. That is the next step, and the honest one to name: the layout changes behaviour, or it only looks like it does. No claim is made here either way.","下一步：这个案例里的调研已经完成——四场访谈加有声思维，定性研究，用于定义问题与工作流。还没做的是行为测试：把引用优先的版式交给正在做真实文献综述的读者，看他们是否真的核查得更多，还是只是感觉上更严谨了。这是下一步，也是应当坦白说出的一步：版式改变了阅读行为，还是只是看起来严谨。此处不做任何一方的断言。"] }
       ],
 pillow: [
+        { t:"h", k:["FULL OUTPUT","完整产出"], x:["One night, mapped","一整夜，被画成地图"] },
+        { t:"p", x:["“Modern urban life moves at a relentless pace, leaving city residents overwhelmed by constant work stress and plagued by persistent sleep troubles that take a toll on their well-being.” Poor sleep ruins skin: dull complexion, more fine lines, obvious dark circles, dry dehydrated skin, slower skin repair. “Crafted for urban women's sleep and skincare needs, this smart beauty pillow integrates sensors, nano-spray, massage and interactive tech for overnight skin rejuvenation.”","「现代都市生活节奏紧凑，都市人被持续的工作压力压得喘不过气，又被长期的睡眠问题困扰，损害身心健康。」睡不好会毁皮肤：肤色暗沉、细纹增多、黑眼圈明显、皮肤干燥缺水、修复变慢。「为都市女性的睡眠与护肤需求而造，这款智能美容枕集成传感器、纳米喷雾、按摩与交互技术，实现整夜皮肤焕新。」"] },
+        { t:"h", k:["USER JOURNEY — DECK P.2","用户旅程 —— 方案第 2 页"], x:["The night journey, 21:30 → 07:00+","夜间旅程，21:30 → 07:00+"] },
+        { t:"journey", items:[
+          [["21:30–22:00","21:30–22:00"],["Bedtime Preparation","睡前准备"],["Unwind body and mind.","放松身心。"]],
+          [["22:00–22:30","22:00–22:30"],["Sleep Onset Phase","入睡阶段"],["Fall asleep quickly.","快速入睡。"]],
+          [["22:30–23:00","22:30–23:00"],["Light Sleep Phase","浅睡阶段"],["Nano mist hydrates.","纳米喷雾补水。"]],
+          [["23:30–01:00","23:30–01:00"],["Early Deep Sleep","早期深睡"],["Boost collagen synthesis.","促进胶原合成。"]],
+          [["01:00–02:00","01:00–02:00"],["Steady Deep Sleep","稳定深睡"],["Deep sleep holds.","深睡持续。"]],
+          [["02:00–03:00","02:00–03:00"],["Deep Repair Phase","深度修复阶段"],["Overnight repair at work.","夜间修复进行中。"]],
+          [["03:00–04:00","03:00–04:00"],["Deep Sleep Peak","深睡峰值"],["The deepest point of the night.","整夜最深的点。"]],
+          [["04:00–05:00","04:00–05:00"],["Metabo-Detox Phase","代谢排毒阶段"],["Metabolism and detox.","代谢与排毒。"]],
+          [["05:00–06:00","05:00–06:00"],["Balance Regulation","平衡调节"],["The body rebalances toward morning.","身体向清晨重新平衡。"]],
+          [["06:30–07:00","06:30–07:00"],["Natural Wake-up","自然醒"],["Wake without an alarm's jolt.","没有闹钟惊吓的醒来。"]],
+          [["07:00+","07:00+"],["Rise & Shine","起床"],["The night closes; skin and sleep reports are waiting in the app.","一夜结束；皮肤与睡眠报告已在 APP 中等候。"]]
+        ] },
+        { t:"h", k:["EMOTION CURVE — DECK P.2","情绪曲线 —— 方案第 2 页"], x:["How the night feels","这一夜的感受"] },
+        { t:"curve", labels:[["Stressed and drained","疲惫紧绷"],["Gradually relax","逐渐放松"],["Deep sleep","深睡"],["Repair & Revitalize","修复焕活"],["Fresh and energized","清新有活力"],["Natural awakening","自然醒来"]] },
+        { t:"h", k:["DESIGN CONCEPT — DECK P.2","设计概念 —— 方案第 2 页"], x:["Situation → function → value → purpose","情境 → 功能 → 价值 → 目的"] },
+        { t:"steps", items:[
+          [["Situation","情境"],["Skin aging → fine lines / dull complexion.","皮肤老化 → 细纹 / 肤色暗沉。"]],
+          [["Function","功能"],["Copper Ion Infusion · Sleep Tracking · Microclimate Ctrl.","铜离子导入 · 睡眠监测 · 微气候控制。"]],
+          [["Value","价值"],["Collagen Boost.","促进胶原。"]],
+          [["Purpose — Empowerment","目的 —— 赋能"],["“Enable users to wake up to visible skin improvement and enhanced well-being.”","「让用户醒来时看到可见的皮肤改善与更好的状态。」"]]
+        ] },
+        { t:"h", k:["SERVICE BLUEPRINT — DECK P.4","服务蓝图 —— 方案第 4 页"], x:["Four stages of service","四个服务阶段"] },
+        { t:"steps", items:[
+          [["Before Pillow Use","使用前"],["Download APP, register, connect device, enter info & select mode. Business goal: complete device activation and first-time setup.","下载 APP、注册、连接设备、录入信息并选择模式。业务目标：完成设备激活与首次设置。"]],
+          [["During Pillow Use","使用中"],["Fall asleep, turn over, deep sleep, natural awakening — with smart adjustment, posture monitoring, sleep intervention & environment tuning. Business goal: provide a high-quality sleep and skin care experience.","入睡、翻身、深睡、自然醒——伴随智能调节、姿态监测、睡眠干预与环境调节。业务目标：提供高质量的睡眠与护肤体验。"]],
+          [["After Pillow Use","使用后"],["View sleep report, view skin report, adjust settings. Business goal: provide visual feedback and improvement suggestions.","查看睡眠报告、查看皮肤报告、调整设置。业务目标：提供可视化反馈与改善建议。"]],
+          [["Long-Term Service Circle","长期服务圈"],["Keep using, join community, buy accessories & renew membership; weekly/monthly reports, member benefits & health courses. Business goal: increase user retention and repurchase rate.","持续使用、加入社区、购买配件与续费会员；周/月报告、会员权益与健康课程。业务目标：提升用户留存与复购率。"]]
+        ] },
+        { t:"h", k:["STORYBOARD — DECK P.5","故事板 —— 方案第 5 页"], x:["From late-night burnout to tech-powered healing","从深夜 burnout 到科技疗愈"] },
+        { t:"q", x:["“From late-night burnout to tech-powered healing. The smart beauty pillow melts away your daily stress with nano-mist and soothing massage, revitalizing your sleep and skin overnight. Wake up refreshed, energized, and ready to embrace a better you.”","「从深夜的疲惫 burnout 到科技驱动的疗愈。智能美容枕用纳米喷雾与舒缓按摩融化你一天的压力，让睡眠与皮肤在一夜之间焕新。醒来时神清气爽、充满能量，迎接更好的自己。」"], by:["STORYBOARD CAPTION — PROJECT DECK, P.5","故事板文案 —— 项目方案第 5 页"] },
+        { t:"h", k:["DESIGN EVOLUTION — DECK P.5","设计演进 —— 方案第 5 页"], x:["Six steps from traditional pillow to final concept","从传统枕头到最终概念的六步"] },
+        { t:"steps", items:[
+          [["Traditional Pillow","传统枕头"],["The starting point.","起点。"]],
+          [["Neck Support Research","颈部支撑研究"],["Ergonomic cushions and the neck-support question.","人体工学坐垫与颈部支撑问题。"]],
+          [["Core Modular System","核心模块系统"],["Integrated design with neck support and smart modules.","集成颈部支撑与智能模块的一体化设计。"]],
+          [["Feature Integration","功能集成"],["Multi-posture adaptability; ideation across pressure points, compact misting nozzles, modular control dial and soft dimmable LED modules.","多睡姿适配；围绕压力点、小型雾化喷嘴、模块化控制旋钮与柔光 LED 模块的创意发散。"]],
+          [["Refined Form & Materiality","形态与材质 refinement"],["Soft-touch leather, side LED/control bar, high-elastic spandex air-layer knitted fabric.","柔触皮革、侧边 LED/控制条、高弹氨纶空气层针织面料。"]],
+          [["Final Concept Design","最终概念设计"],["Adaptive neck module and the interactive side interface. The exploded view labels 12 parts, from the Neck Curve Adaptive Module and Nano Mist Atomization Disc to the Lithium-ion Battery and Support Frame.","自适应颈部模块与交互式侧边界面。爆炸图标注 12 个部件，从颈椎曲线自适应模块、纳米雾化盘到锂电池与支撑框架。"]]
+        ] },
+        { t:"p", x:["Physical display: “The prototype features an ergonomic curved structure with a minimalist cream-colored design, integrating smart modules for massage, nano mist hydration, and personalized sleep adjustment. It combines technology, aesthetics, and wellness to create an intelligent sleep experience.”","实物展示：「原型采用人体工学曲面结构与极简奶油色设计，集成按摩、纳米喷雾补水与个性化睡眠调节智能模块。它把科技、美学与健康结合，创造智能睡眠体验。」"] },
+        { t:"h", k:["LOGO & COLOUR — DECK P.6","Logo 与配色 —— 方案第 6 页"], x:["Nordic minimalism, lavender and starry night","北欧极简，薰衣草紫与星夜蓝"] },
+        { t:"p", x:["Logo: “This Nordic minimalist flat icon combines abstract pillow, moon and water drop lines. Soft purple-blue tones fit the sleep-beauty positioning, simply conveying sleep monitoring and nano mist skincare functions for the smart pillow APP.”","Logo：「这个北欧极简扁平图标结合了抽象的枕头、月亮与水滴线条。柔和的紫蓝色调契合睡眠美容定位，简洁传达智能枕 APP 的睡眠监测与纳米喷雾护肤功能。」"] },
+        { t:"swatches", items:[
+          ["#6946C8",["Lavender purple — main tone","薰衣草紫——主色调"]],
+          ["#534273",["Deep purple","深紫"]],
+          ["#F1A1A1",["Soft pink","柔粉"]],
+          ["#282B51",["Deep starry night blue","深邃星夜蓝"]],
+          ["#D1ADFD",["Light lavender","浅薰衣草"]]
+        ] },
+        { t:"p", x:["“The interface adopts lavender-purple as the main tone, matched with deep starry night blue. Soft gradient collocation creates a quiet, relaxing atmosphere, fitting the sleep and skincare positioning of the smart pillow.”","「界面以薰衣草紫为主色调，搭配深邃星夜蓝。柔和的渐变搭配营造安静、放松的氛围，契合智能枕的睡眠与护肤定位。」"] },
+        { t:"h", k:["THE APP","配套 APP"], x:["Four screens, two themes — one view","四个界面，两种主题——一屏看清"] },
+        { t:"p", x:["“This smart beauty pillow pairs with an app with dark night & light day themes. Night mode controls its heating, massage and lavender mist to ease morning puffiness while tracking sleep for skin repair. Day mode shows sleep data, skin recovery scores and hydration advice for full sleep skincare management.” The three main screens each exist in both themes — the toggle below switches all four screens at once; tap any screen to enlarge it.","「这款智能美容枕的配套 APP 有暗夜与亮日两种主题。夜间模式控制加热、按摩与薰衣草喷雾，缓解晨起浮肿，同时记录睡眠以修复皮肤。日间模式显示睡眠数据、皮肤恢复分数与补水建议，实现完整的睡眠护肤管理。」三个主界面都有双主题版本——下方开关一次切换全部四个界面；点击任意界面可放大。"] },
+        { t:"themephones", dl:["DARK THEME","深色主题"], ll:["LIGHT THEME","浅色主题"], items:[
+          { dark:"assets/case/pw-app1.jpg", cap:["Good Night lock screen — “Your Journey to Renewal Begins. Slide to unlock.”","Good Night 锁屏——「Your Journey to Renewal Begins. Slide to unlock.」"] },
+          { dark:"assets/case/pw-app2.jpg", light:"assets/case/pw-app5.jpg", cap:["Skin Recovery 92% — Excellent, with skin indicators and personalised advice.","皮肤恢复 92%——Excellent，含皮肤指标与个性化建议。"] },
+          { dark:"assets/case/pw-app3.jpg", light:"assets/case/pw-app6.jpg", cap:["Sleep Analytics — 7h 40m total, deep sleep 2h 35m (32%), REM 1h 45m (22%), efficiency 92%.","睡眠分析——总时长 7h 40m，深睡 2h 35m（32%），REM 1h 45m（22%），效率 92%。"] },
+          { dark:"assets/case/pw-app4.jpg", light:"assets/case/pw-app7.jpg", cap:["Smart Pillow control — connected, battery 82%, massage medium, mist on, aroma lavender, heating 32°C.","智能枕控制——已连接，电量 82%，按摩中档，喷雾开，薰衣草香氛，加热 32°C。"] }
+        ] },
+        { t:"h", k:["RESEARCH APPENDIX","研究附录"], x:["The EI paper — abstract","EI 论文 —— 摘要"] },
+        { t:"p", x:["“Addressing issues such as functional separation between facial wrinkle resistance and cervical spine health support, poor ergonomic adaptability, and insufficient intelligent adjustment capabilities in existing beauty pillows, this research develops a multi-functional beauty pillow based on ergonomic principles; it integrates multidisciplinary technologies such as materials science, intelligent sensing, and skin pharmacology. The pillow features dynamic U-shaped adjustment, intelligent spray skincare, and adaptive cervical spine support.” Keywords: Beauty Pillow, Anti-Wrinkle, Cervical Support, Dynamic Adjustment, Sleep Health.","「针对现有美容枕面部抗皱与颈椎健康支撑功能分离、人体工学适配性差、智能调节能力不足等问题，本研究开发了一款基于人体工学原理的多功能美容枕，融合材料科学、智能传感与皮肤药理学等多学科技术。产品具备动态 U 型调节、智能喷雾护肤与自适应颈椎支撑。」关键词：美容枕、抗皱、颈椎支撑、动态调节、睡眠健康。"] },
+        { t:"p", x:["“I collaborated with my supervisor on the paper 'Research and Product Development of a Multi-Functional Ergonomic Beauty Pillow', exploring the integration of ergonomics, beauty care, and sleep experience. Building upon this research, this project further investigates intelligent interaction in sleep scenarios.”","「我与导师合作发表了论文《Research and Product Development of a Multi-Functional Ergonomic Beauty Pillow》，探讨人体工学、美容护理与睡眠体验的整合。在此研究基础上，本项目进一步探索睡眠场景中的智能交互。」"] },
         { t:"h", k:["USER RESEARCH","用户调研"], x:["Sleep, skin, and the pillow in between","睡眠、皮肤，与中间的那只枕头"] },
         { t:"p", x:["I have long observed my mother's distress: chronic insomnia causes restless sleep, and side sleeping brings worsening facial compression wrinkles. Since no product can balance sleep support and overnight skincare, I created this project.","我长期观察到母亲的困扰：慢性失眠让她睡不安稳，侧睡又带来越来越重的面部压迫皱纹。市面上没有产品能兼顾睡眠支撑与夜间护肤，于是有了这个项目。"] },
         { t:"p", x:["Drawing on the link between sleep and skin aging, this pillow adopts thermosensitive composite materials, PE tubes and nano mist for warm anti-wrinkle care. Users can adjust settings and check sleep data via the supporting APP, combining ergonomic sleep aid and facial beauty care in one device.","基于睡眠与皮肤老化的关联，这款枕头采用温敏复合材料、PE 管与纳米喷雾做温热抗皱护理。用户可通过配套 APP 调节设置、查看睡眠数据，把人体工学助眠与面部美容护理合为一体。"] },
@@ -2017,73 +2310,35 @@ pillow: [
         ] },
         { t:"note", x:["Positioning schematic after the deck's p.4 map (smart tech capabilities × skincare benefits); placement is qualitative, as drawn in the deck.","定位示意按方案第 4 页地图（智能科技能力 × 护肤收益）绘制；位置为定性呈现，与方案图一致。"] },
         { t:"p", x:["“Current pillows feature sleep tracking or temperature control without overnight beauty care. Urban women demand sleep beauty, pursuing efficient, convenient and effortless beauty solutions. Integrate beauty care into sleep scenarios to build a smart closed-loop ecosystem of sleep and skincare.”","「现有枕头有睡眠监测或温控，却没有夜间美容护理。都市女性需要睡眠美容，追求高效、便捷、不费力的变美方式。把美容护理融入睡眠场景，构建睡眠与护肤的智能闭环生态。」"] },
-        { t:"h", k:["FULL OUTPUT","完整产出"], x:["One night, mapped","一整夜，被画成地图"] },
-        { t:"p", x:["“Modern urban life moves at a relentless pace, leaving city residents overwhelmed by constant work stress and plagued by persistent sleep troubles that take a toll on their well-being.” Poor sleep ruins skin: dull complexion, more fine lines, obvious dark circles, dry dehydrated skin, slower skin repair. “Crafted for urban women's sleep and skincare needs, this smart beauty pillow integrates sensors, nano-spray, massage and interactive tech for overnight skin rejuvenation.”","「现代都市生活节奏紧凑，都市人被持续的工作压力压得喘不过气，又被长期的睡眠问题困扰，损害身心健康。」睡不好会毁皮肤：肤色暗沉、细纹增多、黑眼圈明显、皮肤干燥缺水、修复变慢。「为都市女性的睡眠与护肤需求而造，这款智能美容枕集成传感器、纳米喷雾、按摩与交互技术，实现整夜皮肤焕新。」"] },
-        { t:"h", k:["USER JOURNEY — DECK P.2","用户旅程 —— 方案第 2 页"], x:["The night journey, 21:30 → 07:00+","夜间旅程，21:30 → 07:00+"] },
-        { t:"timeline", items:[
-          [["21:30–22:00","21:30–22:00"],["Bedtime Preparation","睡前准备"],["Unwind body and mind.","放松身心。"]],
-          [["22:00–22:30","22:00–22:30"],["Sleep Onset Phase","入睡阶段"],["Fall asleep quickly.","快速入睡。"]],
-          [["22:30–23:00","22:30–23:00"],["Light Sleep Phase","浅睡阶段"],["Nano mist hydrates.","纳米喷雾补水。"]],
-          [["23:30–01:00","23:30–01:00"],["Early Deep Sleep","早期深睡"],["Boost collagen synthesis.","促进胶原合成。"]],
-          [["01:00–02:00","01:00–02:00"],["Steady Deep Sleep","稳定深睡"],["Deep sleep holds.","深睡持续。"]],
-          [["02:00–03:00","02:00–03:00"],["Deep Repair Phase","深度修复阶段"],["Overnight repair at work.","夜间修复进行中。"]],
-          [["03:00–04:00","03:00–04:00"],["Deep Sleep Peak","深睡峰值"],["The deepest point of the night.","整夜最深的点。"]],
-          [["04:00–05:00","04:00–05:00"],["Metabo-Detox Phase","代谢排毒阶段"],["Metabolism and detox.","代谢与排毒。"]],
-          [["05:00–06:00","05:00–06:00"],["Balance Regulation","平衡调节"],["The body rebalances toward morning.","身体向清晨重新平衡。"]],
-          [["06:30–07:00","06:30–07:00"],["Natural Wake-up","自然醒"],["Wake without an alarm's jolt.","没有闹钟惊吓的醒来。"]],
-          [["07:00+","07:00+"],["Rise & Shine","起床"],["The night closes; skin and sleep reports are waiting in the app.","一夜结束；皮肤与睡眠报告已在 APP 中等候。"]]
-        ] },
-        { t:"h", k:["EMOTION CURVE — DECK P.2","情绪曲线 —— 方案第 2 页"], x:["How the night feels","这一夜的感受"] },
-        { t:"curve", labels:[["Stressed and drained","疲惫紧绷"],["Gradually relax","逐渐放松"],["Deep sleep","深睡"],["Repair & Revitalize","修复焕活"],["Fresh and energized","清新有活力"],["Natural awakening","自然醒来"]] },
-        { t:"h", k:["DESIGN CONCEPT — DECK P.2","设计概念 —— 方案第 2 页"], x:["Situation → function → value → purpose","情境 → 功能 → 价值 → 目的"] },
-        { t:"steps", items:[
-          [["Situation","情境"],["Skin aging → fine lines / dull complexion.","皮肤老化 → 细纹 / 肤色暗沉。"]],
-          [["Function","功能"],["Copper Ion Infusion · Sleep Tracking · Microclimate Ctrl.","铜离子导入 · 睡眠监测 · 微气候控制。"]],
-          [["Value","价值"],["Collagen Boost.","促进胶原。"]],
-          [["Purpose — Empowerment","目的 —— 赋能"],["“Enable users to wake up to visible skin improvement and enhanced well-being.”","「让用户醒来时看到可见的皮肤改善与更好的状态。」"]]
-        ] },
-        { t:"h", k:["SERVICE BLUEPRINT — DECK P.4","服务蓝图 —— 方案第 4 页"], x:["Four stages of service","四个服务阶段"] },
-        { t:"steps", items:[
-          [["Before Pillow Use","使用前"],["Download APP, register, connect device, enter info & select mode. Business goal: complete device activation and first-time setup.","下载 APP、注册、连接设备、录入信息并选择模式。业务目标：完成设备激活与首次设置。"]],
-          [["During Pillow Use","使用中"],["Fall asleep, turn over, deep sleep, natural awakening — with smart adjustment, posture monitoring, sleep intervention & environment tuning. Business goal: provide a high-quality sleep and skin care experience.","入睡、翻身、深睡、自然醒——伴随智能调节、姿态监测、睡眠干预与环境调节。业务目标：提供高质量的睡眠与护肤体验。"]],
-          [["After Pillow Use","使用后"],["View sleep report, view skin report, adjust settings. Business goal: provide visual feedback and improvement suggestions.","查看睡眠报告、查看皮肤报告、调整设置。业务目标：提供可视化反馈与改善建议。"]],
-          [["Long-Term Service Circle","长期服务圈"],["Keep using, join community, buy accessories & renew membership; weekly/monthly reports, member benefits & health courses. Business goal: increase user retention and repurchase rate.","持续使用、加入社区、购买配件与续费会员；周/月报告、会员权益与健康课程。业务目标：提升用户留存与复购率。"]]
-        ] },
-        { t:"h", k:["STORYBOARD — DECK P.5","故事板 —— 方案第 5 页"], x:["From late-night burnout to tech-powered healing","从深夜 burnout 到科技疗愈"] },
-        { t:"q", x:["“From late-night burnout to tech-powered healing. The smart beauty pillow melts away your daily stress with nano-mist and soothing massage, revitalizing your sleep and skin overnight. Wake up refreshed, energized, and ready to embrace a better you.”","「从深夜的疲惫 burnout 到科技驱动的疗愈。智能美容枕用纳米喷雾与舒缓按摩融化你一天的压力，让睡眠与皮肤在一夜之间焕新。醒来时神清气爽、充满能量，迎接更好的自己。」"], by:["STORYBOARD CAPTION — PROJECT DECK, P.5","故事板文案 —— 项目方案第 5 页"] },
-        { t:"h", k:["DESIGN EVOLUTION — DECK P.5","设计演进 —— 方案第 5 页"], x:["Six steps from traditional pillow to final concept","从传统枕头到最终概念的六步"] },
-        { t:"steps", items:[
-          [["Traditional Pillow","传统枕头"],["The starting point.","起点。"]],
-          [["Neck Support Research","颈部支撑研究"],["Ergonomic cushions and the neck-support question.","人体工学坐垫与颈部支撑问题。"]],
-          [["Core Modular System","核心模块系统"],["Integrated design with neck support and smart modules.","集成颈部支撑与智能模块的一体化设计。"]],
-          [["Feature Integration","功能集成"],["Multi-posture adaptability; ideation across pressure points, compact misting nozzles, modular control dial and soft dimmable LED modules.","多睡姿适配；围绕压力点、小型雾化喷嘴、模块化控制旋钮与柔光 LED 模块的创意发散。"]],
-          [["Refined Form & Materiality","形态与材质 refinement"],["Soft-touch leather, side LED/control bar, high-elastic spandex air-layer knitted fabric.","柔触皮革、侧边 LED/控制条、高弹氨纶空气层针织面料。"]],
-          [["Final Concept Design","最终概念设计"],["Adaptive neck module and the interactive side interface. The exploded view labels 12 parts, from the Neck Curve Adaptive Module and Nano Mist Atomization Disc to the Lithium-ion Battery and Support Frame.","自适应颈部模块与交互式侧边界面。爆炸图标注 12 个部件，从颈椎曲线自适应模块、纳米雾化盘到锂电池与支撑框架。"]]
-        ] },
-        { t:"p", x:["Physical display: “The prototype features an ergonomic curved structure with a minimalist cream-colored design, integrating smart modules for massage, nano mist hydration, and personalized sleep adjustment. It combines technology, aesthetics, and wellness to create an intelligent sleep experience.”","实物展示：「原型采用人体工学曲面结构与极简奶油色设计，集成按摩、纳米喷雾补水与个性化睡眠调节智能模块。它把科技、美学与健康结合，创造智能睡眠体验。」"] },
-        { t:"h", k:["LOGO & COLOUR — DECK P.6","Logo 与配色 —— 方案第 6 页"], x:["Nordic minimalism, lavender and starry night","北欧极简，薰衣草紫与星夜蓝"] },
-        { t:"p", x:["Logo: “This Nordic minimalist flat icon combines abstract pillow, moon and water drop lines. Soft purple-blue tones fit the sleep-beauty positioning, simply conveying sleep monitoring and nano mist skincare functions for the smart pillow APP.”","Logo：「这个北欧极简扁平图标结合了抽象的枕头、月亮与水滴线条。柔和的紫蓝色调契合睡眠美容定位，简洁传达智能枕 APP 的睡眠监测与纳米喷雾护肤功能。」"] },
-        { t:"swatches", items:[
-          ["#6946C8",["Lavender purple — main tone","薰衣草紫——主色调"]],
-          ["#534273",["Deep purple","深紫"]],
-          ["#F1A1A1",["Soft pink","柔粉"]],
-          ["#282B51",["Deep starry night blue","深邃星夜蓝"]],
-          ["#D1ADFD",["Light lavender","浅薰衣草"]]
-        ] },
-        { t:"p", x:["“The interface adopts lavender-purple as the main tone, matched with deep starry night blue. Soft gradient collocation creates a quiet, relaxing atmosphere, fitting the sleep and skincare positioning of the smart pillow.”","「界面以薰衣草紫为主色调，搭配深邃星夜蓝。柔和的渐变搭配营造安静、放松的氛围，契合智能枕的睡眠与护肤定位。」"] },
-        { t:"h", k:["THE APP","配套 APP"], x:["Four screens, two themes — one view","四个界面，两种主题——一屏看清"] },
-        { t:"p", x:["“This smart beauty pillow pairs with an app with dark night & light day themes. Night mode controls its heating, massage and lavender mist to ease morning puffiness while tracking sleep for skin repair. Day mode shows sleep data, skin recovery scores and hydration advice for full sleep skincare management.” The three main screens each exist in both themes — the toggle below switches all four screens at once; tap any screen to enlarge it.","「这款智能美容枕的配套 APP 有暗夜与亮日两种主题。夜间模式控制加热、按摩与薰衣草喷雾，缓解晨起浮肿，同时记录睡眠以修复皮肤。日间模式显示睡眠数据、皮肤恢复分数与补水建议，实现完整的睡眠护肤管理。」三个主界面都有双主题版本——下方开关一次切换全部四个界面；点击任意界面可放大。"] },
-        { t:"themephones", dl:["DARK THEME","深色主题"], ll:["LIGHT THEME","浅色主题"], items:[
-          { dark:"assets/case/pw-app1.jpg", cap:["Good Night lock screen — “Your Journey to Renewal Begins. Slide to unlock.”","Good Night 锁屏——「Your Journey to Renewal Begins. Slide to unlock.」"] },
-          { dark:"assets/case/pw-app2.jpg", light:"assets/case/pw-app5.jpg", cap:["Skin Recovery 92% — Excellent, with skin indicators and personalised advice.","皮肤恢复 92%——Excellent，含皮肤指标与个性化建议。"] },
-          { dark:"assets/case/pw-app3.jpg", light:"assets/case/pw-app6.jpg", cap:["Sleep Analytics — 7h 40m total, deep sleep 2h 35m (32%), REM 1h 45m (22%), efficiency 92%.","睡眠分析——总时长 7h 40m，深睡 2h 35m（32%），REM 1h 45m（22%），效率 92%。"] },
-          { dark:"assets/case/pw-app4.jpg", light:"assets/case/pw-app7.jpg", cap:["Smart Pillow control — connected, battery 82%, massage medium, mist on, aroma lavender, heating 32°C.","智能枕控制——已连接，电量 82%，按摩中档，喷雾开，薰衣草香氛，加热 32°C。"] }
-        ] },
-        { t:"h", k:["RESEARCH APPENDIX","研究附录"], x:["The EI paper — abstract","EI 论文 —— 摘要"] },
-        { t:"p", x:["“Addressing issues such as functional separation between facial wrinkle resistance and cervical spine health support, poor ergonomic adaptability, and insufficient intelligent adjustment capabilities in existing beauty pillows, this research develops a multi-functional beauty pillow based on ergonomic principles; it integrates multidisciplinary technologies such as materials science, intelligent sensing, and skin pharmacology. The pillow features dynamic U-shaped adjustment, intelligent spray skincare, and adaptive cervical spine support.” Keywords: Beauty Pillow, Anti-Wrinkle, Cervical Support, Dynamic Adjustment, Sleep Health.","「针对现有美容枕面部抗皱与颈椎健康支撑功能分离、人体工学适配性差、智能调节能力不足等问题，本研究开发了一款基于人体工学原理的多功能美容枕，融合材料科学、智能传感与皮肤药理学等多学科技术。产品具备动态 U 型调节、智能喷雾护肤与自适应颈椎支撑。」关键词：美容枕、抗皱、颈椎支撑、动态调节、睡眠健康。"] },
-        { t:"p", x:["“I collaborated with my supervisor on the paper 'Research and Product Development of a Multi-Functional Ergonomic Beauty Pillow', exploring the integration of ergonomics, beauty care, and sleep experience. Building upon this research, this project further investigates intelligent interaction in sleep scenarios.”","「我与导师合作发表了论文《Research and Product Development of a Multi-Functional Ergonomic Beauty Pillow》，探讨人体工学、美容护理与睡眠体验的整合。在此研究基础上，本项目进一步探索睡眠场景中的智能交互。」"] }
       ],
 ecorea: [
+        { t:"h", k:["FULL OUTPUT","完整产出"], x:["Menus and HUD — hi-fi renders","菜单与 HUD——高保真渲染"] },
+        { t:"grid", cls:"r-wide c2", items:[
+          { src:"assets/case/eco-menu.jpg", cap:["Main menu — hi-fi render: ECOREA, New Game / Load Game / Options, the leaf-tailed fox under the waterfall ruins.","主菜单——高保真渲染：ECOREA，New Game / Load Game / Options，瀑布遗迹下的叶尾狐。"] },
+          { src:"assets/case/eco-hud-v2.jpg", cap:["Third-person exploration HUD — hi-fi render: village, river and the giant tree; main quest “Clean the River — go to the pollution source”, minimap and eco-health bar.","第三人称探索 HUD——高保真渲染：村庄、河流与巨树；主线任务「清理河流——前往污染源」、小地图与生态健康条。"] }
+        ] },
+        { t:"h", k:["LO-FI SKETCHES — IN GAME-FLOW ORDER","低保真草图 —— 按游戏流程顺序"], x:["Thirteen wireframe screens, one view","十三张线框界面，一屏看清"] },
+        { t:"grid", cls:"r-wide", items:[
+          { src:"assets/case/eco-sk01.jpg", cap:["01 · Forest region entry — FOREST / ECOSYSTEM / PROGRESS 32%, ENTER / BACK.","01 · 森林区域入口——FOREST / ECOSYSTEM / PROGRESS 32%，ENTER / BACK。"] },
+          { src:"assets/case/eco-sk02.jpg", cap:["02 · World Map — Forest, river, City, Sea, Desert.","02 · 世界地图——森林、河流、城市、海洋、沙漠。"] },
+          { src:"assets/case/eco-sk03.jpg", cap:["03 · Eco-Web wheel map, DAY 16 — FOREST / OCEAN / DESERT / CITY, CODEX, QUEST LOG.","03 · Eco-Web 轮盘地图，DAY 16——FOREST / OCEAN / DESERT / CITY、CODEX、QUEST LOG。"] },
+          { src:"assets/case/eco-sk04.jpg", cap:["04 · Third-person village exploration, DAY 1 — 08:26 — HEALTH / MANA / HUNGER, ECOSYSTEM HEALTH.","04 · 第三人称村庄探索，DAY 1 — 08:26——HEALTH / MANA / HUNGER、ECOSYSTEM HEALTH。"] },
+          { src:"assets/case/eco-sk05.jpg", cap:["05 · First-person scanning — hand-held scanner, target reticle over the terrain.","05 · 第一人称扫描——手持扫描仪，地形上的目标准星。"] },
+          { src:"assets/case/eco-sk06.jpg", cap:["06 · Inventory — Items / Materials / Codex, Healing Leaf, Use.","06 · 背包——Items / Materials / Codex，治疗叶，Use。"] },
+          { src:"assets/case/eco-sk07.jpg", cap:["07 · Crafting table — Water Purifier; Tools / Foods / Medicine / Others, CRAFT.","07 · 合成台——净水器；Tools / Foods / Medicine / Others，CRAFT。"] },
+          { src:"assets/case/eco-sk08.jpg", cap:["08 · Ecology Codex — STAGES, leaf / fish / insect entries.","08 · 生态图鉴——STAGES，叶 / 鱼 / 昆虫条目。"] },
+          { src:"assets/case/eco-sk09.jpg", cap:["09 · Eco Journal — Plants / Animal / Disaster / Knowledge, the River Otter entry.","09 · 生态日志——Plants / Animal / Disaster / Knowledge，水獭条目。"] },
+          { src:"assets/case/eco-sk10.jpg", cap:["10 · Eco-Decision — three cards: QUICK / BALANCED / LONG-TERM, each with its CONSEQUENCE.","10 · 生态决策——三张卡：QUICK / BALANCED / LONG-TERM，各自标注后果。"] },
+          { src:"assets/case/eco-sk11.jpg", cap:["11 · Mission Complete — “The river is back to life!”, rewards, CONTINUE.","11 · 任务完成——「The river is back to life!」，奖励，CONTINUE。"] },
+          { src:"assets/case/eco-sk12.jpg", cap:["12 · NPC dialogue / shop — the ranger at the counter.","12 · NPC 对话 / 商店——柜台后的护林员。"] },
+          { src:"assets/case/eco-sk13.jpg", cap:["13 · First-person travel — hands holding the map, “[TRAVEL TO OAKENHURST]”, CLOSE.","13 · 第一人称旅行——双手展开地图，「[TRAVEL TO OAKENHURST]」，CLOSE。"] }
+        ] },
+        { t:"h", k:["ICON SYSTEMS","图标系统"], x:["Brass, badges and the three eco-states","黄铜、徽章与生态三态"] },
+        { t:"grid", cls:"r-sheet c3", items:[
+          { src:"assets/case/eco-icons.jpg", cap:["Main 12-icon sheet — circular aged-brass: Eco-Web world map, Task Log, Scan, Collect & Analyze, Restore, Eco-Decision, Codex, Backpack/Tools, Move Pad, Eco-Health, Water Monitoring, Forest Survey.","主图标表 12 枚——圆形仿古黄铜：Eco-Web 世界地图、任务日志、扫描、采集与分析、生态修复、生态决策、图鉴、背包/工具、移动导航、生态健康、水文监测、森林考察。"] },
+          { src:"assets/case/eco-badge.jpg", cap:["Eco-Badge System — Environmental Exploration Control Guide: walk, jump, interact, movement and compass controls. “All controls clickable · Sustain the environment · Eco-Badge v1.2.”","Eco-Badge 系统——环境探索控制指南：行走、跳跃、互动、移动与罗盘控制。「All controls clickable · Sustain the environment · Eco-Badge v1.2.」"] },
+          { src:"assets/case/eco-states.jpg", cap:["Eco-States — the origami otter badge in three states: Healthy (green, no cracks), Warning (amber, slight cracks), Disaster (rust red).","生态三态——折纸水獭徽章的三种状态：健康（绿色，无裂纹）、警告（琥珀色，轻微裂纹）、灾害（锈红色）。"] }
+        ] },
         { t:"h", k:["USER RESEARCH","用户调研"], x:["Knowing is not experiencing","知道，不等于经历过"] },
         { t:"q", x:["“Environmental issues are becoming increasingly important, yet children often learn about them only through textbooks and online information. They know about environmental problems, but rarely experience their real-world consequences.”","「环境问题越来越重要，但孩子们往往只通过课本和网络信息了解它们。他们知道环境问题，却很少经历其真实后果。」"], by:["BACKGROUND — RESEARCH BOARD (FRAME 54)","背景 —— 调研板（Frame 54）"] },
         { t:"h", k:["UNESCO GLOBAL SURVEY — RESEARCH BOARD","UNESCO 全球调查 —— 调研板"], x:["Can young people explain climate change?","青少年能讲清气候变化吗？"] },
@@ -2153,35 +2408,61 @@ ecorea: [
           ["67%","River Otter scan progress in the scanning flow","扫描流程中水獭的扫描进度"],
           ["32% → 78%","restoration result on the mission-complete screen","任务完成界面的修复结果"]
         ] },
-        { t:"h", k:["FULL OUTPUT","完整产出"], x:["Menus and HUD — hi-fi renders","菜单与 HUD——高保真渲染"] },
-        { t:"grid", cls:"r-wide c2", items:[
-          { src:"assets/case/eco-menu.jpg", cap:["Main menu — hi-fi render: ECOREA, New Game / Load Game / Options, the leaf-tailed fox under the waterfall ruins.","主菜单——高保真渲染：ECOREA，New Game / Load Game / Options，瀑布遗迹下的叶尾狐。"] },
-          { src:"assets/case/eco-hud.jpg", cap:["Third-person exploration HUD — hi-fi render: village, river and the giant tree; main quest “Clean the River — go to the pollution source”, minimap and eco-health bar.","第三人称探索 HUD——高保真渲染：村庄、河流与巨树；主线任务「清理河流——前往污染源」、小地图与生态健康条。"] }
-        ] },
-        { t:"h", k:["LO-FI SKETCHES — IN GAME-FLOW ORDER","低保真草图 —— 按游戏流程顺序"], x:["Thirteen wireframe screens, one view","十三张线框界面，一屏看清"] },
-        { t:"grid", cls:"r-wide", items:[
-          { src:"assets/case/eco-sk01.jpg", cap:["01 · Forest region entry — FOREST / ECOSYSTEM / PROGRESS 32%, ENTER / BACK.","01 · 森林区域入口——FOREST / ECOSYSTEM / PROGRESS 32%，ENTER / BACK。"] },
-          { src:"assets/case/eco-sk02.jpg", cap:["02 · World Map — Forest, river, City, Sea, Desert.","02 · 世界地图——森林、河流、城市、海洋、沙漠。"] },
-          { src:"assets/case/eco-sk03.jpg", cap:["03 · Eco-Web wheel map, DAY 16 — FOREST / OCEAN / DESERT / CITY, CODEX, QUEST LOG.","03 · Eco-Web 轮盘地图，DAY 16——FOREST / OCEAN / DESERT / CITY、CODEX、QUEST LOG。"] },
-          { src:"assets/case/eco-sk04.jpg", cap:["04 · Third-person village exploration, DAY 1 — 08:26 — HEALTH / MANA / HUNGER, ECOSYSTEM HEALTH.","04 · 第三人称村庄探索，DAY 1 — 08:26——HEALTH / MANA / HUNGER、ECOSYSTEM HEALTH。"] },
-          { src:"assets/case/eco-sk05.jpg", cap:["05 · First-person scanning — hand-held scanner, target reticle over the terrain.","05 · 第一人称扫描——手持扫描仪，地形上的目标准星。"] },
-          { src:"assets/case/eco-sk06.jpg", cap:["06 · Inventory — Items / Materials / Codex, Healing Leaf, Use.","06 · 背包——Items / Materials / Codex，治疗叶，Use。"] },
-          { src:"assets/case/eco-sk07.jpg", cap:["07 · Crafting table — Water Purifier; Tools / Foods / Medicine / Others, CRAFT.","07 · 合成台——净水器；Tools / Foods / Medicine / Others，CRAFT。"] },
-          { src:"assets/case/eco-sk08.jpg", cap:["08 · Ecology Codex — STAGES, leaf / fish / insect entries.","08 · 生态图鉴——STAGES，叶 / 鱼 / 昆虫条目。"] },
-          { src:"assets/case/eco-sk09.jpg", cap:["09 · Eco Journal — Plants / Animal / Disaster / Knowledge, the River Otter entry.","09 · 生态日志——Plants / Animal / Disaster / Knowledge，水獭条目。"] },
-          { src:"assets/case/eco-sk10.jpg", cap:["10 · Eco-Decision — three cards: QUICK / BALANCED / LONG-TERM, each with its CONSEQUENCE.","10 · 生态决策——三张卡：QUICK / BALANCED / LONG-TERM，各自标注后果。"] },
-          { src:"assets/case/eco-sk11.jpg", cap:["11 · Mission Complete — “The river is back to life!”, rewards, CONTINUE.","11 · 任务完成——「The river is back to life!」，奖励，CONTINUE。"] },
-          { src:"assets/case/eco-sk12.jpg", cap:["12 · NPC dialogue / shop — the ranger at the counter.","12 · NPC 对话 / 商店——柜台后的护林员。"] },
-          { src:"assets/case/eco-sk13.jpg", cap:["13 · First-person travel — hands holding the map, “[TRAVEL TO OAKENHURST]”, CLOSE.","13 · 第一人称旅行——双手展开地图，「[TRAVEL TO OAKENHURST]」，CLOSE。"] }
-        ] },
-        { t:"h", k:["ICON SYSTEMS","图标系统"], x:["Brass, badges and the three eco-states","黄铜、徽章与生态三态"] },
-        { t:"grid", cls:"r-sheet c3", items:[
-          { src:"assets/case/eco-icons.jpg", cap:["Main 12-icon sheet — circular aged-brass: Eco-Web world map, Task Log, Scan, Collect & Analyze, Restore, Eco-Decision, Codex, Backpack/Tools, Move Pad, Eco-Health, Water Monitoring, Forest Survey.","主图标表 12 枚——圆形仿古黄铜：Eco-Web 世界地图、任务日志、扫描、采集与分析、生态修复、生态决策、图鉴、背包/工具、移动导航、生态健康、水文监测、森林考察。"] },
-          { src:"assets/case/eco-badge.jpg", cap:["Eco-Badge System — Environmental Exploration Control Guide: walk, jump, interact, movement and compass controls. “All controls clickable · Sustain the environment · Eco-Badge v1.2.”","Eco-Badge 系统——环境探索控制指南：行走、跳跃、互动、移动与罗盘控制。「All controls clickable · Sustain the environment · Eco-Badge v1.2.」"] },
-          { src:"assets/case/eco-states.jpg", cap:["Eco-States — the origami otter badge in three states: Healthy (green, no cracks), Warning (amber, slight cracks), Disaster (rust red).","生态三态——折纸水獭徽章的三种状态：健康（绿色，无裂纹）、警告（琥珀色，轻微裂纹）、灾害（锈红色）。"] }
-        ] }
       ],
 "cha-chaan-teng": [
+        { t:"h", k:["FULL OUTPUT","完整产出"], x:["The service, end to end","这项服务，从头到尾"] },
+        { t:"p", x:["“This UX design project centers on Hong Kong cha chaan tengs, aiming to solve tourists' language communication barriers and poor dining experience. It develops a digital service app with multilingual translation, slang interpretation, ordering guidance and navigation functions. Through systematic user research, it optimizes the whole dining process, bridges cross-cultural gaps, and integrates traditional local catering culture with modern digital interactive design.”","「本 UX 设计项目以香港茶餐厅为中心，旨在解决游客的语言沟通障碍与不佳的用餐体验。它开发了一款集多语言翻译、俚语解读、点单引导与导航功能的数字服务 APP。通过系统的用户调研，优化整个用餐流程，弥合跨文化差距，把传统本地餐饮文化与现代数字交互设计结合起来。」"] },
+        { t:"h", k:["HI-FI SCREENS — IN USER-FLOW ORDER","高保真界面 —— 按用户流程顺序"], x:["Twelve phone screens, one view","十二张手机界面，一屏看清"] },
+        { t:"grid", cls:"r-phone", items:[
+          { src:"assets/case/ct-s01.jpg", cap:["01 · Welcome — Comment / Community / Translation / Navigation / Game.","01 · 欢迎页——评论 / 社区 / 翻译 / 导航 / 游戏。"] },
+          { src:"assets/case/ct-s02.jpg", cap:["02 · Select Your Character — Chef / Customer / Server.","02 · 选择角色——厨师 / 顾客 / 服务员。"] },
+          { src:"assets/case/ct-s03.jpg", cap:["03 · Customer role — “your goal is to order food and drinks using authentic Hong Kong cafe slang… and follow the fast-paced dining rules.”","03 · 顾客角色——「你的目标是用地道的香港茶餐厅黑话点餐……并跟上快节奏的用餐规则。」"] },
+          { src:"assets/case/ct-s04.jpg", cap:["04 · Good Morning home — search, categories, Top Breakfast.","04 · Good Morning 首页——搜索、分类、Top Breakfast。"] },
+          { src:"assets/case/ct-s05.jpg", cap:["05 · Map navigation — Search Location, Explore / Save / Elevate / Setting.","05 · 地图导航——搜索地点，Explore / Save / Elevate / Setting。"] },
+          { src:"assets/case/ct-s06.jpg", cap:["06 · Map navigation with walking route — 27 Mins.","06 · 带步行路线的地图导航——27 分钟。"] },
+          { src:"assets/case/ct-s07.jpg", cap:["07 · Store detail — Chrisly Cafe, 2334m; Walking 27 Mins / Taxi 9 Mins / Subway 14 Mins; “famous for tasty scrambled eggs and milk tea.”","07 · 店铺详情——Chrisly Cafe，2334m；步行 27 分钟 / 出租车 9 分钟 / 地铁 14 分钟；「以美味炒蛋和奶茶闻名。」"] },
+          { src:"assets/case/ct-s08.jpg", cap:["08 · Dish detail — Fresh Butter French Toast, Wah So Cafe: “golden, crispy exterior with a slight caramelized aroma.”","08 · 菜品详情——鲜牛油西多士，Wah So Cafe：「金黄酥脆的外皮，带淡淡焦糖香。」"] },
+          { src:"assets/case/ct-s09.jpg", cap:["09 · Dish detail — Hong Kong Aunt Thirteen Foie Gras Rice, “focusing on authentic Cantonese flavor.”","09 · 菜品详情——十三姨鹅肝饭，「主打地道粤式风味。」"] },
+          { src:"assets/case/ct-s10.jpg", cap:["10 · Order-chit photo translation — handwritten shorthand （走火 / 走勿 / 走乍 / 走先 / 少米 / 清汤 / 冬OT / 少甜） decoded into plain Chinese and English.","10 · 点单纸拍照翻译——手写缩写（走火 / 走勿 / 走乍 / 走先 / 少米 / 清汤 / 冬OT / 少甜）解码为普通话与英文。"] },
+          { src:"assets/case/ct-s11.jpg", cap:["11 · Daily Word Card, 05 Apr. — COT, Iced Lemon Tea，冻柠檬茶.","11 · 每日词卡，04 月 05 日——COT，Iced Lemon Tea，冻柠檬茶。"] },
+          { src:"assets/case/ct-s12.jpg", cap:["12 · Share / community — Owen Brown's Foie Gras Rice post, 16 Discussions.","12 · 分享 / 社区——Owen Brown 的鹅肝饭帖子，16 条讨论。"] }
+        ] },
+        { t:"h", k:["USER JOURNEY MAPS — DECK P.4","用户旅程地图 —— 方案第 4 页"], x:["Two journeys","两条旅程"] },
+        { t:"timeline", items:[
+          [["LI XIAOTANG · 1–3 DAYS BEFORE","Li Xiaotang · 出发前 1–3 天"],["Pre-trip Preparation","行前准备"],["Research stores and plan the trip in advance; save routes. Low-fi answer at this stage: the main page locates you, shows nearby cha chaan tengs, and supports map control, filtering and route planning, with one-click multilingual navigation and store details.","提前查店做攻略；保存路线。此阶段的低保真方案：主页定位并显示附近茶餐厅，支持地图控制、筛选与路线规划，一键多语言导航与店铺详情。"]],
+          [["LI XIAOTANG · ARRIVAL","Li Xiaotang · 到店"],["Arrival & Seating","到店入座"],["The emotional curve dips here — “Lin Xiaotang's social anxiety rises when seating, feeling flustered and helpless” [name as printed in the deck]. Solutions: jargon manual + must-order dishes with terms; zero-communication ordering; relieve embarrassment when taking photos.","情绪曲线在此下探——「Lin Xiaotang 入座时社交焦虑上升，感到手忙脚乱、无助」[姓名按方案所印]。解法：黑话手册 + 必点菜品术语；零沟通点单；缓解拍照时的尴尬。"]],
+          [["LI XIAOTANG · DINING","Li Xiaotang · 用餐"],["Dining Experience","用餐体验"],["Recommendations by location and diet, dish details, filtering and user reviews — the meal photo/recommendation flow from the low-fi mockups.","按位置与饮食推荐、菜品详情、筛选与用户评价——来自低保真原型的菜品图/推荐流程。"]],
+          [["LI XIAOTANG · WITHIN 1 HOUR AFTER","Li Xiaotang · 离店后 1 小时内"],["Post-dining Review","餐后评价"],["Share reviews and check-ins in the community — a sharing space where enthusiasts post tips, interact, and share local Hong Kong food culture.","在社区分享评价与打卡——爱好者发布攻略、互动、分享本地香港饮食文化的空间。"]],
+          [["LI ZHIQIANG · 12:00–14:00, 18:00–20:00","Li Zhiqiang · 12:00–14:00、18:00–20:00"],["Peak Hour Service","高峰时段服务"],["The worker-side journey: communicate with tourists under peak load, reduce order errors. While diners wait, the kitchen mini-game offers chef, waiter and diner roles — enriching waiting time and restoring authentic service scenarios.","从业者一侧的旅程：在高峰压力下与游客沟通、减少点单错误。食客等待时，厨房小游戏提供厨师、服务员与食客角色——充实等待时间，还原真实服务场景。"]],
+          [["LI ZHIQIANG · 30 MINS AFTER CLOSING","Li Zhiqiang · 打烊后 30 分钟"],["Post-work Closing","收尾"],["Close out the day with fewer misunderstandings carried over.","在更少的误会遗留中结束一天。"]]
+        ] },
+        { t:"h", k:["SERVICE BLUEPRINT — DECK P.5","服务蓝图 —— 方案第 5 页"], x:["Five core services","五大核心服务"] },
+        { t:"steps", items:[
+          [["Map Navigation Service","地图导航服务"],["Accurate Positioning · Voice Navigation Guidance.","精确定位 · 语音导航引导。"]],
+          [["Order Translation Service","点单翻译服务"],["Multi-language Menu Translation · Dish Details Explanation.","多语言菜单翻译 · 菜品详情讲解。"]],
+          [["Mini-Game Service for Waiting Time","等位小游戏服务"],["Lightweight Casual Mini-games Provision.","提供轻量休闲小游戏。"]],
+          [["Community Communication Service","社区交流服务"],["Order Guide Exchange.","点单攻略交流。"]],
+          [["Comment Service","评论服务"],["Dish Recommendation Interaction · Store Information & Dish Reviews.","菜品推荐互动 · 店铺信息与菜品评价。"]]
+        ] },
+        { t:"h", k:["STORYBOARD — DECK P.5","故事板 —— 方案第 5 页"], x:["Golden Cafe, in five panels","Golden Cafe，五格故事"] },
+        { t:"steps", items:[
+          [["The slang problem","黑话难题"],["A diner faces a menu written in cha chaan teng shorthand.","食客面对一纸写满茶餐厅黑话的菜单。"]],
+          [["QR scan","扫码"],["The table's QR code opens the slang-guide app.","桌上的二维码打开黑话指南 APP。"]],
+          [["Slang Guide menu, in English","英文版黑话指南菜单"],["The shorthand is decoded into plain English.","黑话被解码成清楚的英文。"]],
+          [["Tablet ordering","平板点单"],["The order goes in without a word spoken.","一句话不用说，单就下好了。"]],
+          [["Five-star review","五星好评"],["The meal ends in a 5-star review.","这一餐以五星好评收尾。"]]
+        ] },
+        { t:"q", x:["“Golden Cafe blends tradition with modern convenience, using smart guides for a seamless cultural dining experience.” — “TRADITION MEETS INNOVATION AT GOLDEN CAFE”","「Golden Cafe 把传统与现代便利结合，用智能指南带来无缝的文化用餐体验。」——「传统与创新在 Golden Cafe 相遇」"], by:["STORYBOARD CAPTION — PROJECT DECK, P.5","故事板文案 —— 项目方案第 5 页"] },
+        { t:"h", k:["LOGO, PALETTE, FONT & ICONS — DECK P.6","Logo、配色、字体与图标 —— 方案第 6 页"], x:["The brand kit","品牌套件"] },
+        { t:"p", x:["Logo: “This logo is for a digital Hong Kong tea restaurant project: pizza and burgers represent East-meets-West cuisine; the spatula stands for ordering & translation services; the hand-drawn style conveys a warm vibe.” (Text partly cut off at the deck's page edge; the visible portion is quoted.)","Logo：「这个 logo 为数字香港茶餐厅项目而作：披萨和汉堡代表中西合璧的饮食；锅铲代表点单与翻译服务；手绘风格传达温暖的氛围。」（文字在方案页边被裁切；此处引用可见部分。）"] },
+        { t:"swatches", items:[
+          ["#A0C3F0",["Ice blue — calm","冰蓝——平静"]],
+          ["#9BE8BE",["Mint green — tea-restaurant charm","薄荷绿——茶餐厅韵味"]],
+          ["#EFB249",["Warm orange — tea-restaurant charm","暖橙——茶餐厅韵味"]],
+          ["#666666",["Neutral grey","中性灰"]],
+          ["#FFFFFF",["White — clean modern finish","白色——干净现代的收尾"]]
+        ] },
+        { t:"p", x:["“This scheme uses ice blue (#A0C3F0) for calm, with mint green (#9BE8BE) and warm orange (#EFB249) evoking tea restaurant charm [and] deliver readability and a clean modern finish.” Font: Inter. Icons: location, bookmark, bell, profile, heart, layers, share, navigation. The UX pyramid behind the system runs Stability → Usability → Delight, and the user-centric system model layers Supply Chain / Product-Digital Services / Government-Policy-Compliance / Marketing-User Operations.","「这套配色以冰蓝（#A0C3F0）带来平静，薄荷绿（#9BE8BE）与暖橙（#EFB249）唤起茶餐厅韵味，并带来可读性与干净现代的收尾。」字体：Inter。图标：定位、书签、铃铛、个人主页、爱心、图层、分享、导航。系统背后的 UX 金字塔为 稳定 → 可用 → 愉悦；以用户为中心的系统模型分层为 供应链 / 产品-数字服务 / 政府-政策-合规 / 营销-用户运营。"] },
         { t:"h", k:["USER RESEARCH","用户调研"], x:["Lost in translation at the tea restaurant","在茶餐厅里，卡在语言上"] },
         { t:"q", x:["“During my Hong Kong trip, I found tourists struggled with ordering and communication in local cha chaan tengs. This inspired me to explore their digital optimization.”","「去香港旅行时，我发现游客在本地茶餐厅点单和沟通都很吃力。这启发我去探索它的数字化优化。」"], by:["INSPIRATION — PROJECT DECK, P.2","灵感来源 —— 项目方案第 2 页"] },
         { t:"q", x:["“I'm developing a Hong Kong cha chaan teng app to fix tourists' ordering and communication issues with one-stop bilingual services and food guides.”","「我在开发一款香港茶餐厅 APP，用一站式双语服务和美食指南，解决游客的点单与沟通问题。」"], by:["PROJECT DECK, P.2","项目方案第 2 页"] },
@@ -2230,59 +2511,6 @@ ecorea: [
           { name:["Feels","感受"], x:["Confused, anxious, flustered, disappointed, frustrated.","困惑、焦虑、手忙脚乱、失望、挫败。"] }
         ] },
         { t:"q", x:["“To create an efficient, easy-to-use and emotionally engaging Hong Kong Cha Chaan Teng experience, allowing users to enjoy authentic flavors and culture anytime, anywhere.”","「打造高效、易用且富有情感连接的香港茶餐厅体验，让用户随时随地享受地道风味与文化。」"], by:["DESIGN GOAL — PROJECT DECK, P.3","设计目标 —— 项目方案第 3 页"] },
-        { t:"h", k:["FULL OUTPUT","完整产出"], x:["The service, end to end","这项服务，从头到尾"] },
-        { t:"p", x:["“This UX design project centers on Hong Kong cha chaan tengs, aiming to solve tourists' language communication barriers and poor dining experience. It develops a digital service app with multilingual translation, slang interpretation, ordering guidance and navigation functions. Through systematic user research, it optimizes the whole dining process, bridges cross-cultural gaps, and integrates traditional local catering culture with modern digital interactive design.”","「本 UX 设计项目以香港茶餐厅为中心，旨在解决游客的语言沟通障碍与不佳的用餐体验。它开发了一款集多语言翻译、俚语解读、点单引导与导航功能的数字服务 APP。通过系统的用户调研，优化整个用餐流程，弥合跨文化差距，把传统本地餐饮文化与现代数字交互设计结合起来。」"] },
-        { t:"h", k:["USER JOURNEY MAPS — DECK P.4","用户旅程地图 —— 方案第 4 页"], x:["Two journeys","两条旅程"] },
-        { t:"timeline", items:[
-          [["LI XIAOTANG · 1–3 DAYS BEFORE","Li Xiaotang · 出发前 1–3 天"],["Pre-trip Preparation","行前准备"],["Research stores and plan the trip in advance; save routes. Low-fi answer at this stage: the main page locates you, shows nearby cha chaan tengs, and supports map control, filtering and route planning, with one-click multilingual navigation and store details.","提前查店做攻略；保存路线。此阶段的低保真方案：主页定位并显示附近茶餐厅，支持地图控制、筛选与路线规划，一键多语言导航与店铺详情。"]],
-          [["LI XIAOTANG · ARRIVAL","Li Xiaotang · 到店"],["Arrival & Seating","到店入座"],["The emotional curve dips here — “Lin Xiaotang's social anxiety rises when seating, feeling flustered and helpless” [name as printed in the deck]. Solutions: jargon manual + must-order dishes with terms; zero-communication ordering; relieve embarrassment when taking photos.","情绪曲线在此下探——「Lin Xiaotang 入座时社交焦虑上升，感到手忙脚乱、无助」[姓名按方案所印]。解法：黑话手册 + 必点菜品术语；零沟通点单；缓解拍照时的尴尬。"]],
-          [["LI XIAOTANG · DINING","Li Xiaotang · 用餐"],["Dining Experience","用餐体验"],["Recommendations by location and diet, dish details, filtering and user reviews — the meal photo/recommendation flow from the low-fi mockups.","按位置与饮食推荐、菜品详情、筛选与用户评价——来自低保真原型的菜品图/推荐流程。"]],
-          [["LI XIAOTANG · WITHIN 1 HOUR AFTER","Li Xiaotang · 离店后 1 小时内"],["Post-dining Review","餐后评价"],["Share reviews and check-ins in the community — a sharing space where enthusiasts post tips, interact, and share local Hong Kong food culture.","在社区分享评价与打卡——爱好者发布攻略、互动、分享本地香港饮食文化的空间。"]],
-          [["LI ZHIQIANG · 12:00–14:00, 18:00–20:00","Li Zhiqiang · 12:00–14:00、18:00–20:00"],["Peak Hour Service","高峰时段服务"],["The worker-side journey: communicate with tourists under peak load, reduce order errors. While diners wait, the kitchen mini-game offers chef, waiter and diner roles — enriching waiting time and restoring authentic service scenarios.","从业者一侧的旅程：在高峰压力下与游客沟通、减少点单错误。食客等待时，厨房小游戏提供厨师、服务员与食客角色——充实等待时间，还原真实服务场景。"]],
-          [["LI ZHIQIANG · 30 MINS AFTER CLOSING","Li Zhiqiang · 打烊后 30 分钟"],["Post-work Closing","收尾"],["Close out the day with fewer misunderstandings carried over.","在更少的误会遗留中结束一天。"]]
-        ] },
-        { t:"h", k:["SERVICE BLUEPRINT — DECK P.5","服务蓝图 —— 方案第 5 页"], x:["Five core services","五大核心服务"] },
-        { t:"steps", items:[
-          [["Map Navigation Service","地图导航服务"],["Accurate Positioning · Voice Navigation Guidance.","精确定位 · 语音导航引导。"]],
-          [["Order Translation Service","点单翻译服务"],["Multi-language Menu Translation · Dish Details Explanation.","多语言菜单翻译 · 菜品详情讲解。"]],
-          [["Mini-Game Service for Waiting Time","等位小游戏服务"],["Lightweight Casual Mini-games Provision.","提供轻量休闲小游戏。"]],
-          [["Community Communication Service","社区交流服务"],["Order Guide Exchange.","点单攻略交流。"]],
-          [["Comment Service","评论服务"],["Dish Recommendation Interaction · Store Information & Dish Reviews.","菜品推荐互动 · 店铺信息与菜品评价。"]]
-        ] },
-        { t:"h", k:["STORYBOARD — DECK P.5","故事板 —— 方案第 5 页"], x:["Golden Cafe, in five panels","Golden Cafe，五格故事"] },
-        { t:"steps", items:[
-          [["The slang problem","黑话难题"],["A diner faces a menu written in cha chaan teng shorthand.","食客面对一纸写满茶餐厅黑话的菜单。"]],
-          [["QR scan","扫码"],["The table's QR code opens the slang-guide app.","桌上的二维码打开黑话指南 APP。"]],
-          [["Slang Guide menu, in English","英文版黑话指南菜单"],["The shorthand is decoded into plain English.","黑话被解码成清楚的英文。"]],
-          [["Tablet ordering","平板点单"],["The order goes in without a word spoken.","一句话不用说，单就下好了。"]],
-          [["Five-star review","五星好评"],["The meal ends in a 5-star review.","这一餐以五星好评收尾。"]]
-        ] },
-        { t:"q", x:["“Golden Cafe blends tradition with modern convenience, using smart guides for a seamless cultural dining experience.” — “TRADITION MEETS INNOVATION AT GOLDEN CAFE”","「Golden Cafe 把传统与现代便利结合，用智能指南带来无缝的文化用餐体验。」——「传统与创新在 Golden Cafe 相遇」"], by:["STORYBOARD CAPTION — PROJECT DECK, P.5","故事板文案 —— 项目方案第 5 页"] },
-        { t:"h", k:["LOGO, PALETTE, FONT & ICONS — DECK P.6","Logo、配色、字体与图标 —— 方案第 6 页"], x:["The brand kit","品牌套件"] },
-        { t:"p", x:["Logo: “This logo is for a digital Hong Kong tea restaurant project: pizza and burgers represent East-meets-West cuisine; the spatula stands for ordering & translation services; the hand-drawn style conveys a warm vibe.” (Text partly cut off at the deck's page edge; the visible portion is quoted.)","Logo：「这个 logo 为数字香港茶餐厅项目而作：披萨和汉堡代表中西合璧的饮食；锅铲代表点单与翻译服务；手绘风格传达温暖的氛围。」（文字在方案页边被裁切；此处引用可见部分。）"] },
-        { t:"swatches", items:[
-          ["#A0C3F0",["Ice blue — calm","冰蓝——平静"]],
-          ["#9BE8BE",["Mint green — tea-restaurant charm","薄荷绿——茶餐厅韵味"]],
-          ["#EFB249",["Warm orange — tea-restaurant charm","暖橙——茶餐厅韵味"]],
-          ["#666666",["Neutral grey","中性灰"]],
-          ["#FFFFFF",["White — clean modern finish","白色——干净现代的收尾"]]
-        ] },
-        { t:"p", x:["“This scheme uses ice blue (#A0C3F0) for calm, with mint green (#9BE8BE) and warm orange (#EFB249) evoking tea restaurant charm [and] deliver readability and a clean modern finish.” Font: Inter. Icons: location, bookmark, bell, profile, heart, layers, share, navigation. The UX pyramid behind the system runs Stability → Usability → Delight, and the user-centric system model layers Supply Chain / Product-Digital Services / Government-Policy-Compliance / Marketing-User Operations.","「这套配色以冰蓝（#A0C3F0）带来平静，薄荷绿（#9BE8BE）与暖橙（#EFB249）唤起茶餐厅韵味，并带来可读性与干净现代的收尾。」字体：Inter。图标：定位、书签、铃铛、个人主页、爱心、图层、分享、导航。系统背后的 UX 金字塔为 稳定 → 可用 → 愉悦；以用户为中心的系统模型分层为 供应链 / 产品-数字服务 / 政府-政策-合规 / 营销-用户运营。"] },
-        { t:"h", k:["HI-FI SCREENS — IN USER-FLOW ORDER","高保真界面 —— 按用户流程顺序"], x:["Twelve phone screens, one view","十二张手机界面，一屏看清"] },
-        { t:"grid", cls:"r-phone", items:[
-          { src:"assets/case/ct-s01.jpg", cap:["01 · Welcome — Comment / Community / Translation / Navigation / Game.","01 · 欢迎页——评论 / 社区 / 翻译 / 导航 / 游戏。"] },
-          { src:"assets/case/ct-s02.jpg", cap:["02 · Select Your Character — Chef / Customer / Server.","02 · 选择角色——厨师 / 顾客 / 服务员。"] },
-          { src:"assets/case/ct-s03.jpg", cap:["03 · Customer role — “your goal is to order food and drinks using authentic Hong Kong cafe slang… and follow the fast-paced dining rules.”","03 · 顾客角色——「你的目标是用地道的香港茶餐厅黑话点餐……并跟上快节奏的用餐规则。」"] },
-          { src:"assets/case/ct-s04.jpg", cap:["04 · Good Morning home — search, categories, Top Breakfast.","04 · Good Morning 首页——搜索、分类、Top Breakfast。"] },
-          { src:"assets/case/ct-s05.jpg", cap:["05 · Map navigation — Search Location, Explore / Save / Elevate / Setting.","05 · 地图导航——搜索地点，Explore / Save / Elevate / Setting。"] },
-          { src:"assets/case/ct-s06.jpg", cap:["06 · Map navigation with walking route — 27 Mins.","06 · 带步行路线的地图导航——27 分钟。"] },
-          { src:"assets/case/ct-s07.jpg", cap:["07 · Store detail — Chrisly Cafe, 2334m; Walking 27 Mins / Taxi 9 Mins / Subway 14 Mins; “famous for tasty scrambled eggs and milk tea.”","07 · 店铺详情——Chrisly Cafe，2334m；步行 27 分钟 / 出租车 9 分钟 / 地铁 14 分钟；「以美味炒蛋和奶茶闻名。」"] },
-          { src:"assets/case/ct-s08.jpg", cap:["08 · Dish detail — Fresh Butter French Toast, Wah So Cafe: “golden, crispy exterior with a slight caramelized aroma.”","08 · 菜品详情——鲜牛油西多士，Wah So Cafe：「金黄酥脆的外皮，带淡淡焦糖香。」"] },
-          { src:"assets/case/ct-s09.jpg", cap:["09 · Dish detail — Hong Kong Aunt Thirteen Foie Gras Rice, “focusing on authentic Cantonese flavor.”","09 · 菜品详情——十三姨鹅肝饭，「主打地道粤式风味。」"] },
-          { src:"assets/case/ct-s10.jpg", cap:["10 · Order-chit photo translation — handwritten shorthand （走火 / 走勿 / 走乍 / 走先 / 少米 / 清汤 / 冬OT / 少甜） decoded into plain Chinese and English.","10 · 点单纸拍照翻译——手写缩写（走火 / 走勿 / 走乍 / 走先 / 少米 / 清汤 / 冬OT / 少甜）解码为普通话与英文。"] },
-          { src:"assets/case/ct-s11.jpg", cap:["11 · Daily Word Card, 05 Apr. — COT, Iced Lemon Tea，冻柠檬茶.","11 · 每日词卡，04 月 05 日——COT，Iced Lemon Tea，冻柠檬茶。"] },
-          { src:"assets/case/ct-s12.jpg", cap:["12 · Share / community — Owen Brown's Foie Gras Rice post, 16 Discussions.","12 · 分享 / 社区——Owen Brown 的鹅肝饭帖子，16 条讨论。"] }
-        ] }
       ],
       "ui-studio": [
         { t:"h", k:["LIVE APP — EMBEDDED IN FULL","实时应用 —— 完整嵌入"], x:["The studio, running live","正在实时运行的工作室"] },
@@ -2451,8 +2679,32 @@ ecorea: [
           UI_STUDIO.blobUrl = url;
           return import(url).then(function(){
             URL.revokeObjectURL(url);
-            UI_STUDIO.state = "ready";
-            placeUiStudio(document.getElementById("pv-ui-slot"));
+            /* v43: verify the mount actually rendered before declaring ready —
+               React mounts async, so check after one rAF + ~2s, with a timeout
+               fallback if rAF never fires. */
+            var verified = false;
+            function verifyMount(){
+              if(verified) return; verified = true;
+              var root = document.getElementById("root");
+              var kids = root ? root.children.length : 0;
+              var mount = document.getElementById("pv-ui-mount");
+              /* icon cards are the grid's .group items (36) — raw svg count is 72
+                 (toolbar/filter icons included), so count cards, not svgs. */
+              var cards = mount ? mount.querySelectorAll(".group").length : 0;
+              if(kids > 0){
+                UI_STUDIO.state = "ready";
+                if(window.console && console.log) console.log("[ui-studio] mounted, " + cards + " icon cards");
+                placeUiStudio(document.getElementById("pv-ui-slot"));
+              } else {
+                UI_STUDIO.state = "failed";
+                if(window.console && console.error) console.error("[ui-studio] embed failed: empty mount");
+                showUiFallback();
+              }
+            }
+            var armed = false;
+            function armVerify(){ if(armed) return; armed = true; setTimeout(verifyMount, 2000); }
+            if(window.requestAnimationFrame) requestAnimationFrame(armVerify);
+            setTimeout(armVerify, 2500);
           });
         }).catch(function(err){
           if(UI_STUDIO.blobUrl){ URL.revokeObjectURL(UI_STUDIO.blobUrl); UI_STUDIO.blobUrl = null; }
@@ -2502,18 +2754,28 @@ ecorea: [
          swap (Instrument Serif / Inter ↔ Noto Serif SC / Noto Sans SC, via
          body[data-lang]) happens at the midpoint, while the text is
          invisible, so type and words always move together. */
+      /* v31 — one split rule for both languages. Was: ZH split per
+         character (116 units), EN per word (55 units), so the About
+         lead revealed as a character cascade in ZH and a word flow in
+         EN, with different stagger counts across the same scrub
+         window. ZH now uses the EN word split — text.split(" ") plus
+         a " " text node between units. No copy changes: splitting and
+         rejoining with single spaces reproduces the original string
+         exactly (verified: no double spaces in either lead). Visible
+         consequence: the ZH lead now reveals in 13 word-units
+         instead of 116 characters. */
       function splitLead(){
         var el = document.getElementById("ac-lead");
         if(!el){ warnMissing("#ac-lead (splitLead)"); return; }
         var text = I18N[lang]["about.lead"];
         el.textContent = "";
-        var units = lang === "zh" ? text.split("") : text.split(" ");
+        var units = text.split(" ");
         units.forEach(function(u, i){
           var w = document.createElement("span"); w.className = "rv-w";
           var inn = document.createElement("span"); inn.className = "rv-w-in";
           inn.textContent = u;
           w.appendChild(inn); el.appendChild(w);
-          if(lang !== "zh" && i < units.length - 1) el.appendChild(document.createTextNode(" "));
+          if(i < units.length - 1) el.appendChild(document.createTextNode(" "));
         });
       }
       function splitCtLines(){
@@ -2577,7 +2839,17 @@ ecorea: [
           onComplete: function(){
             swapLangTexts();
             var fresh = document.querySelectorAll("[data-i18n], [data-i18n-html], .wc-text, .res-row, .hero-index, .ct-side, .foot-meta, .pv-rail, #ac-lead, #ct-title, .res-lead, .res-count, .detail-row");
-            gsap.fromTo(fresh, { x: -exitX, opacity: 0 }, { x: 0, opacity: 1, duration: .45, ease: "power3.out", stagger: .006, overwrite: "auto", clearProps: "x,opacity" });
+            gsap.fromTo(fresh, { x: -exitX, opacity: 0 }, { x: 0, opacity: 1, duration: .45, ease: "power3.out", stagger: .006, overwrite: "auto", clearProps: "x,opacity",
+              /* v31 — the enter tween's clearProps wipes the inline
+                 opacity the Research lead/count scrub tween rendered;
+                 ScrollTrigger skips re-rendering while its progress is
+                 unchanged, so after a switch the lead/count could sit
+                 at opacity 1 until the header window was re-entered
+                 (caught 2026-12-07: ZH lead read 1.0 at the pre-entry
+                 step, 0.0 after scrolling back to the same spot).
+                 Rebuilding the text FX here re-renders every scrub
+                 tween at the current scroll position, closing the hole. */
+              onComplete: function(){ setupTextFX(); if(window.ScrollTrigger) ScrollTrigger.refresh(); } });
           } });
       }
       document.getElementById("lang-en").addEventListener("click", function(){ setLang("en", true); });
@@ -2591,24 +2863,44 @@ ecorea: [
         textTweens.forEach(function(tw){ if(tw.scrollTrigger) tw.scrollTrigger.kill(); tw.kill(); });
         textTweens = [];
         if(!textFxReady || !window.gsap || !window.ScrollTrigger || reduced) return;
+        /* v31 — Research reveals are scroll-scrubbed (were play-once):
+           every reveal is now a pure function of scroll position, 1:1
+           with the wheel, so scrolling back reverses it exactly. The
+           old triggers (duration .5/.4, toggleActions "play none none
+           none", ease power3.out) are gone. One language-blind code
+           path — same split, trigger, window and ease in EN and ZH —
+           so the two languages can never drift apart again. Ease is
+           "none" (the house scrub easing, as in the About lead and
+           Contact title): a powered ease would bend the 1:1 scroll
+           mapping. Durations and staggers keep their v22 EN values;
+           under scrub they only set each tween's internal stagger
+           spread, and every tween still completes exactly at its
+           window end. Guarantee: a row's window ends at "top 80%" —
+           measured 2026-12-07, the last row (R-05) sits at 76.1% vh
+           on desktop and 71.8% on mobile when the section bottom
+           reaches the viewport bottom, i.e. already past 80%, so at
+           the full Research view every row is at progress 1. The
+           header window ends at "top 50%", just before row P-01
+           starts (93.3% vh), so title → lead/count → rows run in one
+           continuous sequence. */
         document.querySelectorAll(".res-row").forEach(function(row, i){
           var fromClip = i % 2 === 0 ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 100%)";
           textTweens.push(gsap.fromTo(row, { clipPath: fromClip }, { clipPath: "inset(0% 0% 0% 0%)",
-            duration: .5, ease: "power3.out",
-            scrollTrigger: { trigger: row, start: "top 92%", toggleActions: "play none none none" } }));
+            duration: .5, ease: "none",
+            scrollTrigger: { trigger: row, start: "top 92%", end: "top 80%", scrub: true } }));
           textTweens.push(gsap.fromTo(row.querySelectorAll(".rch"), { opacity: .12, y: 12 }, { opacity: 1, y: 0,
-            duration: .4, stagger: .006, ease: "power3.out",
-            scrollTrigger: { trigger: row, start: "top 92%", toggleActions: "play none none none" } }));
+            duration: .4, stagger: .006, ease: "none",
+            scrollTrigger: { trigger: row, start: "top 92%", end: "top 80%", scrub: true } }));
         });
         var rt = document.querySelectorAll("#res-title .rch");
         if(rt.length){
           textTweens.push(gsap.fromTo(rt, { opacity: .1, y: 16 }, { opacity: 1, y: 0,
-            duration: .5, stagger: .015, ease: "power3.out",
-            scrollTrigger: { trigger: "#research", start: "top 85%", toggleActions: "play none none none" } }));
+            duration: .5, stagger: .015, ease: "none",
+            scrollTrigger: { trigger: "#research", start: "top 85%", end: "top 50%", scrub: true } }));
         }
         textTweens.push(gsap.fromTo([".res-lead", ".res-count"], { opacity: 0, y: 14 }, { opacity: 1, y: 0,
-          duration: .5, stagger: .08, ease: "power3.out",
-          scrollTrigger: { trigger: "#research", start: "top 85%", toggleActions: "play none none none" } }));
+          duration: .5, stagger: .08, ease: "none",
+          scrollTrigger: { trigger: "#research", start: "top 85%", end: "top 50%", scrub: true } }));
         var leadIn = document.querySelectorAll("#ac-lead .rv-w-in");
         if(leadIn.length){
           textTweens.push(gsap.fromTo(leadIn, { yPercent: 118 }, { yPercent: 0, stagger: .05, ease: "none",
@@ -2641,6 +2933,24 @@ ecorea: [
           else target.scrollIntoView({ behavior: "smooth" });
         });
       });
+      /* v34 — white pill-text overlays: one .sn-white per nav link, a
+         clone of the link's own .sn-num + .sn-label, built AFTER
+         splitRoll so the roll spans come along and the hover roll
+         animates in sync (a:hover .roll .ch-in matches inside the
+         clone too). The clone keeps its data-i18n/data-roll
+         attributes, so swapLangTexts() rebuilds it in the new
+         language together with the original. updateScrollUI drives
+         its clip-path + opacity from the same values as the purple
+         fill, so white appears only where purple already is. */
+      var navWhiteEls = navLinks.map(function(a){
+        var w = document.createElement("span");
+        w.className = "sn-white"; w.setAttribute("aria-hidden", "true");
+        var num = a.querySelector(".sn-num"), lab = a.querySelector(".sn-label");
+        if(num) w.appendChild(num.cloneNode(true));
+        if(lab) w.appendChild(lab.cloneNode(true));
+        a.appendChild(w);
+        return w;
+      });
       document.getElementById("brand-home").addEventListener("click", function(e){
         e.preventDefault();
         if(lenis) lenis.scrollTo(0, { duration: 2.2 }); else window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2663,11 +2973,11 @@ ecorea: [
       var headerEl = document.getElementById("site-header");
       var navFillEls = navLinks.map(function(a){ return a.querySelector(".sn-fill"); });
       var themeProbe = [
-        { el: document.getElementById("hero-pin"), dark: false },
-        { el: document.getElementById("info"), dark: true },
-        { el: document.getElementById("work"), dark: true },
-        { el: document.getElementById("research"), dark: false },
-        { el: document.getElementById("contact"), dark: false }
+        { el: document.getElementById("hero-pin"), dark: false, bg: "#E4EEE3" },
+        { el: document.getElementById("info"), dark: true, bg: "#191B20" },
+        { el: document.getElementById("work"), dark: true, bg: "#0E0F11" },
+        { el: document.getElementById("research"), dark: false, bg: "#E4EEE3" },
+        { el: document.getElementById("contact"), dark: false, bg: "#E4EEE3" }
       ];
       var fillSections = ["info", "work", "research", "contact"].map(function(id){ return document.getElementById(id); });
       function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
@@ -2695,21 +3005,48 @@ ecorea: [
           if(tr.top <= probeY && tr.bottom > probeY){
             headerEl.classList.toggle("on-dark", themeProbe[ti].dark);
             activeSection = themeProbe[ti].el.id;
+            /* v34 — Jordan gradient scrim: the mask wears the section
+               under the header's own background colour, set at the
+               same single flip point as the text flip, so the header
+               text always sits on its own section's ground even while
+               the header straddles a boundary. */
+            headerEl.style.setProperty("--hdr-bg", themeProbe[ti].bg);
             break;
           }
         }
-        headerEl.classList.toggle("frosted", activeSection === "work");
-        /* hero hover: with the mask gone, the header sits over a full-bleed
-           photo while a project image is showing, so its text goes white
-           for that span; the resting hero keeps dark text on mint */
-        if(activeSection === "hero-pin" && document.getElementById("hero").classList.contains("hi-hover")) headerEl.classList.add("on-dark");
+        /* v35 — mask scope (kasper: NO mask over the hero, NONE over
+           the About title; it may start once the info content is
+           under the header; feather light, not heavy). The mask is a
+           class toggle so its .45s opacity fade crossfades it in/out
+           instead of popping at the boundary; --hdr-bg keeps tracking
+           the section underneath, so the mask, where it IS on, still
+           wears the right ground. Hero text stays black (v27 rule,
+           mint hero) — including during hi-hover, when the full-bleed
+           photo is up: black on the light covers, no scrim. The one
+           exception is the split: once the black About band has risen
+           past the header's bottom edge (split progress past ~0.5)
+           the header flips white, so the text stays legible over the
+           black band and over Info — white over About is the v27
+           rule too. The About title zone ends 0.6 viewport past
+           #info's top, once the photo grid + copy are the content
+           under the header; only then does the mask fade in. */
+        var splitP = window.KKP.split || clamp01(window.scrollY / (vh * 1.7));
+        if(activeSection === "hero-pin" && splitP > 0.5){
+          headerEl.classList.add("on-dark");
+        }
+        var infoTop = themeProbe[1].el.getBoundingClientRect().top;
+        var pastAboutTitle = infoTop < -vh * 0.6;
+        var maskOff = (activeSection === "hero-pin") ||
+          (activeSection === "info" && !pastAboutTitle);
+        headerEl.classList.toggle("mask-off", maskOff);
         /* v26 — no per-link theme any more: the four nav links used to
            flip one by one as the boundary passed each link's own centre
            line, so the header was never in sync with the section change.
            Now every link inherits the header's single section colour
            (header.on-dark, set above); the only exception is the active
-           link while its purple pill shows — .pill-on keeps it white on
-           #8348FF (see the fill loop below). */
+           link under its purple pill — v34 shows that span in white via
+           the .sn-white copy, masked by the fill's own clip-path (see
+           the fill loop below), never by recolouring the base text. */
         var wipe = document.getElementById("work").classList.contains("work-wipe");
         fillSections.forEach(function(sec, i){
           if(!sec || !navFillEls[i]) return;
@@ -2730,17 +3067,23 @@ ecorea: [
                04 CONTACT was already advancing. */
             pr = clamp01((vh - r.top) / (r.height > 0 ? r.height : 1));
           }
-          navFillEls[i].style.clipPath = "inset(0 " + ((1 - pr) * 100).toFixed(2) + "% 0 0)";
-          /* v26 — the link text is white for the WHOLE time its purple
-             pill is visible (fillOn), not just past 60% growth: the old
-             pr > 0.6 decoupling still left dark text sitting on the
-             growing purple pill for the first 60% of the traversal.
-             The section rule governs everything else — non-active links
-             take the header's section colour — and .pill-on (white on
-             #8348FF) always wins over it for the active link. */
+          var fillClip = "inset(0 " + ((1 - pr) * 100).toFixed(2) + "% 0 0)";
+          navFillEls[i].style.clipPath = fillClip;
+          /* v34 — the white pill text is the .sn-white copy, wearing the
+             fill's EXACT clip-path: white is revealed left to right
+             only where the purple already covers the text, so the
+             label's tail is never white-on-light on mint sections and
+             never dark-on-purple either. The base text keeps the
+             header's section colour throughout; .pill-on now only
+             lifts the number's opacity (the old v26 rule that turned
+             the whole link white from pr>0.002 is retired). */
           var fillOn = pr > 0.002 && pr < 0.998;
           var pillOn = fillOn;
           navFillEls[i].style.opacity = fillOn ? "1" : "0";
+          if(typeof navWhiteEls !== "undefined" && navWhiteEls[i]){
+            navWhiteEls[i].style.clipPath = fillClip;
+            navWhiteEls[i].style.opacity = fillOn ? "1" : "0";
+          }
           navLinks[i].classList.toggle("pill-on", pillOn);
           if(pr > 0 && pr < 1) currentNav = i;
         });
