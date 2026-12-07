@@ -120,6 +120,7 @@
         position:absolute; inset:0;
         -webkit-backdrop-filter:blur(10px) saturate(1.2);
         backdrop-filter:blur(10px) saturate(1.2);
+        transition:-webkit-backdrop-filter .5s ease, backdrop-filter .5s ease;
         /* v35 — lighter feather: full frost only to 65%, then a short
            dissolve (was solid to 50% — a wide, heavy band) */
         -webkit-mask-image:linear-gradient(#000 0%,#000 65%,#0000 100%);
@@ -132,6 +133,23 @@
            mint-to-black band kasper flagged over About) */
         -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%);
         mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%);
+      }
+      /* v48 — About -> Project header glass (kasper: natural frosted
+         glass, never a pure-black band, tint following the work
+         background). Over Work the solid #0E0F11 scrim sat as a black
+         strip on the restored ambient backdrop. Now, while Work is
+         under (or rising under) the header, updateScrollUI sets
+         --hdr-bg to a TRANSLUCENT tint sampled from the current
+         project's cover top tone (darkened for white-text legibility,
+         blended between projects in step with the wipe, and eased in
+         from Info's solid ground as the section boundary crosses the
+         header), and .work-glass deepens the frost so the ambient
+         itself shows through, blurred — the mask wears the work
+         background's own colours instead of covering them. Other
+         sections keep the v34 solid section-colour scrim untouched. */
+      header.work-glass .hdr-mask .hdr-blur{
+        -webkit-backdrop-filter:blur(20px) saturate(1.35);
+        backdrop-filter:blur(20px) saturate(1.35);
       }
       /* v26 — header colour fade : one .4s family across the header so the
          white/black flip reads as a smooth crossfade in sync with the
@@ -518,6 +536,19 @@
       @keyframes pv-ui-spin{ to{ transform:rotate(360deg); } }
       #pv-ui-mount{ min-height:80vh; }
       #pv-ui-park{ display:none; }
+      /* v49 — project 06 embed: the studio app's own black top bar
+         (KasperUI + 动效图鉴 / AI 合成 / 设计规范 / GitHub 打包 /
+         导出 GitHub ZIP) is hidden inside the embed only, so the
+         detail page's back-to-all-projects button stays visible.
+         The header's next sibling is the app's mobile tab strip
+         (same tabs, md:hidden) — hidden too, or the black strip
+         survives on phones. The icon grid (the app's main) is
+         untouched. The slot also gets its own stacking context:
+         the app's internal layers run to z-20/z-50 and, unconfined,
+         paint over the sticky .pv-top (z-index:5) as the embed
+         scrolls under it, covering the back button. */
+      #pv-ui-mount header, #pv-ui-mount header + div{ display:none !important; }
+      .pv-ui-slot{ position:relative; z-index:0; }
       .cs-fallback{ display:none; margin-top:16px; }
 
       /* ---------- v20 : designed research visualisations + one-view grids ----------
@@ -3045,6 +3076,60 @@ ecorea: [
         var maskOff = (activeSection === "hero-pin") ||
           (activeSection === "info" && !pastAboutTitle);
         headerEl.classList.toggle("mask-off", maskOff);
+        /* v48 — About -> Project header glass: while Work is rising
+           under the header or sitting under it, replace the solid
+           scrim with a translucent tint of the current project's own
+           ambient tone so the frosted blur (.work-glass) shows the
+           work background through the mask — no black band. Tones are
+           each cover's top-quarter average colour, darkened to ~55%
+           so the white header text stays legible over the lightest
+           ambient (VIRTUWEAR's lavender-grey). The tint blends
+           between adjacent projects across each wipe (same TRANS /
+           DWELL geometry as the work timeline: wipe i->i+1 runs at
+           timeline units i*1.25+0.25 .. i*1.25+1.25 of 6.25), and the
+           whole glass eases in over the 180px the section boundary
+           travels across the header's bottom edge, starting from
+           Info's solid #191B20 — a pure function of scroll position,
+           identical up or down. Static-stack mode (phones / no CDN)
+           takes the tone of whichever card is under the header.
+           Once Work's bottom passes the header (Research), the gate
+           closes and the v34 solid section scrim resumes untouched. */
+        var workRect = themeProbe[2].el.getBoundingClientRect();
+        var glassT = clamp01((probeY + 150 - workRect.top) / 180);
+        var glassOn = glassT > 0 && workRect.bottom > probeY;
+        headerEl.classList.toggle("work-glass", glassOn);
+        if(glassOn){
+          var WORK_TONES = [
+            [68, 66, 73],   /* 01 VIRTUWEAR lavender-grey */
+            [58, 61, 62],   /* 02 AI assistant slate */
+            [29, 34, 33],   /* 03 pillow deep teal-grey */
+            [52, 53, 37],   /* 04 ECOREA olive */
+            [59, 45, 25],   /* 05 CHA CHAAN TENG warm brown */
+            [13, 13, 14]    /* 06 UI studio charcoal */
+          ];
+          var tone;
+          if(themeProbe[2].el.classList.contains("work-wipe")){
+            var units = clamp01(window.KKP.work || 0) * 6.25;
+            var ci = Math.min(WORK_TONES.length - 2, Math.floor(units / 1.25));
+            var blend = clamp01((units - ci * 1.25 - 0.25) / 1);
+            tone = WORK_TONES[ci].map(function(v, k){
+              return v + (WORK_TONES[ci + 1][k] - v) * blend;
+            });
+          } else {
+            var si = 0;
+            for(var wi = 0; wi < workCards.length; wi++){
+              if(workCards[wi].getBoundingClientRect().top <= probeY) si = wi;
+            }
+            tone = WORK_TONES[Math.min(si, WORK_TONES.length - 1)];
+          }
+          var INFO_GROUND = [25, 27, 32]; /* #191B20 */
+          var mix = INFO_GROUND.map(function(v, k){
+            return Math.round(v + (tone[k] - v) * glassT);
+          });
+          var alpha = 1 - 0.54 * glassT; /* settles at 0.46 over Work */
+          headerEl.style.setProperty("--hdr-bg",
+            "rgba(" + mix[0] + "," + mix[1] + "," + mix[2] + "," + alpha.toFixed(3) + ")");
+        }
         /* v26 — no per-link theme any more: the four nav links used to
            flip one by one as the boundary passed each link's own centre
            line, so the header was never in sync with the section change.
