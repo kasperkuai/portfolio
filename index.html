@@ -2005,19 +2005,24 @@ virtwear: [
         ] },
         { t:"h", k:["WEB INTERFACE","网页界面"], x:["Choose your favourite clothing, choose your material","选你喜欢的衣服，选你的材质"] },
         { t:"grid", cls:"r-wide", items:[
-          { src:"assets/case/vw-web/vw-web-01.jpg", cap:["Web interface — “Choose your favourite clothing”: pick a garment from the carousel.","网页界面——“选择你喜欢的衣服”：从轮播中挑选服装。"] },
-          { src:"assets/case/vw-web/vw-web-02.jpg", cap:["Web interface — red and black outfit on the avatar.","网页界面——虚拟人身穿红黑搭配服装。"] },
-          { src:"assets/case/vw-web/vw-web-03.jpg", cap:["Web interface — white dress on the avatar.","网页界面——虚拟人身穿白色连衣裙。"] },
-          { src:"assets/case/vw-web/vw-web-04.jpg", cap:["Web interface — long blue dress on the avatar.","网页界面——虚拟人身穿蓝色长裙。"] },
-          { src:"assets/case/vw-web/vw-web-05.jpg", cap:["Web interface — striped tank top on the avatar.","网页界面——虚拟人身穿条纹背心。"] },
-          { src:"assets/case/vw-web/vw-web-06.jpg", cap:["Web interface — “Choose your material”: leather jacket with material swatches.","网页界面——“选择你的材质”：皮夹克与材质色板。"] }
+          /* v52 (kasper 2026-12-08): web group replaced with the new HD
+             screenshots he sent — 3 clothing states + material; the blue
+             dress / striped tank shots are gone, so 6 items become 4.
+             Grid thumbs stay click-to-open in the lightbox. */
+          { src:"assets/case/vw-web/vw-web-01.webp", cap:["Web interface — “Choose your favourite clothing”: pick a garment from the carousel.","网页界面——“选择你喜欢的衣服”：从轮播中挑选服装。"] },
+          { src:"assets/case/vw-web/vw-web-02.webp", cap:["Web interface — red and black outfit on the avatar.","网页界面——虚拟人身穿红黑搭配服装。"] },
+          { src:"assets/case/vw-web/vw-web-03.webp", cap:["Web interface — white dress on the avatar.","网页界面——虚拟人身穿白色连衣裙。"] },
+          { src:"assets/case/vw-web/vw-web-04.webp", cap:["Web interface — “Choose your material”: leather jacket with material swatches.","网页界面——“选择你的材质”：皮夹克与材质色板。"] }
         ] },
         { t:"h", k:["LIVE DEMO","实机演示"], x:["The avatar mirrors the user, in real time","虚拟人实时镜像用户"] },
         { t:"grid", cls:"r-wide", items:[
-          { src:"assets/case/vw-demo/vw-demo-01.jpg", cap:["Live demo still — the avatar mirrors the user’s raised arms, in front of the TV.","实机演示静帧——虚拟人镜像用户抬起的手臂，电视机前。"] },
-          { src:"assets/case/vw-demo/vw-demo-02.jpg", cap:["Live demo still — the avatar mirrors the user’s extended arms, in real time.","实机演示静帧——虚拟人实时镜像用户伸展的手臂。"] },
-          { src:"assets/case/vw-demo/vw-demo-03.jpg", cap:["Live demo still — the avatar mirrors the user’s raised arms, in real time.","实机演示静帧——虚拟人实时镜像用户抬起的手臂。"] },
-          { src:"assets/case/vw-demo/vw-demo-04.jpg", cap:["Live demo still — the avatar mirrors the user’s extended arms, in front of the TV.","实机演示静帧——虚拟人镜像用户伸展的手臂，电视机前。"] }
+          /* v52 (kasper 2026-12-08): demo group replaced with the 5 new HD
+             stills he sent — 4 become 5, one per mirror moment. */
+          { src:"assets/case/vw-demo/vw-demo-01.webp", cap:["Live demo still — the avatar mirrors the user’s raised arms, in front of the TV.","实机演示静帧——虚拟人镜像用户抬起的手臂，电视机前。"] },
+          { src:"assets/case/vw-demo/vw-demo-02.webp", cap:["Live demo still — the avatar mirrors the user’s extended arms, in real time.","实机演示静帧——虚拟人实时镜像用户伸展的手臂。"] },
+          { src:"assets/case/vw-demo/vw-demo-03.webp", cap:["Live demo still — the avatar mirrors the user’s raised arms, in real time.","实机演示静帧——虚拟人实时镜像用户抬起的手臂。"] },
+          { src:"assets/case/vw-demo/vw-demo-04.webp", cap:["Live demo still — the avatar mirrors the user’s raised arm, in front of the TV.","实机演示静帧——虚拟人镜像用户抬起的手臂，电视机前。"] },
+          { src:"assets/case/vw-demo/vw-demo-05.webp", cap:["Live demo still — the avatar in a long dress mirrors the user, in real time.","实机演示静帧——虚拟人身穿长裙，实时镜像用户。"] }
         ] },
         { t:"link", href:"https://www.youtube.com/watch?v=DhdMQWeDnWs", x:["WATCH THE LIVE DEMO ON YOUTUBE ↗","在 YOUTUBE 观看实机演示 ↗"] },
         { t:"p", x:["Tech stack, as printed in the deck: Python 3.10 · MediaPipe 0.10.35 · Unreal Engine 5.8 · UDP port 5052 on 127.0.0.1 · 13 body landmarks extracted from the JSON pose stream.","技术栈（按方案所印）：Python 3.10 · MediaPipe 0.10.35 · Unreal Engine 5.8 · UDP 5052 端口（127.0.0.1）· 从 JSON 姿态流中提取 13 个身体关键点。"] },
