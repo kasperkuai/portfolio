@@ -419,6 +419,9 @@
          element is muted — no sound, ever. */
       .wc-media--vid{ position:relative; }
       .wc-media--vid .wc-vid{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+      /* contain-fit card (UiMoments): the 16:9 video letterboxes on the same
+         charcoal ground as its cover, uncropped, like the image */
+      .wc-media--contain.wc-media--vid .wc-vid{ object-fit:contain; background:#0E0F11; }
       .wc-media--vid .wc-cover{ position:relative; z-index:1; display:block; transition:transform .8s cubic-bezier(.7,0,.2,1); }
       .wc-media--vid:hover .wc-cover{ transform:translateX(102%); }
       .wc-num{ font-size:12px; letter-spacing:.3em; opacity:1; }
@@ -1295,31 +1298,31 @@ var k="1.1.18";function w(r,t,e){return Math.max(r,Math.min(t,e))}function W(r,t
           desc:["Pose recognition meets virtual clothing. A Python + MediaPipe pipeline reads body posture in real time and streams it over UDP into Unreal Engine, so garments respond to the wearer instead of a mannequin.",
                 "姿态识别遇上虚拟服装。一条 Python + MediaPipe 管线实时读取身体姿态，经 UDP 送入 Unreal Engine，让服装回应穿着者本人，而不是假人模特。"],
           facts:[["FIELD","领域","FASHION TECH / INTERACTION","时尚科技 / 交互"],["STACK","技术栈","PYTHON · MEDIAPIPE · UE5","PYTHON · MEDIAPIPE · UE5"],["TYPE","类型","INTERACTIVE SYSTEM","交互系统"],["YEAR","年份","2025","2025"]] },
-        { id:"ai-assistant", num:"02", img:"assets/ai-assistant.webp",
+        { id:"ai-assistant", num:"02", img:"assets/ai-assistant.webp", vid:"assets/ai-assistant-hover.mp4",
           title:["AI Research Assistant","AI 研究助理"],
           tags:[["AI PRODUCT","UX DESIGN","KNOWLEDGE GRAPH"],["AI 产品","UX 设计","知识图谱"]],
           desc:["Reordering heavy reading work around traceability, not fluency. A citation-first research assistant: every AI claim anchored to a verifiable source.",
                 "把重阅读的研究工作按「溯源」重新排过，而不是按流畅度。一个以引用为先的研究助手：AI 的每一句论断，都锚定在一个可验证的出处上。"],
           facts:[["FIELD","领域","CONCEPT & PRODUCT DEFINITION","概念与产品定义"],["STACK","技术栈","FIGMA · LLM WORKFLOW MAPPING · CITATION MODEL","FIGMA · LLM 工作流映射 · 引用模型"],["TYPE","类型","CONCEPT PRODUCT","概念产品"],["YEAR","年份","2026","2026"]] },
-        { id:"pillow", num:"03", img:"assets/pillow.webp",
+        { id:"pillow", num:"03", img:"assets/pillow.webp", vid:"assets/pillow-hover.mp4",
           title:["Smart Beauty Pillow","智能美容枕"],
           tags:[["PRODUCT UI/UX","ERGONOMICS","IOT"],["产品 UI/UX","人体工学","物联网"]],
           desc:["Interface and interaction design for a multi-functional ergonomic beauty pillow — anti-wrinkle support, nano-spray care and night massage, controlled through one calm, sleep-first UI.",
                 "为一款多功能人体工学美容枕做界面与交互设计——抗皱支撑、纳米喷雾护理与夜间按摩，都收进一个以睡眠为先的平静 UI 里。"],
           facts:[["FIELD","领域","PRODUCT UI/UX","产品 UI/UX"],["STACK","技术栈","FIGMA · ERGONOMIC RESEARCH","FIGMA · 人体工学研究"],["TYPE","类型","PRODUCT INTERFACE","产品界面"],["YEAR","年份","2025","2025"]] },
-        { id:"ecorea", num:"04", img:"assets/ecorea.webp",
+        { id:"ecorea", num:"04", img:"assets/ecorea.webp", vid:"assets/ecorea-hover.mp4",
           title:["ECOREA","ECOREA"],
           tags:[["GAME UI/UX","ECO-WEB","SYSTEM DESIGN"],["游戏 UI/UX","生态网络","系统设计"]],
           desc:["An environmental exploration game built on the Eco-Web: restore broken links between species and habitats, and watch health propagate through the network. One river quest — Clean the River — lifts forest eco-health from 32% to 78%. Decision, consequence, look-back: a visible closed loop.",
                 "一款围绕 Eco-Web 生态网络构建的环境探索游戏：修复物种与栖息地之间断裂的连接，看着健康度在网络中传播。一条河流任务——清理河流——把森林生态健康度从 32% 提升到 78%。决策、后果、回望：一个看得见的闭环。"],
           facts:[["FIELD","领域","GAME INTERACTION","游戏交互"],["STACK","技术栈","FIGMA · GAME UI SYSTEM","FIGMA · 游戏 UI 系统"],["TYPE","类型","GAME EXPERIENCE","游戏体验"],["YEAR","年份","2026","2026"]] },
-        { id:"cha-chaan-teng", num:"05", img:"assets/cha-chaan-teng.webp",
+        { id:"cha-chaan-teng", num:"05", img:"assets/cha-chaan-teng.webp", vid:"assets/cha-chaan-teng-hover.mp4",
           title:["Cha Chaan Teng","港式茶餐厅"],
           tags:[["APP UI","TRANSLATION","CANTONESE"],["应用 UI","翻译","粤语"]],
           desc:["A translation interface for Hong Kong tea-restaurant culture: photograph a handwritten order chit full of Cantonese shorthand and get plain-Chinese and English back — the slang, decoded.",
                 "为香港茶餐厅文化做的翻译界面：拍一张写满粤语缩写的点单纸，得到普通话与英文——把黑话解码。"],
           facts:[["FIELD","领域","APP UI / UX","应用 UI / UX"],["STACK","技术栈","FIGMA · MOBILE UI","FIGMA · 移动端 UI"],["TYPE","类型","APP INTERFACE","应用界面"],["YEAR","年份","2025","2025"]] },
-        { id:"ui-studio", num:"06", img:"assets/ui-studio.webp", fit:"contain",
+        { id:"ui-studio", num:"06", img:"assets/ui-studio.webp", fit:"contain", vid:"assets/ui-studio-hover.mp4",
           title:["UiMoments Studio","UiMoments Studio"],
           tags:[["DESIGN SYSTEM","ICONS","TOKENS"],["设计系统","图标","设计令牌"]],
           desc:["A personal design-system lab: 36 hand-built SVG icons, a token set and motion rules — the shared visual language underneath every other project on this page.",
