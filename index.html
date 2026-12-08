@@ -403,11 +403,12 @@
       .wc-media img{ width:100%; aspect-ratio:1/1; object-fit:cover; transition:transform 1s cubic-bezier(.2,.6,.2,1); }
       .wc-media:hover img{ transform:none; }
       /* fit:contain cards (UiMoments icon sheet) : the full 16:9 sheet must
-         stay inside the 1:1 square window uncropped; the letterbox sits on the
-         sheet's own charcoal ground (#0E0F11, sampled from the image) so it
-         reads as part of the artwork, and no zoom may re-crop it */
+         stay inside the window uncropped; v56: the window itself is 16:9
+         now, so the sheet and its video fill it edge to edge with no
+         letterbox — the old 1:1 window left a big empty band at the top
+         that read as a missing chunk */
       .wc-media--contain{ background:#0E0F11; }
-      .wc-media--contain img{ object-fit:contain; background:#0E0F11; }
+      .wc-media--contain img{ aspect-ratio:16/9; object-fit:contain; background:#0E0F11; }
       .wc-media--contain:hover img{ transform:none; }
       /* ---------- v53 : VIRTUWEAR hover video (kasper 2026-12-08) ----------
          Jordan-style work-card hover: the static cover sits on top of a
@@ -1039,6 +1040,7 @@
         .detail-row .sv-num{ padding-top:6px; }
         .work-card .wc-inner{ grid-template-columns:1fr; gap:22px; padding:96px 20px 84px; align-content:center; }
         .wc-media img{ aspect-ratio:1/1; }
+        .wc-media--contain img{ aspect-ratio:16/9; }
         .wc-desc{ display:none; }
         .work-progress{ left:20px; bottom:26px; }
         .ct-grid{ grid-template-columns:1fr; }
